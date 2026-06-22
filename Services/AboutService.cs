@@ -1,3 +1,4 @@
+using GetToKnowZaid.Models;
 using Microsoft.Data.Sqlite;
 using OpenAI;
 using OpenAI.Chat;
@@ -7,6 +8,8 @@ namespace GetToKnowZaid.Services
 {
     public class AboutService
     {
+        private const int MaxHistoryMessages = 20;
+
         private readonly ChatClient _chatClient;
         private readonly EmbeddingClient _embeddingClient;
         private readonly string _aboutPath;
@@ -37,11 +40,24 @@ namespace GetToKnowZaid.Services
             conn.Open();
 
             var cmd = conn.CreateCommand();
-            cmd.CommandText = @"CREATE TABLE IF NOT EXISTS PolicyChunks (
-                                Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                                Text TEXT NOT NULL,
-                                Embedding BLOB NOT NULL
-                                );";
+            cmd.CommandText = @"
+                CREATE TABLE IF NOT EXISTS PolicyChunks (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    Text TEXT NOT NULL,
+                    Embedding BLOB NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS Conversations (
+                    Id TEXT PRIMARY KEY,
+                    CreatedAt TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS ConversationMessages (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    ConversationId TEXT NOT NULL,
+                    Role TEXT NOT NULL,
+                    Content TEXT NOT NULL,
+                    CreatedAt TEXT NOT NULL,
+                    FOREIGN KEY (ConversationId) REFERENCES Conversations(Id)
+                );";
             cmd.ExecuteNonQuery();
         }
 
@@ -68,7 +84,7 @@ namespace GetToKnowZaid.Services
                 try
                 {
                     var embeddingResult = await _embeddingClient.GenerateEmbeddingAsync(chunk);
-                    
+
                     float[] vector = embeddingResult.Value.ToFloats().ToArray();
 
                     var insertComand = conn.CreateCommand();
@@ -86,23 +102,114 @@ namespace GetToKnowZaid.Services
                 }
             }
         }
-        public async Task<string> GetAnswerAsync(string question)
+
+        public async Task<ChatResponse> GetChatAnswerAsync(string question, string? conversationId)
         {
+            conversationId = EnsureConversation(conversationId);
+
             var queryEmbedding = await _embeddingClient.GenerateEmbeddingAsync(question);
             var queryVector = queryEmbedding.Value.ToFloats().ToArray();
 
             var topChunks = GetTopChunks(queryVector, 3);
-
             var context = string.Join("\n\n", topChunks);
 
-            List<ChatMessage> messages = new()
+            var history = GetConversationHistory(conversationId, MaxHistoryMessages);
+
+            List<ChatMessage> messages =
+            [
+                ChatMessage.CreateSystemMessage(
+                    "You are a helpful assistant that answers questions about Zaid Sanaullah. " +
+                    "Use the provided profile context and the conversation history. " +
+                    "If the answer is not in the context, say you do not have that information."),
+                ChatMessage.CreateUserMessage(
+                    $"Use the following profile context when answering:\n\n{context}")
+            ];
+
+            foreach (var (role, content) in history)
             {
-                ChatMessage.CreateSystemMessage("You are a helpful assistant that answers based on company return policies."),
-                ChatMessage.CreateUserMessage($"Use only the following policy text to answer the question:\n\n{context}\n\nQuestion: {question}")
-            };
+                messages.Add(role == "user"
+                    ? ChatMessage.CreateUserMessage(content)
+                    : ChatMessage.CreateAssistantMessage(content));
+            }
+
+            messages.Add(ChatMessage.CreateUserMessage(question));
 
             var response = await _chatClient.CompleteChatAsync(messages);
-            return response.Value.Content[0].Text.Trim();
+            var answer = response.Value.Content[0].Text.Trim();
+
+            SaveMessage(conversationId, "user", question);
+            SaveMessage(conversationId, "assistant", answer);
+
+            return new ChatResponse(conversationId, answer);
+        }
+
+        private string EnsureConversation(string? conversationId)
+        {
+            if (!string.IsNullOrWhiteSpace(conversationId) && ConversationExists(conversationId))
+                return conversationId;
+
+            var newId = Guid.NewGuid().ToString();
+            using var conn = new SqliteConnection($"Data Source={_dbPath}");
+            conn.Open();
+
+            var cmd = conn.CreateCommand();
+            cmd.CommandText = "INSERT INTO Conversations (Id, CreatedAt) VALUES ($id, $createdAt)";
+            cmd.Parameters.AddWithValue("$id", newId);
+            cmd.Parameters.AddWithValue("$createdAt", DateTime.UtcNow.ToString("o"));
+            cmd.ExecuteNonQuery();
+
+            return newId;
+        }
+
+        private bool ConversationExists(string conversationId)
+        {
+            using var conn = new SqliteConnection($"Data Source={_dbPath}");
+            conn.Open();
+
+            var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT COUNT(*) FROM Conversations WHERE Id = $id";
+            cmd.Parameters.AddWithValue("$id", conversationId);
+
+            return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+        }
+
+        private List<(string Role, string Content)> GetConversationHistory(string conversationId, int maxMessages)
+        {
+            using var conn = new SqliteConnection($"Data Source={_dbPath}");
+            conn.Open();
+
+            var cmd = conn.CreateCommand();
+            cmd.CommandText = @"
+                SELECT Role, Content FROM ConversationMessages
+                WHERE ConversationId = $conversationId
+                ORDER BY Id DESC
+                LIMIT $limit";
+            cmd.Parameters.AddWithValue("$conversationId", conversationId);
+            cmd.Parameters.AddWithValue("$limit", maxMessages);
+
+            var messages = new List<(string Role, string Content)>();
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+                messages.Add((reader.GetString(0), reader.GetString(1)));
+
+            messages.Reverse();
+            return messages;
+        }
+
+        private void SaveMessage(string conversationId, string role, string content)
+        {
+            using var conn = new SqliteConnection($"Data Source={_dbPath}");
+            conn.Open();
+
+            var cmd = conn.CreateCommand();
+            cmd.CommandText = @"
+                INSERT INTO ConversationMessages (ConversationId, Role, Content, CreatedAt)
+                VALUES ($conversationId, $role, $content, $createdAt)";
+            cmd.Parameters.AddWithValue("$conversationId", conversationId);
+            cmd.Parameters.AddWithValue("$role", role);
+            cmd.Parameters.AddWithValue("$content", content);
+            cmd.Parameters.AddWithValue("$createdAt", DateTime.UtcNow.ToString("o"));
+            cmd.ExecuteNonQuery();
         }
 
         private List<string> GetTopChunks(float[] queryEmbedding, int topN)
@@ -113,11 +220,11 @@ namespace GetToKnowZaid.Services
             var selectCmd = conn.CreateCommand();
 
             selectCmd.CommandText = "SELECT Text, Embedding FROM PolicyChunks";
-        
+
             using var reader = selectCmd.ExecuteReader();
 
             var scoredChunks = new List<(string Text, double Score)>();
-            
+
             while (reader.Read())
             {
                 var text = reader.GetString(0);
@@ -163,7 +270,7 @@ namespace GetToKnowZaid.Services
         private static float[] BytesToFloatArray(byte[] bytes)
         {
             var floats = new float[bytes.Length / sizeof(float)];
-            
+
             Buffer.BlockCopy(bytes, 0, floats, 0, bytes.Length);
             return floats;
         }

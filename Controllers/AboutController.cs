@@ -16,14 +16,14 @@ public class AboutController : ControllerBase
     }
 
     [HttpPost("ask")]
-    public async Task<IActionResult> Ask([FromBody] QuestionRequest request)
+    public async Task<IActionResult> Ask([FromBody] ChatRequest request)
     {
         if (string.IsNullOrWhiteSpace(request.Question))
         {
             return BadRequest(new { error = "Question is required." });
         }
 
-        var answer = await _aboutService.GetAnswerAsync(request.Question);
-        return Ok(new { answer });
+        var response = await _aboutService.GetChatAnswerAsync(request.Question, request.ConversationId);
+        return Ok(response);
     }
 }
