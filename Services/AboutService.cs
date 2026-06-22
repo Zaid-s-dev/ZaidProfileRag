@@ -3,6 +3,7 @@ using Microsoft.Data.Sqlite;
 using OpenAI;
 using OpenAI.Chat;
 using OpenAI.Embeddings;
+using System.Text;
 
 namespace GetToKnowZaid.Services
 {
@@ -14,6 +15,7 @@ namespace GetToKnowZaid.Services
         private readonly EmbeddingClient _embeddingClient;
         private readonly string _aboutPath;
         private readonly string _dbPath;
+        private readonly string _promptLogDir;
 
         public AboutService(IConfiguration config)
         {
@@ -29,6 +31,9 @@ namespace GetToKnowZaid.Services
 
             _aboutPath = Path.Combine(Directory.GetCurrentDirectory(), "Data", "about.txt");
             _dbPath = Path.Combine(Directory.GetCurrentDirectory(), "Data", "embeddings.db");
+            _promptLogDir = Path.Combine(Directory.GetCurrentDirectory(), "Data", "prompt-logs");
+
+            Directory.CreateDirectory(_promptLogDir);
 
             InitializeDatabase();
             LoadPolicyIntoDatabaseAsync().Wait();
@@ -137,6 +142,13 @@ namespace GetToKnowZaid.Services
             var response = await _chatClient.CompleteChatAsync(messages);
             var answer = response.Value.Content[0].Text.Trim();
 
+            await LogTurnToMarkdownAsync(
+                conversationId,
+                question,
+                topChunks,
+                messages,
+                answer);
+
             SaveMessage(conversationId, "user", question);
             SaveMessage(conversationId, "assistant", answer);
 
@@ -211,6 +223,102 @@ namespace GetToKnowZaid.Services
             cmd.Parameters.AddWithValue("$createdAt", DateTime.UtcNow.ToString("o"));
             cmd.ExecuteNonQuery();
         }
+
+        private async Task LogTurnToMarkdownAsync(
+            string conversationId,
+            string question,
+            List<string> topChunks,
+            List<ChatMessage> messages,
+            string answer)
+        {
+            var logPath = Path.Combine(_promptLogDir, $"{conversationId}.md");
+            var turnNumber = GetConversationHistory(conversationId, int.MaxValue).Count / 2 + 1;
+            var isNewFile = !File.Exists(logPath);
+
+            var builder = new StringBuilder();
+
+            if (isNewFile)
+            {
+                builder.AppendLine($"# OpenAI Prompt Log");
+                builder.AppendLine();
+                builder.AppendLine($"- Conversation ID: `{conversationId}`");
+                builder.AppendLine($"- Model: `gpt-4o-mini`");
+                builder.AppendLine($"- Embedding model: `text-embedding-3-small`");
+                builder.AppendLine();
+            }
+
+            builder.AppendLine($"## Turn {turnNumber} — {DateTime.UtcNow:yyyy-MM-dd HH:mm:ss} UTC");
+            builder.AppendLine();
+            builder.AppendLine("### User question");
+            builder.AppendLine();
+            builder.AppendLine(question);
+            builder.AppendLine();
+            builder.AppendLine("### Retrieved chunks");
+            builder.AppendLine();
+
+            if (topChunks.Count == 0)
+            {
+                builder.AppendLine("_No chunks retrieved._");
+            }
+            else
+            {
+                for (var i = 0; i < topChunks.Count; i++)
+                {
+                    builder.AppendLine($"#### Chunk {i + 1}");
+                    builder.AppendLine();
+                    builder.AppendLine("```text");
+                    builder.AppendLine(topChunks[i]);
+                    builder.AppendLine("```");
+                    builder.AppendLine();
+                }
+            }
+
+            builder.AppendLine("### Messages sent to OpenAI");
+            builder.AppendLine();
+
+            foreach (var message in messages)
+            {
+                builder.AppendLine($"#### {GetMessageRole(message)}");
+                builder.AppendLine();
+                builder.AppendLine("```text");
+                builder.AppendLine(GetMessageContent(message));
+                builder.AppendLine("```");
+                builder.AppendLine();
+            }
+
+            builder.AppendLine("### Assistant response");
+            builder.AppendLine();
+            builder.AppendLine("```text");
+            builder.AppendLine(answer);
+            builder.AppendLine("```");
+            builder.AppendLine();
+            builder.AppendLine("---");
+            builder.AppendLine();
+
+            await File.AppendAllTextAsync(logPath, builder.ToString());
+        }
+
+        private static string GetMessageRole(ChatMessage message) => message switch
+        {
+            SystemChatMessage => "system",
+            UserChatMessage => "user",
+            AssistantChatMessage => "assistant",
+            _ => message.GetType().Name
+        };
+
+        private static string GetMessageContent(ChatMessage message) => message switch
+        {
+            SystemChatMessage systemMessage => string.Join(
+                "\n",
+                systemMessage.Content.Select(part => part.Text)),
+            UserChatMessage userMessage => string.Join(
+                "\n",
+                userMessage.Content.Select(part => part.Text)),
+            AssistantChatMessage assistantMessage => string.Join(
+                "\n",
+                assistantMessage.Content.Select(part => part.Text)),
+            _ => message.ToString() ?? string.Empty
+        };
 
         private List<string> GetTopChunks(float[] queryEmbedding, int topN)
         {
