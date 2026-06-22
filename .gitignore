@@ -1,0 +1,12 @@
+bin/
+obj/
+wwwroot/
+
+.DS_Store
+
+appsettings.json
+appsettings.Development.json
+!appsettings.example.json
+
+Data/embeddings.db
+*.db
