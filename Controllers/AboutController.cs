@@ -18,9 +18,28 @@ public class AboutController : ControllerBase
 
     [HttpPost("ask")]
     [EnableRateLimiting("chat")]
-    public async Task<IActionResult> Ask([FromBody] ChatRequest request)
+    public async Task Ask([FromBody] ChatRequest request, CancellationToken cancellationToken)
     {
-        var response = await _aboutService.GetChatAnswerAsync(request.Question, request.ConversationId);
-        return Ok(response);
+        HttpContext.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpResponseBodyFeature>()?.DisableBuffering();
+
+        Response.ContentType = "text/plain; charset=utf-8";
+        Response.Headers.CacheControl = "no-cache";
+
+        await foreach (var update in _aboutService.StreamChatAnswerAsync(
+            request.Question,
+            request.ConversationId,
+            cancellationToken))
+        {
+            if (update.ConversationId is not null)
+            {
+                Response.Headers["X-Conversation-Id"] = update.ConversationId;
+            }
+
+            if (update.Delta is not null)
+            {
+                await Response.WriteAsync(update.Delta, cancellationToken);
+                await Response.Body.FlushAsync(cancellationToken);
+            }
+        }
     }
 }

@@ -7,7 +7,7 @@ LinkedIn: https://linkedin.com/in/zaid-s-dev
 GitHub: https://github.com/zaid-s-dev
 
 Summary:
-Zaid is a senior software engineer with 6+ years of experience building production web applications, RESTful APIs, and distributed backend systems. He is currently at Turing, delivering LLM evaluation infrastructure and agent-training platforms. Previously, he led full-stack delivery on a city-scale logistics platform processing thousands of daily orders. He is strong across C#, .NET Core, Python, FastAPI, Angular, PostgreSQL, and SQL Server, and has experience in remote, cross-time-zone collaboration with European and US teams.
+Senior software engineer with 6+ years building production web applications, RESTful APIs, and distributed backend systems. Currently at Turing delivering LLM evaluation infrastructure and agent-training platforms; previously led full-stack delivery on a city-scale logistics platform processing thousands of daily orders. Strong across C#, .NET Core, Python, FastAPI, Angular, PostgreSQL, and SQL Server. Experienced in remote, cross-time-zone collaboration with European and US teams.
 
 Core Skills:
 Languages: C#, JavaScript, TypeScript, Python, SQL, HTML/CSS
@@ -20,25 +20,25 @@ Practices: API Design, CI/CD, Code Reviews, Agile/Scrum, Git
 
 Experience:
 Turing - BE Lead / Senior Software Engineer, March 2024 to Present, Palo Alto, CA, Remote.
-Zaid is a senior pre-vetted engineer at Turing and has completed 4 client engagements with strong ratings on technical delivery and stakeholder communication. He delivered expert-level training and evaluation data for frontier AI lab partners supporting model quality and reasoning benchmarks. He contributed to RLHF pipelines, providing human preference data and feedback loops used to align LLM outputs with quality and safety standards. He worked on CodeBench, evaluating and ranking model-generated code for correctness, efficiency, and adherence to best practices across multiple languages. He owned the backend for UI Gyms, interactive browser environments for vision-language agent training, from design through production, including PostgreSQL schemas and Python/FastAPI REST APIs for gym configuration, task definitions, session lifecycle, and state management. He also built a Python pipeline to populate each gym's PostgreSQL schema with relationally consistent synthetic data across dozens of linked tables.
+Senior pre-vetted engineer at Turing; completed 4 client engagements with strong ratings on technical delivery and stakeholder communication. Delivered expert-level training and evaluation data for frontier AI lab partners supporting model quality and reasoning benchmarks. Contributed to RLHF pipelines, providing human preference data and feedback loops used to align LLM outputs with quality and safety standards. Worked on CodeBench, evaluating and ranking model-generated code for correctness, efficiency, and adherence to best practices across multiple languages. Owned the backend for UI Gyms, interactive browser environments for vision-language agent training, from design through production: PostgreSQL schemas and Python/FastAPI REST APIs for gym configuration, task definitions, session lifecycle, and state management, with concurrency and load controls for simultaneous agent runs. Built a Python pipeline to populate each gym's PostgreSQL schema with relationally consistent synthetic data across dozens of linked tables, with custom per-schema mapping, FK-aware generation, and post-processing.
 
 MeshLogix Solutions - Lead Software Developer, May 2023 to June 2024, Lahore, Pakistan.
-Zaid led development of Mandoob Tuwaiq, a city-scale delivery platform with an admin dashboard and mobile APIs using C#, .NET Core, and SQL Server, serving thousands of daily transactions. He designed and implemented core modules for order routing, live GPS tracking, driver scheduling, and multi-gateway payment processing. He led a full-stack migration from legacy ASP.NET to .NET Core, reducing response times and simplifying future feature development. He also shipped Focus Time, a video-powered productivity app with streak-based gamification, using Blazor, .NET Core, and the Daily.co real-time video API.
+Led development of Mandoob Tuwaiq, a city-scale delivery platform with admin dashboard and mobile APIs on C#, .NET Core, and SQL Server, serving thousands of daily transactions. Designed and implemented core modules for order routing, live GPS tracking, driver scheduling, and multi-gateway payment processing. Led a full-stack migration from legacy ASP.NET to .NET Core, reducing response times and simplifying future feature development. Shipped Focus Time, a video-powered productivity app with streak-based gamification, using Blazor, .NET Core, and the Daily.co real-time video API.
 
 MeshLogix Solutions - Software Developer, March 2022 to May 2023, Lahore, Pakistan.
-Zaid built and maintained admin panels and RESTful APIs powering logistics and productivity products across multiple client deployments. He owned feature delivery for order lifecycle management, real-time status updates, and Stripe/payment gateway integrations.
+Built and maintained admin panels and RESTful APIs powering logistics and productivity products across multiple client deployments. Owned feature delivery for order lifecycle management, real-time status updates, and Stripe/payment gateway integrations.
 
 PlatformCore - Software Developer, Remote Part-Time, August 2020 to April 2023, Paris, France.
-Zaid engineered modular Angular components and drove migration from LoopBack 3 to LoopBack 4 with MongoDB, adopting a microservice architecture that improved scalability. He unified seven social media and blogging platforms into a single content management workflow. He implemented JWT authentication and Stripe billing for secure multi-tenant access and automated subscription management.
+Engineered modular Angular components and drove migration from LoopBack 3 to LoopBack 4 with MongoDB, adopting a microservice architecture that improved scalability. Unified seven social media and blogging platforms into a single content management workflow. Implemented JWT authentication and Stripe billing for secure multi-tenant access and automated subscription management.
 
 Auto SmartTech - Software Developer, September 2021 to February 2022, Lahore, Pakistan.
-Zaid built features for an Examination Management Tool for the University of West London and a Language Testing Platform for the UK Ministry of Defence using Angular and .NET Core. The work covered exam scheduling, secure test delivery, automated scoring, and candidate management.
+Built features for an Examination Management Tool for the University of West London and a Language Testing Platform for the UK Ministry of Defence (Angular + .NET Core), covering exam scheduling, secure test delivery, automated scoring, and candidate management.
 
 Best of PK - Web Developer, April 2020 to August 2021, Lahore, Pakistan.
-Zaid created Best of PK IMS, an end-to-end inventory management system with sales analytics and accounting dashboards using ASP.NET MVC and SQL Server.
+Created Best of PK IMS, an end-to-end inventory management system with sales analytics and accounting dashboards (ASP.NET MVC, SQL Server).
 
 Spectam Solutions - Junior Software Developer, January 2020 to March 2020, Lahore, Pakistan.
-Zaid developed Ziksuka Basta, a student progress monitoring app with interactive chart visualizations of grades, attendance, and participation trends.
+Developed Ziksuka Basta, a student progress monitoring app with interactive chart visualizations of grades, attendance, and participation trends.
 
 Education:
 Bachelor of Science in Business and Information Technology (BBIT), Virtual University of Pakistan, September 2018 to July 2022.

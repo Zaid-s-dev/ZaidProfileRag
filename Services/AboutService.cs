@@ -3,6 +3,7 @@ using Microsoft.Data.Sqlite;
 using OpenAI;
 using OpenAI.Chat;
 using OpenAI.Embeddings;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace GetToKnowZaid.Services
@@ -133,14 +134,58 @@ namespace GetToKnowZaid.Services
             }
         }
 
-        public async Task<ChatResponse> GetChatAnswerAsync(string question, string? conversationId)
+        public async IAsyncEnumerable<ChatStreamUpdate> StreamChatAnswerAsync(
+            string question,
+            string? conversationId,
+            [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            var prepared = await PrepareChatTurnAsync(question, conversationId, cancellationToken);
+            conversationId = prepared.ConversationId;
+
+            yield return new ChatStreamUpdate(conversationId, null);
+
+            var answerBuilder = new StringBuilder();
+
+            await foreach (var update in _chatClient
+                .CompleteChatStreamingAsync(prepared.Messages, cancellationToken: cancellationToken))
+            {
+                foreach (var contentPart in update.ContentUpdate)
+                {
+                    if (string.IsNullOrEmpty(contentPart.Text))
+                    {
+                        continue;
+                    }
+
+                    answerBuilder.Append(contentPart.Text);
+                    yield return new ChatStreamUpdate(null, contentPart.Text);
+                }
+            }
+
+            var answer = answerBuilder.ToString().Trim();
+
+            await LogTurnToMarkdownAsync(
+                conversationId,
+                question,
+                prepared.RetrievalQuery,
+                prepared.TopChunks,
+                prepared.Messages,
+                answer);
+
+            SaveMessage(conversationId, "user", question);
+            SaveMessage(conversationId, "assistant", answer);
+        }
+
+        private async Task<PreparedChatTurn> PrepareChatTurnAsync(
+            string question,
+            string? conversationId,
+            CancellationToken cancellationToken)
         {
             conversationId = EnsureConversation(conversationId);
 
             var history = GetConversationHistory(conversationId, MaxHistoryMessages);
             var retrievalQuery = await BuildRetrievalQueryAsync(question, history);
 
-            var queryEmbedding = await _embeddingClient.GenerateEmbeddingAsync(retrievalQuery);
+            var queryEmbedding = await _embeddingClient.GenerateEmbeddingAsync(retrievalQuery, cancellationToken: cancellationToken);
             var queryVector = queryEmbedding.Value.ToFloats().ToArray();
 
             var topChunks = GetTopChunks(queryVector, RetrievalChunkCount);
@@ -165,22 +210,14 @@ namespace GetToKnowZaid.Services
 
             messages.Add(ChatMessage.CreateUserMessage(question));
 
-            var response = await _chatClient.CompleteChatAsync(messages);
-            var answer = response.Value.Content[0].Text.Trim();
-
-            await LogTurnToMarkdownAsync(
-                conversationId,
-                question,
-                retrievalQuery,
-                topChunks,
-                messages,
-                answer);
-
-            SaveMessage(conversationId, "user", question);
-            SaveMessage(conversationId, "assistant", answer);
-
-            return new ChatResponse(conversationId, answer);
+            return new PreparedChatTurn(conversationId, retrievalQuery, topChunks, messages);
         }
+
+        private sealed record PreparedChatTurn(
+            string ConversationId,
+            string RetrievalQuery,
+            List<string> TopChunks,
+            List<ChatMessage> Messages);
 
         private string EnsureConversation(string? conversationId)
         {

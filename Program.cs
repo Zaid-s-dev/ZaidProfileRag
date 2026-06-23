@@ -24,6 +24,7 @@ builder.Services.AddRateLimiter(options =>
 builder.Services.AddSingleton<AboutService>();
 
 var app = builder.Build();
+app.UseDefaultFiles();
 app.UseStaticFiles();
 app.UseRateLimiter();
 app.MapControllers();
