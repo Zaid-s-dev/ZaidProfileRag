@@ -1,0 +1,164 @@
+%-------------------------
+% ATS-Optimized Resume (single-column, plain text)
+%-------------------------
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-0.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{4pt}\scshape\raggedright\large
+}{}{0em}{}[\titlerule\vspace{2pt}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{2pt}\item
+    \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{#3} & \textit{#4} \\
+    \end{tabular*}\vspace{-2pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}, itemsep=6pt, topsep=0pt, parsep=0pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=2pt, parsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{2pt}}
+
+\newcommand{\skillLine}[2]{\small\textbf{#1:} #2\par\vspace{2pt}}
+
+\begin{document}
+
+%----------HEADER----------
+\begin{center}
+  {\LARGE\textbf{ZAID SANAULLAH}} \\[4pt]
+  {\large Senior Software Engineer} \\[8pt]
+  \small
+  Lahore, Pakistan \textbar{} +923352996065 \textbar{}
+  \href{mailto:zaid.s.dev@gmail.com}{zaid.s.dev@gmail.com} \\[2pt]
+  \href{https://linkedin.com/in/zaid-s-dev}{linkedin.com/in/zaid-s-dev} \textbar{}
+  \href{https://github.com/zaid-s-dev}{github.com/zaid-s-dev}
+\end{center}
+
+%----------SUMMARY----------
+\section{Summary}
+\small
+Senior software engineer with 6+ years building production web applications, RESTful APIs, and distributed backend systems. Currently at Turing delivering LLM evaluation infrastructure and agent-training platforms; previously led full-stack delivery on a city-scale logistics platform processing thousands of daily orders. Strong across C\#, .NET Core, Python, FastAPI, Angular, PostgreSQL, and SQL Server. Experienced in remote, cross-time-zone collaboration with European and US teams.
+
+%----------CORE SKILLS----------
+\section{Core Skills}
+\skillLine{Languages}{C\#, JavaScript, TypeScript, Python, SQL, HTML/CSS}
+\skillLine{Backend}{.NET Core, ASP.NET, FastAPI, Node.js, REST APIs, Microservices}
+\skillLine{Frontend}{Angular, Blazor}
+\skillLine{Databases}{PostgreSQL, SQL Server, MongoDB}
+\skillLine{AI / LLM}{RLHF, LLM Evaluation, Prompt Engineering, Code Evaluation}
+\skillLine{Integrations}{Stripe, JWT, WebSockets, Socket.io, Daily.co}
+\skillLine{Practices}{API Design, SOLID, CI/CD, Code Reviews, Agile/Scrum, Git}
+
+%----------EXPERIENCE----------
+\section{Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Lead Backend Engineer}{January 2026 -- Present}
+    {Turing}{Palo Alto, CA (Remote)}
+    \resumeItemListStart
+      \resumeItem{Owned the backend for UI Gyms, interactive browser environments for vision-language agent training, from design through production: PostgreSQL schemas and Python/FastAPI REST APIs for gym configuration, task definitions, session lifecycle, and state management, with concurrency and load controls for simultaneous agent runs.}
+      \resumeItem{Built a Python pipeline to populate each gym's PostgreSQL schema with relationally consistent synthetic data across dozens of linked tables, with custom per-schema mapping, FK-aware generation, and post-processing.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {LLM Data Annotation Pod Lead}{September 2025 -- December 2025}
+    {Turing}{Palo Alto, CA (Remote)}
+    \resumeItemListStart
+      \resumeItem{Led a pod of LLM data annotators, coordinating task execution, quality reviews, and delivery alignment for AI lab annotation workflows.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {LLM Data Annotator}{March 2024 -- August 2025}
+    {Turing}{Palo Alto, CA (Remote)}
+    \resumeItemListStart
+      \resumeItem{Evaluated frontier AI models on complex coding tasks, assessing correctness, reasoning quality, efficiency, and adherence to best practices across multiple languages.}
+      \resumeItem{Provided ideal solutions and expert reference outputs for coding prompts, supporting model training, benchmarking, and quality improvement workflows.}
+      \resumeItem{Contributed to RLHF and code-evaluation pipelines by delivering high-quality annotations, preference signals, and feedback used to align LLM outputs with expected standards.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Lead Software Developer}{May 2023 -- June 2024}
+    {MeshLogix Solutions}{Lahore, Pakistan (Hybrid)}
+    \resumeItemListStart
+      \resumeItem{Led development of Mandoob Tuwaiq, a city-scale delivery platform with admin dashboard and mobile APIs on C\#, .NET Core, and SQL Server, serving thousands of daily transactions.}
+      \resumeItem{Designed and implemented core modules for order routing, live GPS tracking, driver scheduling, and multi-gateway payment processing.}
+      \resumeItem{Led a full-stack migration from legacy ASP.NET to .NET Core, reducing response times and simplifying future feature development.}
+      \resumeItem{Shipped Focus Time, a video-powered productivity app with streak-based gamification, using Blazor, .NET Core, and the Daily.co real-time video API.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Software Developer}{March 2022 -- May 2023}
+    {MeshLogix Solutions}{Lahore, Pakistan (Hybrid)}
+    \resumeItemListStart
+      \resumeItem{Built and maintained admin panels and RESTful APIs powering logistics and productivity products across multiple client deployments.}
+      \resumeItem{Owned feature delivery for order lifecycle management, real-time status updates, and Stripe/payment gateway integrations.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Software Developer}{August 2020 -- April 2023}
+    {PlatformCore}{Paris, France (Remote, Part-Time)}
+    \resumeItemListStart
+      \resumeItem{Engineered modular Angular components and drove migration from LoopBack 3 to LoopBack 4 with MongoDB, adopting a microservice architecture that improved scalability.}
+      \resumeItem{Unified seven social media and blogging platforms into a single content management workflow.}
+      \resumeItem{Implemented JWT authentication and Stripe billing for secure multi-tenant access and automated subscription management.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Software Developer}{September 2021 -- February 2022}
+    {Auto SmartTech}{Lahore, Pakistan (Hybrid)}
+    \resumeItemListStart
+      \resumeItem{Built features for an Examination Management Tool for the University of West London and a Language Testing Platform for the UK Ministry of Defence (Angular + .NET Core), covering exam scheduling, secure test delivery, automated scoring, and candidate management.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Web Developer}{April 2020 -- August 2021}
+    {Best of PK}{Lahore, Pakistan}
+    \resumeItemListStart
+      \resumeItem{Created Best of PK IMS, an end-to-end inventory management system with sales analytics and accounting dashboards (ASP.NET MVC, SQL Server).}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Junior Software Developer}{January 2020 -- March 2020}
+    {Spectam Solutions}{Lahore, Pakistan}
+    \resumeItemListStart
+      \resumeItem{Developed Ziksuka Basta, a student progress monitoring app with interactive chart visualizations of grades, attendance, and participation trends.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%----------EDUCATION----------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Bachelor of Science in Business and Information Technology (BBIT)}{September 2018 -- July 2022}
+    {Virtual University of Pakistan}{}
+\resumeSubHeadingListEnd
+
+\end{document}
