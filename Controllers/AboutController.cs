@@ -20,11 +20,6 @@ public class AboutController : ControllerBase
     [EnableRateLimiting("chat")]
     public async Task<IActionResult> Ask([FromBody] ChatRequest request)
     {
-        if (string.IsNullOrWhiteSpace(request.Question))
-        {
-            return BadRequest(new { error = "Question is required." });
-        }
-
         var response = await _aboutService.GetChatAnswerAsync(request.Question, request.ConversationId);
         return Ok(response);
     }
