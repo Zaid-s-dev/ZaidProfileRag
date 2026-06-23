@@ -10,6 +10,8 @@ namespace GetToKnowZaid.Services
     public class AboutService
     {
         private const int MaxHistoryMessages = 20;
+        private const int RetrievalChunkMaxLength = 1200;
+        private const int RetrievalChunkCount = 4;
 
         private readonly ChatClient _chatClient;
         private readonly EmbeddingClient _embeddingClient;
@@ -69,22 +71,45 @@ namespace GetToKnowZaid.Services
         private async Task LoadPolicyIntoDatabaseAsync()
         {
             var policyText = await File.ReadAllTextAsync(_aboutPath);
-            var chunks = SplitIntoChunks(policyText, 500);
+            var chunks = SplitIntoChunks(policyText, RetrievalChunkMaxLength)
+                .Distinct()
+                .ToList();
+            var currentChunkTexts = chunks.ToHashSet(StringComparer.Ordinal);
 
             using var conn = new SqliteConnection($"Data Source={_dbPath}");
             conn.Open();
 
+            var dedupeCmd = conn.CreateCommand();
+            dedupeCmd.CommandText = @"
+                DELETE FROM PolicyChunks
+                WHERE Id NOT IN (
+                    SELECT MIN(Id)
+                    FROM PolicyChunks
+                    GROUP BY Text
+                )";
+            dedupeCmd.ExecuteNonQuery();
+
+            var selectCmd = conn.CreateCommand();
+            selectCmd.CommandText = "SELECT Text FROM PolicyChunks";
+
+            var existingChunkTexts = new HashSet<string>(StringComparer.Ordinal);
+            using (var reader = selectCmd.ExecuteReader())
+            {
+                while (reader.Read())
+                    existingChunkTexts.Add(reader.GetString(0));
+            }
+
+            foreach (var staleChunk in existingChunkTexts.Except(currentChunkTexts))
+            {
+                var deleteCmd = conn.CreateCommand();
+                deleteCmd.CommandText = "DELETE FROM PolicyChunks WHERE Text = $text";
+                deleteCmd.Parameters.AddWithValue("$text", staleChunk);
+                deleteCmd.ExecuteNonQuery();
+            }
+
             foreach (var chunk in chunks)
             {
-                var checkCmd = conn.CreateCommand();
-
-                checkCmd.CommandText = "SELECT COUNT(*) FROM PolicyChunks WHERE Text = $text";
-
-                checkCmd.Parameters.AddWithValue("$text", chunk);
-
-                bool exists = Convert.ToInt32(checkCmd.ExecuteScalar()) > 0;
-
-                if (exists) continue;
+                if (existingChunkTexts.Contains(chunk)) continue;
 
                 try
                 {
@@ -112,13 +137,14 @@ namespace GetToKnowZaid.Services
         {
             conversationId = EnsureConversation(conversationId);
 
-            var queryEmbedding = await _embeddingClient.GenerateEmbeddingAsync(question);
+            var history = GetConversationHistory(conversationId, MaxHistoryMessages);
+            var retrievalQuery = await BuildRetrievalQueryAsync(question, history);
+
+            var queryEmbedding = await _embeddingClient.GenerateEmbeddingAsync(retrievalQuery);
             var queryVector = queryEmbedding.Value.ToFloats().ToArray();
 
-            var topChunks = GetTopChunks(queryVector, 3);
+            var topChunks = GetTopChunks(queryVector, RetrievalChunkCount);
             var context = string.Join("\n\n", topChunks);
-
-            var history = GetConversationHistory(conversationId, MaxHistoryMessages);
 
             List<ChatMessage> messages =
             [
@@ -145,6 +171,7 @@ namespace GetToKnowZaid.Services
             await LogTurnToMarkdownAsync(
                 conversationId,
                 question,
+                retrievalQuery,
                 topChunks,
                 messages,
                 answer);
@@ -224,9 +251,37 @@ namespace GetToKnowZaid.Services
             cmd.ExecuteNonQuery();
         }
 
+        private async Task<string> BuildRetrievalQueryAsync(
+            string question,
+            List<(string Role, string Content)> history)
+        {
+            if (history.Count == 0)
+                return question;
+
+            var historyText = string.Join(
+                "\n",
+                history.Select(message => $"{message.Role}: {message.Content}"));
+
+            List<ChatMessage> rewriteMessages =
+            [
+                ChatMessage.CreateSystemMessage(
+                    "Rewrite the user's latest question into a standalone search query for retrieving relevant profile documents. " +
+                    "Resolve pronouns and vague references using the conversation history. " +
+                    "Return only the rewritten query."),
+                ChatMessage.CreateUserMessage(
+                    $"Conversation history:\n{historyText}\n\nLatest question: {question}")
+            ];
+
+            var response = await _chatClient.CompleteChatAsync(rewriteMessages);
+            var rewritten = response.Value.Content[0].Text.Trim();
+
+            return string.IsNullOrWhiteSpace(rewritten) ? question : rewritten;
+        }
+
         private async Task LogTurnToMarkdownAsync(
             string conversationId,
             string question,
+            string retrievalQuery,
             List<string> topChunks,
             List<ChatMessage> messages,
             string answer)
@@ -252,6 +307,10 @@ namespace GetToKnowZaid.Services
             builder.AppendLine("### User question");
             builder.AppendLine();
             builder.AppendLine(question);
+            builder.AppendLine();
+            builder.AppendLine("### Retrieval query");
+            builder.AppendLine();
+            builder.AppendLine(retrievalQuery);
             builder.AppendLine();
             builder.AppendLine("### Retrieved chunks");
             builder.AppendLine();
@@ -352,8 +411,68 @@ namespace GetToKnowZaid.Services
 
         private static IEnumerable<string> SplitIntoChunks(string text, int maxLength)
         {
-            for (int i = 0; i < text.Length; i += maxLength)
-                yield return text.Substring(i, Math.Min(maxLength, text.Length - i));
+            var normalizedText = text.Replace("\r\n", "\n").Trim();
+
+            if (string.IsNullOrWhiteSpace(normalizedText))
+                yield break;
+
+            var currentChunk = new StringBuilder();
+            var paragraphs = normalizedText.Split(
+                "\n\n",
+                StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+            foreach (var paragraph in paragraphs)
+            {
+                foreach (var part in SplitLongParagraph(paragraph, maxLength))
+                {
+                    if (currentChunk.Length == 0)
+                    {
+                        currentChunk.Append(part);
+                        continue;
+                    }
+
+                    if (currentChunk.Length + 2 + part.Length <= maxLength)
+                    {
+                        currentChunk.AppendLine();
+                        currentChunk.AppendLine();
+                        currentChunk.Append(part);
+                        continue;
+                    }
+
+                    yield return currentChunk.ToString();
+                    currentChunk.Clear();
+                    currentChunk.Append(part);
+                }
+            }
+
+            if (currentChunk.Length > 0)
+                yield return currentChunk.ToString();
+        }
+
+        private static IEnumerable<string> SplitLongParagraph(string paragraph, int maxLength)
+        {
+            var start = 0;
+
+            while (start < paragraph.Length)
+            {
+                var remainingLength = paragraph.Length - start;
+
+                if (remainingLength <= maxLength)
+                {
+                    yield return paragraph[start..].Trim();
+                    yield break;
+                }
+
+                var splitAt = paragraph.LastIndexOf(' ', start + maxLength, maxLength);
+                if (splitAt <= start)
+                    splitAt = start + maxLength;
+
+                yield return paragraph[start..splitAt].Trim();
+                start = splitAt;
+
+                while (start < paragraph.Length && char.IsWhiteSpace(paragraph[start]))
+                    start++;
+            }
         }
 
         private static double CosineSimilarity(float[] v1, float[] v2)

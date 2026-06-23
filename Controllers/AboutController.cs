@@ -1,6 +1,7 @@
 using GetToKnowZaid.Models;
 using GetToKnowZaid.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace GetToKnowZaid.Controllers;
 
@@ -16,6 +17,7 @@ public class AboutController : ControllerBase
     }
 
     [HttpPost("ask")]
+    [EnableRateLimiting("chat")]
     public async Task<IActionResult> Ask([FromBody] ChatRequest request)
     {
         if (string.IsNullOrWhiteSpace(request.Question))
