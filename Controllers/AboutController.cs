@@ -34,7 +34,9 @@ public class AboutController : ControllerBase
         {
             Response.StatusCode = StatusCodes.Status400BadRequest;
             Response.ContentType = "text/plain; charset=utf-8";
-            await Response.WriteAsync("Question must be 2000 characters or fewer.", cancellationToken);
+            await Response.WriteAsync(
+                $"Question must be {ChatLimits.MaxQuestionLength} characters or fewer.",
+                cancellationToken);
             return;
         }
 

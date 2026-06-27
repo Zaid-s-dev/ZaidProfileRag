@@ -7,7 +7,7 @@ Portfolio site and AI assistant for Zaid Sanaullah, built with ASP.NET Core, sta
 - Static portfolio served from `wwwroot`
 - Streaming chat endpoint at `POST /api/about/ask`
 - Profile-grounded answers for questions about Zaid
-- General software/career answers for broader questions
+- Scope guardrails that block unrelated general-purpose queries
 - Rate limiting, health checks, and production security headers
 - Azure App Service deployment via GitHub Actions
 
@@ -36,6 +36,7 @@ Use `appsettings.example.json` as the template.
 | `RateLimiting:Chat:WindowSeconds` | Rate limit window in seconds |
 | `Storage:DataPath` | Writable runtime data directory. Leave empty to use `~/data` on Azure/Linux or `Data/` locally |
 | `PromptLogging:Enabled` | Enable markdown prompt logs. Keep `false` in production |
+| `ChatGuardrails:Enabled` | Block general-purpose queries unrelated to the portfolio. Keep `true` in production |
 
 ## API
 
@@ -94,6 +95,7 @@ In Azure App Service > Configuration > Application settings, add:
 | `AllowedHosts` | `your-domain.com;*.azurewebsites.net` |
 | `Storage__DataPath` | `/home/data` |
 | `PromptLogging__Enabled` | `false` |
+| `ChatGuardrails__Enabled` | `true` |
 | `RateLimiting__Chat__PermitLimit` | `10` |
 | `RateLimiting__Chat__WindowSeconds` | `60` |
 

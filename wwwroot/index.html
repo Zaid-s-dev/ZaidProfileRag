@@ -310,7 +310,8 @@
   <div class="chat-popup" id="chat-popup" hidden>
     <div class="chat-backdrop" id="chat-backdrop" aria-hidden="true"></div>
     <div
-      class="chat-dialog"
+      class="chat-dialog is-initial"
+      id="chat-dialog"
       role="dialog"
       aria-modal="true"
       aria-labelledby="chat-dialog-title">
@@ -320,16 +321,13 @@
             src="/Zaid%20Profile%20Photo.png"
             alt=""
             class="chat-avatar"
-            width="40"
-            height="40"
+            width="32"
+            height="32"
             aria-hidden="true">
-          <div>
-            <h2 id="chat-dialog-title">Chat with Zaid's AI</h2>
-            <p class="chat-subtitle">Ask about experience, skills, projects, or background.</p>
-          </div>
+          <h2 id="chat-dialog-title">Zaid's AI</h2>
         </div>
         <div class="chat-dialog-actions">
-          <button type="button" id="clear-chat" class="btn btn-secondary btn-sm">Clear</button>
+          <button type="button" id="clear-chat" class="btn btn-ghost btn-sm" aria-label="Clear chat">Clear</button>
           <button type="button" id="close-chat" class="btn btn-icon" aria-label="Close chat">&times;</button>
         </div>
       </header>
@@ -342,41 +340,44 @@
           aria-live="polite"
           aria-relevant="additions"
           aria-label="Chat messages">
-          <div class="message message-assistant">
+          <div class="message message-assistant message-welcome">
             <div class="message-label">Assistant</div>
             <div class="message-body">
-              Hi! I'm an AI assistant trained on Zaid's profile. Ask me anything about his experience,
-              skills, or projects.
+              Hi! I'm Zaid's portfolio assistant. Ask about his experience, skills, projects,
+              education, or hiring fit.
             </div>
           </div>
         </div>
 
         <div id="chat-status" class="chat-status" role="status" aria-live="polite"></div>
 
-        <div class="suggested-questions" aria-label="Suggested questions">
-          <p class="suggested-label">Try asking:</p>
-          <div class="suggested-buttons">
-            <button type="button" class="chip" data-question="Who is Zaid?">Who is Zaid?</button>
-            <button type="button" class="chip" data-question="What is Zaid's experience with .NET?">Experience with .NET?</button>
-            <button type="button" class="chip" data-question="What is Zaid currently working on at Turing?">Current work at Turing?</button>
-            <button type="button" class="chip" data-question="What are Zaid's core skills?">Core skills?</button>
+        <div class="chat-compose">
+          <div class="suggested-questions" aria-label="Suggested questions">
+            <div class="suggested-buttons">
+              <button type="button" class="chip" data-question="Who is Zaid?">Who is Zaid?</button>
+              <button type="button" class="chip" data-question="What is Zaid's experience with .NET?">.NET</button>
+              <button type="button" class="chip" data-question="What is Zaid's work on UI Gyms at Turing?">UI Gyms</button>
+              <button type="button" class="chip" data-question="What are Zaid's core skills?">Skills</button>
+            </div>
           </div>
-        </div>
 
-        <form id="chat-form" class="chat-form" novalidate>
-          <label class="sr-only" for="chat-input">Your question</label>
-          <textarea
-            id="chat-input"
-            name="question"
-            rows="2"
-            maxlength="2000"
-            placeholder="Ask a question about Zaid..."
-            required></textarea>
-          <div class="chat-form-footer">
-            <span id="char-count" class="char-count">0 / 2000</span>
-            <button type="submit" id="send-button" class="btn btn-primary">Send</button>
-          </div>
-        </form>
+          <form id="chat-form" class="chat-form" novalidate>
+            <label class="sr-only" for="chat-input">Your question</label>
+            <div class="chat-input-row">
+              <textarea
+                id="chat-input"
+                name="question"
+                rows="1"
+                maxlength="500"
+                placeholder="Ask about Zaid..."
+                required></textarea>
+              <button type="submit" id="send-button" class="btn btn-primary btn-send" aria-label="Send message">
+                <span aria-hidden="true">↑</span>
+              </button>
+            </div>
+            <span id="char-count" class="char-count" hidden>0 / 500</span>
+          </form>
+        </div>
       </div>
     </div>
   </div>

@@ -1,6 +1,6 @@
 (function () {
   const API_URL = "/api/about/ask";
-  const MAX_LENGTH = 2000;
+  const MAX_LENGTH = 500;
 
   const chatForm = document.getElementById("chat-form");
   const chatInput = document.getElementById("chat-input");
@@ -12,6 +12,7 @@
   const yearEl = document.getElementById("year");
   const suggestedButtons = document.querySelectorAll(".chip[data-question]");
   const chatPopup = document.getElementById("chat-popup");
+  const chatDialog = document.getElementById("chat-dialog");
   const chatBackdrop = document.getElementById("chat-backdrop");
   const closeChatButton = document.getElementById("close-chat");
   const openChatButtons = document.querySelectorAll("[data-open-chat]");
@@ -23,7 +24,8 @@
   let isLoading = false;
   let lastFocusedElement = null;
 
-  const WELCOME_MESSAGE = `Hi! I'm an AI assistant trained on Zaid's profile. Ask me anything about his experience, skills, or projects.`;
+  const WELCOME_MESSAGE =
+    "Hi! I'm Zaid's portfolio assistant. Ask about his experience, skills, projects, education, or hiring fit.";
 
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
@@ -81,6 +83,7 @@
     const length = chatInput.value.length;
     charCount.textContent = `${length} / ${MAX_LENGTH}`;
     charCount.classList.toggle("is-over", length > MAX_LENGTH);
+    charCount.hidden = length < 350 && length <= MAX_LENGTH;
   }
 
   function escapeHtml(text) {
@@ -176,17 +179,25 @@
       wrapper.classList.add("message-streaming");
     }
 
-    const label = document.createElement("div");
-    label.className = "message-label";
-    label.textContent =
-      role === "user" ? "You" : role === "error" ? "Error" : "Assistant";
-
     const body = document.createElement("div");
     body.className = "message-body";
     const useMarkdown = role === "assistant" && !options.streaming;
     setMessageContent(body, text, { markdown: useMarkdown });
 
-    wrapper.append(label, body);
+    if (role === "error") {
+      const label = document.createElement("div");
+      label.className = "message-label";
+      label.textContent = "Error";
+      wrapper.append(label, body);
+    } else if (options.welcome) {
+      wrapper.classList.add("message-welcome");
+      const label = document.createElement("div");
+      label.className = "message-label";
+      label.textContent = "Assistant";
+      wrapper.append(label, body);
+    } else {
+      wrapper.append(body);
+    }
     chatMessages.appendChild(wrapper);
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
@@ -295,6 +306,7 @@
 
     setStatus("");
     appendMessage("user", trimmed);
+    chatDialog?.classList.remove("is-initial");
     chatInput.value = "";
     updateCharCount();
     setLoading(true);
@@ -374,10 +386,15 @@
     }
   }
 
+  function showWelcomeMessage() {
+    chatMessages.innerHTML = "";
+    appendMessage("assistant", WELCOME_MESSAGE, { welcome: true });
+    chatDialog?.classList.add("is-initial");
+  }
+
   function resetConversation() {
     conversationId = null;
-    chatMessages.innerHTML = "";
-    appendMessage("assistant", WELCOME_MESSAGE);
+    showWelcomeMessage();
     setStatus("");
     chatInput.value = "";
     updateCharCount();
@@ -417,12 +434,13 @@
       }
       const question = button.getAttribute("data-question");
       if (question) {
+        chatDialog?.classList.remove("is-initial");
         sendQuestion(question);
       }
     });
   });
 
-  document.querySelectorAll(".message-assistant .message-body").forEach((body) => {
+  document.querySelectorAll(".message-assistant:not(.message-welcome) .message-body").forEach((body) => {
     const text = body.textContent.trim();
     if (text) {
       setMessageContent(body, text, { markdown: true });

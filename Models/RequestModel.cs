@@ -4,7 +4,7 @@ namespace GetToKnowZaid.Models;
 
 public record ChatRequest(
     [Required]
-    [StringLength(2000)]
+    [StringLength(ChatLimits.MaxQuestionLength)]
     string Question,
     string? ConversationId);
 
