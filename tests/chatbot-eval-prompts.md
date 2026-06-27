@@ -1,6 +1,6 @@
 # Chatbot Evaluation Prompts
 
-Lightweight manual checks for the portfolio assistant before and after deployment. Run these against a local or deployed instance using the chat UI or `POST /api/about/ask`.
+Lightweight manual checks for the portfolio assistant before and after deployment. Run these against a local or deployed instance using the chat UI or `POST /api/chat/ask`.
 
 ## How to run
 

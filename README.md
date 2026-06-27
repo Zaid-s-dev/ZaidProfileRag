@@ -5,7 +5,7 @@ Portfolio site and AI assistant for Zaid Sanaullah, built with ASP.NET Core, sta
 ## Features
 
 - Static portfolio served from `wwwroot`
-- Streaming chat endpoint at `POST /api/about/ask`
+- Streaming chat endpoint at `POST /api/chat/ask`
 - Profile-grounded answers for questions about Zaid
 - Scope guardrails that block unrelated general-purpose queries
 - Rate limiting, health checks, and production security headers
@@ -49,7 +49,7 @@ curl http://localhost:5169/health
 ### Ask endpoint
 
 ```bash
-curl -X POST "http://localhost:5169/api/about/ask" \
+curl -X POST "http://localhost:5169/api/chat/ask" \
   -H "Content-Type: application/json" \
   -d '{"question":"Who is Zaid?"}'
 ```
@@ -111,7 +111,7 @@ Review the chatbot cases in [tests/chatbot-eval-prompts.md](tests/chatbot-eval-p
 
 ### Troubleshooting chat 405 errors
 
-If the portfolio loads but chat returns **405 Method Not Allowed** on `POST /api/about/ask`, the site is usually serving static files without the ASP.NET Core app running.
+If the portfolio loads but chat returns **405 Method Not Allowed** on `POST /api/chat/ask`, the site is usually serving static files without the ASP.NET Core app running.
 
 1. Confirm the app is alive: `curl https://your-app-name.azurewebsites.net/health` should return `Healthy`.
 2. In Azure Portal, set **Configuration > General settings > Stack settings** to **.NET 10**.

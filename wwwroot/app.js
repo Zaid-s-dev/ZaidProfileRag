@@ -1,5 +1,5 @@
 (function () {
-  const API_URL = "/api/about/ask";
+  const API_URL = "/api/chat/ask";
   const MAX_LENGTH = 500;
 
   const chatForm = document.getElementById("chat-form");

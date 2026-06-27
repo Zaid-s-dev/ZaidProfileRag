@@ -24,7 +24,7 @@ echo "PASS: /"
 
 echo "Checking blank chat validation..."
 blank_status="$(curl -s -o /tmp/chat-blank.txt -w "%{http_code}" \
-  -X POST "${BASE_URL}/api/about/ask" \
+  -X POST "${BASE_URL}/api/chat/ask" \
   -H "Content-Type: application/json" \
   -d '{"question":""}')"
 if [[ "${blank_status}" != "400" ]]; then
@@ -37,7 +37,7 @@ echo "PASS: blank question rejected with 400"
 if [[ -n "${OPENAI_API_KEY:-}" ]]; then
   echo "Checking chat endpoint with OpenAI key..."
   chat_status="$(curl -s -o /tmp/chat-response.txt -w "%{http_code}" \
-    -X POST "${BASE_URL}/api/about/ask" \
+    -X POST "${BASE_URL}/api/chat/ask" \
     -H "Content-Type: application/json" \
     -d '{"question":"Who is Zaid?"}')"
   if [[ "${chat_status}" != "200" ]]; then

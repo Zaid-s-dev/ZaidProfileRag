@@ -9,9 +9,13 @@ var chatRateLimitWindowSeconds = builder.Configuration.GetValue<int?>("RateLimit
 
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
-    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.ForwardedHeaders =
+        ForwardedHeaders.XForwardedFor |
+        ForwardedHeaders.XForwardedProto |
+        ForwardedHeaders.XForwardedHost;
     options.KnownIPNetworks.Clear();
     options.KnownProxies.Clear();
+    options.ForwardLimit = null;
 });
 
 builder.Services.AddControllers();
@@ -42,7 +46,11 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+// Azure App Service terminates TLS at the front-end proxy.
+if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WEBSITE_SITE_NAME")))
+{
+    app.UseHttpsRedirection();
+}
 
 app.Use(async (context, next) =>
 {
@@ -53,9 +61,6 @@ app.Use(async (context, next) =>
     await next();
 });
 
-app.UseDefaultFiles();
-app.UseStaticFiles();
-
 app.UseRouting();
 app.UseRateLimiter();
 
@@ -64,6 +69,9 @@ app.MapGet("/error", () => Results.Problem(
     title: "Something went wrong",
     statusCode: StatusCodes.Status500InternalServerError));
 app.MapControllers();
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.Run();
 
