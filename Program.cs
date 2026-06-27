@@ -61,6 +61,14 @@ app.Use(async (context, next) =>
     await next();
 });
 
+app.UseWhen(
+    context => !context.Request.Path.StartsWithSegments("/api"),
+    staticBranch =>
+    {
+        staticBranch.UseDefaultFiles();
+        staticBranch.UseStaticFiles();
+    });
+
 app.UseRouting();
 app.UseRateLimiter();
 
@@ -69,9 +77,6 @@ app.MapGet("/error", () => Results.Problem(
     title: "Something went wrong",
     statusCode: StatusCodes.Status500InternalServerError));
 app.MapControllers();
-
-app.UseDefaultFiles();
-app.UseStaticFiles();
 
 app.Run();
 
