@@ -193,7 +193,10 @@
       const sender = document.createElement("span");
       sender.className = "message-sender";
       sender.textContent = "Assistant";
-      body.append(sender, document.createTextNode(` ${text}`));
+      const messageText = document.createElement("span");
+      messageText.className = "message-text";
+      messageText.textContent = text;
+      body.append(sender, messageText);
       wrapper.append(body);
     } else {
       const useMarkdown = role === "assistant" && !options.streaming;
