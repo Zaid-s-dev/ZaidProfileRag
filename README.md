@@ -109,6 +109,18 @@ Push to `main`. GitHub Actions builds, publishes, and deploys the app to Azure A
 
 Review the chatbot cases in [tests/chatbot-eval-prompts.md](tests/chatbot-eval-prompts.md).
 
+### Troubleshooting chat 405 errors
+
+If the portfolio loads but chat returns **405 Method Not Allowed** on `POST /api/about/ask`, the site is usually serving static files without the ASP.NET Core app running.
+
+1. Confirm the app is alive: `curl https://your-app-name.azurewebsites.net/health` should return `Healthy`.
+2. In Azure Portal, set **Configuration > General settings > Stack settings** to **.NET 10**.
+3. Open **Log stream** or **Diagnose and solve problems > Application Logs** and look for startup errors (missing runtime, bad config, etc.).
+4. Ensure `OpenAI__ApiKey` and `Storage__DataPath` (`/home/data` on Linux) are set under Application settings.
+5. Redeploy from `main` after fixing configuration.
+
+On Windows App Service, the included `web.config` disables WebDAV and routes all verbs through the ASP.NET Core module.
+
 ## Optional next steps
 
 - Add a custom domain and managed certificate in Azure

@@ -55,6 +55,8 @@ app.Use(async (context, next) =>
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
+
+app.UseRouting();
 app.UseRateLimiter();
 
 app.MapHealthChecks("/health");
