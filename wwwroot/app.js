@@ -25,7 +25,7 @@
   let lastFocusedElement = null;
 
   const WELCOME_MESSAGE =
-    "Hi! I'm Zaid's portfolio assistant. Ask about his experience, skills, projects, education, or hiring fit.";
+    "Hi! I answer questions about Zaid's experience, skills, projects, and hiring fit.";
 
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
@@ -181,21 +181,23 @@
 
     const body = document.createElement("div");
     body.className = "message-body";
-    const useMarkdown = role === "assistant" && !options.streaming;
-    setMessageContent(body, text, { markdown: useMarkdown });
 
     if (role === "error") {
+      setMessageContent(body, text, { markdown: false });
       const label = document.createElement("div");
       label.className = "message-label";
       label.textContent = "Error";
       wrapper.append(label, body);
     } else if (options.welcome) {
       wrapper.classList.add("message-welcome");
-      const label = document.createElement("div");
-      label.className = "message-label";
-      label.textContent = "Assistant";
-      wrapper.append(label, body);
+      const sender = document.createElement("span");
+      sender.className = "message-sender";
+      sender.textContent = "Assistant";
+      body.append(sender, document.createTextNode(` ${text}`));
+      wrapper.append(body);
     } else {
+      const useMarkdown = role === "assistant" && !options.streaming;
+      setMessageContent(body, text, { markdown: useMarkdown });
       wrapper.append(body);
     }
     chatMessages.appendChild(wrapper);
