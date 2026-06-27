@@ -9,13 +9,9 @@ var chatRateLimitWindowSeconds = builder.Configuration.GetValue<int?>("RateLimit
 
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
-    options.ForwardedHeaders =
-        ForwardedHeaders.XForwardedFor |
-        ForwardedHeaders.XForwardedProto |
-        ForwardedHeaders.XForwardedHost;
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
     options.KnownIPNetworks.Clear();
     options.KnownProxies.Clear();
-    options.ForwardLimit = null;
 });
 
 builder.Services.AddControllers();
@@ -46,11 +42,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-// Azure App Service terminates TLS at the front-end proxy.
-if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WEBSITE_SITE_NAME")))
-{
-    app.UseHttpsRedirection();
-}
+app.UseHttpsRedirection();
 
 app.Use(async (context, next) =>
 {
@@ -61,15 +53,8 @@ app.Use(async (context, next) =>
     await next();
 });
 
-app.UseWhen(
-    context => !context.Request.Path.StartsWithSegments("/api"),
-    staticBranch =>
-    {
-        staticBranch.UseDefaultFiles();
-        staticBranch.UseStaticFiles();
-    });
-
-app.UseRouting();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseRateLimiter();
 
 app.MapHealthChecks("/health");

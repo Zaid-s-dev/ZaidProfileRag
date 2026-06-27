@@ -24,16 +24,16 @@ jobs:
           dotnet-version: '10.x'
 
       - name: Build with dotnet
-        run: dotnet build GetToKnowZaid.csproj --configuration Release
+        run: dotnet build --configuration Release
 
       - name: dotnet publish
-        run: dotnet publish GetToKnowZaid.csproj -c Release -o ./publish
+        run: dotnet publish -c Release -o ${{env.DOTNET_ROOT}}/myapp
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
           name: .net-app
-          path: ./publish
+          path: ${{env.DOTNET_ROOT}}/myapp
 
   deploy:
     runs-on: ubuntu-latest
@@ -54,9 +54,6 @@ jobs:
           client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_92B7C31BF7254EC8BBACB45799300CAF }}
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_8C77999102944E599AF36B97DD2BF006 }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_AB398A3B99024B84847CC21944968242 }}
-
-      - name: Disable Oryx rebuild for pre-built deploy
-        run: az webapp config appsettings set --name zaid-s-dev --resource-group zaid-s-dev_group --settings SCM_DO_BUILD_DURING_DEPLOYMENT=false WEBSITE_RUN_FROM_PACKAGE=1
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp

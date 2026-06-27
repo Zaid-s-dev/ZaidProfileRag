@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.RateLimiting;
 namespace GetToKnowZaid.Controllers;
 
 [ApiController]
-[Route("api/chat")]
+[Route("api/[controller]")]
 public class AboutController : ControllerBase
 {
     private readonly AboutService _aboutService;

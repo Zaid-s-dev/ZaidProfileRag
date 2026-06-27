@@ -5,7 +5,7 @@ Portfolio site and AI assistant for Zaid Sanaullah, built with ASP.NET Core, sta
 ## Features
 
 - Static portfolio served from `wwwroot`
-- Streaming chat endpoint at `POST /api/chat/ask`
+- Streaming chat endpoint at `POST /api/about/ask`
 - Profile-grounded answers for questions about Zaid
 - Scope guardrails that block unrelated general-purpose queries
 - Rate limiting, health checks, and production security headers
@@ -49,7 +49,7 @@ curl http://localhost:5169/health
 ### Ask endpoint
 
 ```bash
-curl -X POST "http://localhost:5169/api/chat/ask" \
+curl -X POST "http://localhost:5169/api/about/ask" \
   -H "Content-Type: application/json" \
   -d '{"question":"Who is Zaid?"}'
 ```
@@ -108,18 +108,6 @@ Push to `main`. GitHub Actions builds, publishes, and deploys the app to Azure A
 ```
 
 Review the chatbot cases in [tests/chatbot-eval-prompts.md](tests/chatbot-eval-prompts.md).
-
-### Troubleshooting chat 405 errors
-
-If the portfolio loads but chat returns **405 Method Not Allowed** on `POST /api/chat/ask`, the site is usually serving static files without the ASP.NET Core app running.
-
-1. Confirm the app is alive: `curl https://your-app-name.azurewebsites.net/health` should return `Healthy`.
-2. In Azure Portal, set **Configuration > General settings > Stack settings** to **.NET 10**.
-3. Open **Log stream** or **Diagnose and solve problems > Application Logs** and look for startup errors (missing runtime, bad config, etc.).
-4. Ensure `OpenAI__ApiKey` and `Storage__DataPath` (`/home/data` on Linux) are set under Application settings.
-5. Redeploy from `main` after fixing configuration.
-
-On Windows App Service, the included `web.config` disables WebDAV and routes all verbs through the ASP.NET Core module.
 
 ## Optional next steps
 
