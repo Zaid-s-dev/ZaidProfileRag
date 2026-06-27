@@ -79,11 +79,7 @@ Manual responsible-AI and behavior checks live in [tests/chatbot-eval-prompts.md
 
 ### 2. Configure GitHub secrets
 
-Add this repository secret:
-
-- `AZURE_WEBAPP_PUBLISH_PROFILE`: contents of the downloaded publish profile
-
-Update `AZURE_WEBAPP_NAME` in [.github/workflows/azure-webapps-deploy.yml](.github/workflows/azure-webapps-deploy.yml) if your app name differs.
+The workflow [.github/workflows/main_zaid-s-dev.yml](.github/workflows/main_zaid-s-dev.yml) uses Azure OIDC login and expects the Azure service principal secrets created by the App Service deployment setup.
 
 ### 3. Configure Azure App Settings
 
@@ -92,7 +88,7 @@ In Azure App Service > Configuration > Application settings, add:
 | Name | Example |
 | --- | --- |
 | `OpenAI__ApiKey` | your OpenAI key |
-| `AllowedHosts` | `your-domain.com;*.azurewebsites.net` |
+| `AllowedHosts` | `*.azurewebsites.net` |
 | `Storage__DataPath` | `/home/data` |
 | `PromptLogging__Enabled` | `false` |
 | `ChatGuardrails__Enabled` | `true` |
