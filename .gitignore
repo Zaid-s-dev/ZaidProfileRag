@@ -1,6 +1,5 @@
 bin/
 obj/
-wwwroot/
 
 .DS_Store
 
@@ -12,3 +11,7 @@ Data/embeddings.db
 *.db
 
 Data/prompt-logs/
+
+__pycache__/
+*.pyc
+examples/**/__pycache__/

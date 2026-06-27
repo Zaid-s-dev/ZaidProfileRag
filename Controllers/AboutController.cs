@@ -10,35 +10,71 @@ namespace GetToKnowZaid.Controllers;
 public class AboutController : ControllerBase
 {
     private readonly AboutService _aboutService;
+    private readonly ILogger<AboutController> _logger;
 
-    public AboutController(AboutService aboutService)
+    public AboutController(AboutService aboutService, ILogger<AboutController> logger)
     {
         _aboutService = aboutService;
+        _logger = logger;
     }
 
     [HttpPost("ask")]
     [EnableRateLimiting("chat")]
-    public async Task Ask([FromBody] ChatRequest request, CancellationToken cancellationToken)
+    public async Task Ask([FromBody] ChatRequest? request, CancellationToken cancellationToken)
     {
+        if (request is null || string.IsNullOrWhiteSpace(request.Question))
+        {
+            Response.StatusCode = StatusCodes.Status400BadRequest;
+            Response.ContentType = "text/plain; charset=utf-8";
+            await Response.WriteAsync("Question is required.", cancellationToken);
+            return;
+        }
+
+        if (!ModelState.IsValid)
+        {
+            Response.StatusCode = StatusCodes.Status400BadRequest;
+            Response.ContentType = "text/plain; charset=utf-8";
+            await Response.WriteAsync("Question must be 2000 characters or fewer.", cancellationToken);
+            return;
+        }
+
         HttpContext.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpResponseBodyFeature>()?.DisableBuffering();
 
         Response.ContentType = "text/plain; charset=utf-8";
         Response.Headers.CacheControl = "no-cache";
 
-        await foreach (var update in _aboutService.StreamChatAnswerAsync(
-            request.Question,
-            request.ConversationId,
-            cancellationToken))
+        try
         {
-            if (update.ConversationId is not null)
+            await foreach (var update in _aboutService.StreamChatAnswerAsync(
+                request.Question.Trim(),
+                request.ConversationId,
+                cancellationToken))
             {
-                Response.Headers["X-Conversation-Id"] = update.ConversationId;
-            }
+                if (update.ConversationId is not null)
+                {
+                    Response.Headers["X-Conversation-Id"] = update.ConversationId;
+                }
 
-            if (update.Delta is not null)
+                if (update.Delta is not null)
+                {
+                    await Response.WriteAsync(update.Delta, cancellationToken);
+                    await Response.Body.FlushAsync(cancellationToken);
+                }
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            _logger.LogInformation("Chat request cancelled.");
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Chat request failed.");
+            if (!Response.HasStarted)
             {
-                await Response.WriteAsync(update.Delta, cancellationToken);
-                await Response.Body.FlushAsync(cancellationToken);
+                Response.StatusCode = StatusCodes.Status500InternalServerError;
+                await Response.WriteAsync(
+                    "Sorry, the assistant is temporarily unavailable. Please try again shortly.",
+                    cancellationToken);
             }
         }
     }

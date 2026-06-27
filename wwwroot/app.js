@@ -1,0 +1,433 @@
+(function () {
+  const API_URL = "/api/about/ask";
+  const MAX_LENGTH = 2000;
+
+  const chatForm = document.getElementById("chat-form");
+  const chatInput = document.getElementById("chat-input");
+  const chatMessages = document.getElementById("chat-messages");
+  const chatStatus = document.getElementById("chat-status");
+  const sendButton = document.getElementById("send-button");
+  const clearButton = document.getElementById("clear-chat");
+  const charCount = document.getElementById("char-count");
+  const yearEl = document.getElementById("year");
+  const suggestedButtons = document.querySelectorAll(".chip[data-question]");
+  const chatPopup = document.getElementById("chat-popup");
+  const chatBackdrop = document.getElementById("chat-backdrop");
+  const closeChatButton = document.getElementById("close-chat");
+  const openChatButtons = document.querySelectorAll("[data-open-chat]");
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeToggleIcon = document.getElementById("theme-toggle-icon");
+  const themeToggleLabel = document.getElementById("theme-toggle-label");
+
+  let conversationId = null;
+  let isLoading = false;
+  let lastFocusedElement = null;
+
+  const WELCOME_MESSAGE = `Hi! I'm an AI assistant trained on Zaid's profile. Ask me anything about his experience, skills, or projects.`;
+
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+
+  function getInitialTheme() {
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "light" || savedTheme === "dark") {
+      return savedTheme;
+    }
+
+    return window.matchMedia("(prefers-color-scheme: light)").matches
+      ? "light"
+      : "dark";
+  }
+
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
+
+    const isDark = theme === "dark";
+    themeToggleIcon.textContent = isDark ? "☀" : "☾";
+    themeToggleLabel.textContent = isDark ? "Light" : "Dark";
+    themeToggle.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode");
+  }
+
+  setTheme(getInitialTheme());
+
+  themeToggle.addEventListener("click", () => {
+    setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
+
+  function setLoading(loading) {
+    isLoading = loading;
+    chatInput.disabled = loading;
+    sendButton.disabled = loading;
+    clearButton.disabled = loading;
+    suggestedButtons.forEach((btn) => {
+      btn.disabled = loading;
+    });
+  }
+
+  function setStatus(message, type) {
+    chatStatus.textContent = message || "";
+    chatStatus.className = "chat-status";
+    if (type) {
+      chatStatus.classList.add(`is-${type}`);
+    }
+  }
+
+  function updateCharCount() {
+    const length = chatInput.value.length;
+    charCount.textContent = `${length} / ${MAX_LENGTH}`;
+    charCount.classList.toggle("is-over", length > MAX_LENGTH);
+  }
+
+  function escapeHtml(text) {
+    return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderInlineMarkdown(text) {
+    return escapeHtml(text)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  }
+
+  function renderMarkdown(text) {
+    const lines = text.replace(/\r\n/g, "\n").split("\n");
+    const blocks = [];
+    let index = 0;
+
+    while (index < lines.length) {
+      const line = lines[index];
+
+      if (/^\d+\.\s+/.test(line)) {
+        const items = [];
+        while (index < lines.length && /^\d+\.\s+/.test(lines[index])) {
+          items.push(lines[index].replace(/^\d+\.\s+/, ""));
+          index += 1;
+        }
+        blocks.push(
+          `<ol>${items.map((item) => `<li>${renderInlineMarkdown(item)}</li>`).join("")}</ol>`
+        );
+        continue;
+      }
+
+      if (/^\s*[-*]\s+/.test(line)) {
+        const items = [];
+        while (index < lines.length && /^\s*[-*]\s+/.test(lines[index])) {
+          items.push(lines[index].replace(/^\s*[-*]\s+/, ""));
+          index += 1;
+        }
+        blocks.push(
+          `<ul>${items.map((item) => `<li>${renderInlineMarkdown(item)}</li>`).join("")}</ul>`
+        );
+        continue;
+      }
+
+      if (line.trim() === "") {
+        index += 1;
+        continue;
+      }
+
+      const paragraphLines = [];
+      while (
+        index < lines.length &&
+        lines[index].trim() !== "" &&
+        !/^\d+\.\s+/.test(lines[index]) &&
+        !/^\s*[-*]\s+/.test(lines[index])
+      ) {
+        paragraphLines.push(lines[index]);
+        index += 1;
+      }
+
+      blocks.push(`<p>${renderInlineMarkdown(paragraphLines.join(" "))}</p>`);
+    }
+
+    return blocks.join("") || `<p>${renderInlineMarkdown(text)}</p>`;
+  }
+
+  function setMessageContent(body, text, { markdown = false } = {}) {
+    body.classList.toggle("markdown-body", markdown);
+    if (markdown) {
+      body.innerHTML = renderMarkdown(text);
+      return;
+    }
+
+    body.textContent = text;
+  }
+
+  function appendMessage(role, text, options = {}) {
+    const wrapper = document.createElement("div");
+    wrapper.className = `message message-${role}`;
+    if (options.loading) {
+      wrapper.classList.add("message-loading");
+    }
+    if (options.error) {
+      wrapper.classList.add("message-error");
+    }
+
+    if (options.streaming) {
+      wrapper.classList.add("message-streaming");
+    }
+
+    const label = document.createElement("div");
+    label.className = "message-label";
+    label.textContent =
+      role === "user" ? "You" : role === "error" ? "Error" : "Assistant";
+
+    const body = document.createElement("div");
+    body.className = "message-body";
+    const useMarkdown = role === "assistant" && !options.streaming;
+    setMessageContent(body, text, { markdown: useMarkdown });
+
+    wrapper.append(label, body);
+    chatMessages.appendChild(wrapper);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    return wrapper;
+  }
+
+  function createAssistantMessage() {
+    const wrapper = appendMessage("assistant", "", { streaming: true });
+    const body = wrapper.querySelector(".message-body");
+    return { wrapper, body };
+  }
+
+  function finishAssistantMessage(wrapper) {
+    wrapper.classList.remove("message-streaming");
+  }
+
+  function openChat() {
+    lastFocusedElement = document.activeElement;
+    chatPopup.hidden = false;
+    requestAnimationFrame(() => {
+      chatPopup.classList.add("is-open");
+    });
+    document.body.classList.add("chat-open");
+    chatInput.focus();
+  }
+
+  function closeChat() {
+    chatPopup.classList.remove("is-open");
+    document.body.classList.remove("chat-open");
+    window.setTimeout(() => {
+      if (!chatPopup.classList.contains("is-open")) {
+        chatPopup.hidden = true;
+      }
+    }, 200);
+
+    if (lastFocusedElement instanceof HTMLElement) {
+      lastFocusedElement.focus();
+    }
+  }
+
+  openChatButtons.forEach((button) => {
+    button.addEventListener("click", openChat);
+  });
+
+  closeChatButton.addEventListener("click", closeChat);
+  chatBackdrop.addEventListener("click", closeChat);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && chatPopup.classList.contains("is-open")) {
+      closeChat();
+    }
+  });
+
+  function parseValidationErrors(payload) {
+    if (!payload) {
+      return "Invalid request.";
+    }
+
+    if (typeof payload === "string") {
+      return payload;
+    }
+
+    if (payload.error) {
+      return payload.error;
+    }
+
+    if (payload.title && payload.errors) {
+      const messages = Object.values(payload.errors).flat();
+      return messages.join(" ") || payload.title;
+    }
+
+    if (payload.title) {
+      return payload.title;
+    }
+
+    return "Invalid request.";
+  }
+
+  async function readErrorPayload(response) {
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+      return null;
+    }
+
+    try {
+      return await response.json();
+    } catch {
+      return null;
+    }
+  }
+
+  async function sendQuestion(question) {
+    const trimmed = question.trim();
+
+    if (!trimmed) {
+      setStatus("Please enter a question.", "error");
+      chatInput.focus();
+      return;
+    }
+
+    if (trimmed.length > MAX_LENGTH) {
+      setStatus(`Question must be ${MAX_LENGTH} characters or fewer.`, "error");
+      chatInput.focus();
+      return;
+    }
+
+    setStatus("");
+    appendMessage("user", trimmed);
+    chatInput.value = "";
+    updateCharCount();
+    setLoading(true);
+    const { wrapper: assistantWrapper, body: assistantBody } = createAssistantMessage();
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: trimmed,
+          conversationId: conversationId,
+        }),
+      });
+
+      if (!response.ok) {
+        assistantWrapper.remove();
+        const payload = await readErrorPayload(response);
+
+        if (response.status === 400) {
+          const message = parseValidationErrors(payload);
+          appendMessage("error", message, { error: true });
+          setStatus(message, "error");
+          return;
+        }
+
+        if (response.status === 429) {
+          const message =
+            "Too many requests. Please wait a moment and try again.";
+          appendMessage("error", message, { error: true });
+          setStatus(message, "warning");
+          return;
+        }
+
+        const message = "Something went wrong. Please try again.";
+        appendMessage("error", message, { error: true });
+        setStatus(message, "error");
+        return;
+      }
+
+      const headerConversationId = response.headers.get("X-Conversation-Id");
+      if (headerConversationId) {
+        conversationId = headerConversationId;
+      }
+
+      const reader = response.body?.getReader();
+      if (!reader) {
+        throw new Error("Streaming is not supported in this browser.");
+      }
+
+      const decoder = new TextDecoder();
+      let streamedText = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) {
+          break;
+        }
+
+        streamedText += decoder.decode(value, { stream: true });
+        assistantBody.textContent = streamedText;
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      streamedText += decoder.decode();
+      const finalText = streamedText.trim() || "No answer returned.";
+      setMessageContent(assistantBody, finalText, { markdown: true });
+      finishAssistantMessage(assistantWrapper);
+    } catch {
+      assistantWrapper.remove();
+      const message = "Unable to reach the server. Please try again.";
+      appendMessage("error", message, { error: true });
+      setStatus(message, "error");
+    } finally {
+      setLoading(false);
+      chatInput.focus();
+    }
+  }
+
+  function resetConversation() {
+    conversationId = null;
+    chatMessages.innerHTML = "";
+    appendMessage("assistant", WELCOME_MESSAGE);
+    setStatus("");
+    chatInput.value = "";
+    updateCharCount();
+    chatInput.focus();
+  }
+
+  chatForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (isLoading) {
+      return;
+    }
+    sendQuestion(chatInput.value);
+  });
+
+  chatInput.addEventListener("input", updateCharCount);
+
+  chatInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      if (!isLoading) {
+        chatForm.requestSubmit();
+      }
+    }
+  });
+
+  clearButton.addEventListener("click", () => {
+    if (isLoading) {
+      return;
+    }
+    resetConversation();
+  });
+
+  suggestedButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (isLoading) {
+        return;
+      }
+      const question = button.getAttribute("data-question");
+      if (question) {
+        sendQuestion(question);
+      }
+    });
+  });
+
+  document.querySelectorAll(".message-assistant .message-body").forEach((body) => {
+    const text = body.textContent.trim();
+    if (text) {
+      setMessageContent(body, text, { markdown: true });
+    }
+  });
+
+  updateCharCount();
+})();

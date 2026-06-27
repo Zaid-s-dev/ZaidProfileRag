@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zaid Sanaullah — Senior Software Engineer portfolio and AI chat assistant.">
+  <title>Zaid Sanaullah | Senior Software Engineer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">Zaid Sanaullah</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><button type="button" class="nav-chat-btn" data-open-chat>Chat</button></li>
+          <li>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+              <span id="theme-toggle-icon" aria-hidden="true">☀</span>
+              <span id="theme-toggle-label">Light</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="about" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-main">
+          <div class="profile-photo-wrap">
+            <img
+              src="/Zaid%20Profile%20Photo.png"
+              alt="Portrait of Zaid Sanaullah"
+              class="profile-photo"
+              width="320"
+              height="320"
+              loading="eager">
+          </div>
+          <div class="hero-content">
+            <p class="eyebrow">Senior Software Engineer</p>
+            <h1>Zaid Sanaullah</h1>
+            <p class="location">Lahore, Pakistan</p>
+            <p class="summary">
+              Senior software engineer with 6+ years building production web applications, RESTful APIs,
+              and distributed backend systems. Currently at Turing delivering LLM evaluation infrastructure
+              and agent-training platforms; previously led full-stack delivery on a city-scale logistics
+              platform processing thousands of daily orders.
+            </p>
+            <ul class="contact-links">
+              <li><a href="mailto:zaid.s.dev@gmail.com">zaid.s.dev@gmail.com</a></li>
+              <li><a href="https://linkedin.com/in/zaid-s-dev" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="https://github.com/zaid-s-dev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="tel:+923352996065">+92 335 2996065</a></li>
+            </ul>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-open-chat>Ask me anything</button>
+              <a class="btn btn-secondary" href="#experience">View experience</a>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Highlights">
+          <h2>At a glance</h2>
+          <dl>
+            <div>
+              <dt>Experience</dt>
+              <dd>6+ years</dd>
+            </div>
+            <div>
+              <dt>Current role</dt>
+              <dd>Lead Backend Engineer at Turing</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>.NET, Python, Angular, LLM systems</dd>
+            </div>
+            <div>
+              <dt>Collaboration</dt>
+              <dd>Remote with European and US teams</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>Core Skills</h2>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Languages</h3>
+            <p>C#, JavaScript, TypeScript, Python, SQL, HTML/CSS</p>
+          </article>
+          <article class="skill-card">
+            <h3>Backend</h3>
+            <p>.NET Core, ASP.NET, FastAPI, Node.js, REST APIs, Microservices</p>
+          </article>
+          <article class="skill-card">
+            <h3>Frontend</h3>
+            <p>Angular, Blazor</p>
+          </article>
+          <article class="skill-card">
+            <h3>Databases</h3>
+            <p>PostgreSQL, SQL Server, MongoDB</p>
+          </article>
+          <article class="skill-card">
+            <h3>AI / LLM</h3>
+            <p>RLHF, LLM Evaluation, Prompt Engineering, Code Evaluation</p>
+          </article>
+          <article class="skill-card">
+            <h3>Integrations</h3>
+            <p>Stripe, JWT, WebSockets, Socket.io, Daily.co</p>
+          </article>
+          <article class="skill-card">
+            <h3>Practices</h3>
+            <p>API Design, SOLID, CI/CD, Code Reviews, Agile/Scrum, Git</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <h2>Experience</h2>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-date">Mar 2024 – Present</span>
+              <span class="timeline-location">Palo Alto, CA · Remote</span>
+            </div>
+            <h3>Turing</h3>
+            <div class="company-roles">
+              <article class="role">
+                <div class="role-header">
+                  <h4>Lead Backend Engineer</h4>
+                  <span>Jan 2026 – Present</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Owned the backend for UI Gyms, interactive browser environments for vision-language agent training, from design through production.</li>
+                  <li>Designed PostgreSQL schemas and Python/FastAPI REST APIs for gym configuration, task definitions, session lifecycle, and state management.</li>
+                  <li>Implemented concurrency and load controls for simultaneous agent runs.</li>
+                  <li>Built a Python pipeline to populate each gym's PostgreSQL schema with relationally consistent synthetic data across dozens of linked tables.</li>
+                  <li>Handled custom per-schema mapping, FK-aware generation, and post-processing.</li>
+                </ul>
+              </article>
+              <article class="role">
+                <div class="role-header">
+                  <h4>LLM Data Annotation Pod Lead</h4>
+                  <span>Sep 2025 – Dec 2025</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Led a pod of LLM data annotators, coordinating task execution, quality reviews, and delivery alignment for AI lab annotation workflows.</li>
+                </ul>
+              </article>
+              <article class="role">
+                <div class="role-header">
+                  <h4>LLM Data Annotator</h4>
+                  <span>Mar 2024 – Aug 2025</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Evaluated frontier AI models on complex coding tasks, assessing correctness, reasoning quality, efficiency, and adherence to best practices across multiple languages.</li>
+                  <li>Provided ideal solutions and expert reference outputs for coding prompts, supporting model training, benchmarking, and quality improvement workflows.</li>
+                  <li>Contributed to RLHF and code-evaluation pipelines by delivering high-quality annotations, preference signals, and feedback used to align LLM outputs with expected standards.</li>
+                </ul>
+              </article>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-date">Mar 2022 – Jun 2024</span>
+              <span class="timeline-location">Lahore, Pakistan · Hybrid</span>
+            </div>
+            <h3>MeshLogix Solutions</h3>
+            <div class="company-roles">
+              <article class="role">
+                <div class="role-header">
+                  <h4>Lead Software Developer</h4>
+                  <span>May 2023 – Jun 2024</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Led development of Mandoob Tuwaiq, a city-scale delivery platform with admin dashboard and mobile APIs on C#, .NET Core, and SQL Server, serving thousands of daily transactions.</li>
+                  <li>Designed and implemented core modules for order routing, live GPS tracking, driver scheduling, and multi-gateway payment processing.</li>
+                  <li>Led a full-stack migration from legacy ASP.NET to .NET Core, reducing response times and simplifying future feature development.</li>
+                  <li>Shipped Focus Time, a video-powered productivity app with streak-based gamification, using Blazor, .NET Core, and the Daily.co real-time video API.</li>
+                </ul>
+              </article>
+              <article class="role">
+                <div class="role-header">
+                  <h4>Software Developer</h4>
+                  <span>Mar 2022 – May 2023</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Built and maintained admin panels and RESTful APIs powering logistics and productivity products across multiple client deployments.</li>
+                  <li>Owned feature delivery for order lifecycle management, real-time status updates, and Stripe/payment gateway integrations.</li>
+                </ul>
+              </article>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-date">Aug 2020 – Apr 2023</span>
+              <span class="timeline-location">Paris, France · Remote Part-Time</span>
+            </div>
+            <h3>PlatformCore</h3>
+            <div class="company-roles">
+              <article class="role">
+                <div class="role-header">
+                  <h4>Software Developer</h4>
+                  <span>Aug 2020 – Apr 2023</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Engineered modular Angular components and drove migration from LoopBack 3 to LoopBack 4 with MongoDB, adopting a microservice architecture that improved scalability.</li>
+                  <li>Unified seven social media and blogging platforms into a single content management workflow.</li>
+                  <li>Implemented JWT authentication and Stripe billing for secure multi-tenant access and automated subscription management.</li>
+                </ul>
+              </article>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-date">Sep 2021 – Feb 2022</span>
+              <span class="timeline-location">Lahore, Pakistan</span>
+            </div>
+            <h3>Auto SmartTech</h3>
+            <div class="company-roles">
+              <article class="role">
+                <div class="role-header">
+                  <h4>Software Developer</h4>
+                  <span>Sep 2021 – Feb 2022</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Built features for an Examination Management Tool for the University of West London and a Language Testing Platform for the UK Ministry of Defence.</li>
+                  <li>Covered exam scheduling, secure test delivery, automated scoring, and candidate management using Angular and .NET Core.</li>
+                </ul>
+              </article>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-date">Apr 2020 – Aug 2021</span>
+              <span class="timeline-location">Lahore, Pakistan</span>
+            </div>
+            <h3>Best of PK</h3>
+            <div class="company-roles">
+              <article class="role">
+                <div class="role-header">
+                  <h4>Web Developer</h4>
+                  <span>Apr 2020 – Aug 2021</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Created Best of PK IMS, an end-to-end inventory management system with sales analytics and accounting dashboards using ASP.NET MVC and SQL Server.</li>
+                </ul>
+              </article>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-date">Jan 2020 – Mar 2020</span>
+              <span class="timeline-location">Lahore, Pakistan</span>
+            </div>
+            <h3>Spectam Solutions</h3>
+            <div class="company-roles">
+              <article class="role">
+                <div class="role-header">
+                  <h4>Junior Software Developer</h4>
+                  <span>Jan 2020 – Mar 2020</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Developed Ziksuka Basta, a student progress monitoring app with interactive chart visualizations of grades, attendance, and participation trends.</li>
+                </ul>
+              </article>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="container">
+        <h2>Education</h2>
+        <article class="education-card">
+          <div class="timeline-meta">
+            <span class="timeline-date">Sep 2018 – Jul 2022</span>
+          </div>
+          <h3>Bachelor of Science in Business and Information Technology (BBIT)</h3>
+          <p>Virtual University of Pakistan</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Zaid Sanaullah. Built with ASP.NET Core.</p>
+    </div>
+  </footer>
+
+  <button type="button" class="chat-fab" id="chat-fab" aria-label="Open chat" data-open-chat>
+    <span class="chat-fab-icon" aria-hidden="true">💬</span>
+    <span class="chat-fab-label">Chat</span>
+  </button>
+
+  <div class="chat-popup" id="chat-popup" hidden>
+    <div class="chat-backdrop" id="chat-backdrop" aria-hidden="true"></div>
+    <div
+      class="chat-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="chat-dialog-title">
+      <header class="chat-dialog-header">
+        <div class="chat-dialog-title">
+          <img
+            src="/Zaid%20Profile%20Photo.png"
+            alt=""
+            class="chat-avatar"
+            width="40"
+            height="40"
+            aria-hidden="true">
+          <div>
+            <h2 id="chat-dialog-title">Chat with Zaid's AI</h2>
+            <p class="chat-subtitle">Ask about experience, skills, projects, or background.</p>
+          </div>
+        </div>
+        <div class="chat-dialog-actions">
+          <button type="button" id="clear-chat" class="btn btn-secondary btn-sm">Clear</button>
+          <button type="button" id="close-chat" class="btn btn-icon" aria-label="Close chat">&times;</button>
+        </div>
+      </header>
+
+      <div class="chat-panel">
+        <div
+          id="chat-messages"
+          class="chat-messages"
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions"
+          aria-label="Chat messages">
+          <div class="message message-assistant">
+            <div class="message-label">Assistant</div>
+            <div class="message-body">
+              Hi! I'm an AI assistant trained on Zaid's profile. Ask me anything about his experience,
+              skills, or projects.
+            </div>
+          </div>
+        </div>
+
+        <div id="chat-status" class="chat-status" role="status" aria-live="polite"></div>
+
+        <div class="suggested-questions" aria-label="Suggested questions">
+          <p class="suggested-label">Try asking:</p>
+          <div class="suggested-buttons">
+            <button type="button" class="chip" data-question="Who is Zaid?">Who is Zaid?</button>
+            <button type="button" class="chip" data-question="What is Zaid's experience with .NET?">Experience with .NET?</button>
+            <button type="button" class="chip" data-question="What is Zaid currently working on at Turing?">Current work at Turing?</button>
+            <button type="button" class="chip" data-question="What are Zaid's core skills?">Core skills?</button>
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-form" novalidate>
+          <label class="sr-only" for="chat-input">Your question</label>
+          <textarea
+            id="chat-input"
+            name="question"
+            rows="2"
+            maxlength="2000"
+            placeholder="Ask a question about Zaid..."
+            required></textarea>
+          <div class="chat-form-footer">
+            <span id="char-count" class="char-count">0 / 2000</span>
+            <button type="submit" id="send-button" class="btn btn-primary">Send</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
