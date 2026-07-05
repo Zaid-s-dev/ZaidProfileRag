@@ -96,10 +96,12 @@ namespace GetToKnowZaid.Services
         {
             _logger = logger;
 
-            var apiKey = config["OpenAI:ApiKey"];
+            var apiKey = config["OpenAI:ApiKey"]
+                ?? Environment.GetEnvironmentVariable("OPENAI_API_KEY");
 
             if (string.IsNullOrWhiteSpace(apiKey))
-                throw new InvalidOperationException("Missing OpenAI:ApiKey in configuration.");
+                throw new InvalidOperationException(
+                    "Missing OpenAI API key. Set OpenAI:ApiKey or OPENAI_API_KEY.");
 
             var client = new OpenAIClient(apiKey);
 
@@ -124,6 +126,9 @@ namespace GetToKnowZaid.Services
 
             InitializeDatabase();
             LoadPolicyIntoDatabaseAsync().GetAwaiter().GetResult();
+
+            var chunkCount = GetPolicyChunkCount();
+            _logger.LogInformation("Profile chunk store contains {ChunkCount} embedded chunks.", chunkCount);
         }
 
         private static string ResolveDataRoot(IConfiguration config)
@@ -434,14 +439,7 @@ namespace GetToKnowZaid.Services
             CancellationToken cancellationToken)
         {
             var retrievalQuery = await BuildRetrievalQueryAsync(question, history);
-
-            var queryEmbedding = await _embeddingClient.GenerateEmbeddingAsync(retrievalQuery, cancellationToken: cancellationToken);
-            var queryVector = queryEmbedding.Value.ToFloats().ToArray();
-
-            var topChunks = GetTopChunks(queryVector, RetrievalChunkCount);
-            var context = topChunks.Count == 0
-                ? "No profile context was retrieved for this question."
-                : string.Join("\n\n", topChunks);
+            var (topChunks, context) = await BuildProfileContextAsync(retrievalQuery, cancellationToken);
 
             List<ChatMessage> messages =
             [
@@ -460,6 +458,44 @@ namespace GetToKnowZaid.Services
             messages.Add(ChatMessage.CreateUserMessage(question));
 
             return new PreparedChatTurn(conversationId, retrievalQuery, topChunks, messages);
+        }
+
+        private async Task<(List<string> TopChunks, string Context)> BuildProfileContextAsync(
+            string retrievalQuery,
+            CancellationToken cancellationToken)
+        {
+            if (GetPolicyChunkCount() == 0)
+            {
+                _logger.LogWarning("No embedded profile chunks found; using full profile text.");
+                return ([], await File.ReadAllTextAsync(_aboutPath, cancellationToken));
+            }
+
+            try
+            {
+                var queryEmbedding = await _embeddingClient.GenerateEmbeddingAsync(
+                    retrievalQuery,
+                    cancellationToken: cancellationToken);
+                var queryVector = queryEmbedding.Value.ToFloats().ToArray();
+                var topChunks = GetTopChunks(queryVector, RetrievalChunkCount);
+                if (topChunks.Count > 0)
+                    return (topChunks, string.Join("\n\n", topChunks));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Embedding retrieval failed; using full profile text.");
+            }
+
+            return ([], await File.ReadAllTextAsync(_aboutPath, cancellationToken));
+        }
+
+        private int GetPolicyChunkCount()
+        {
+            using var conn = new SqliteConnection($"Data Source={_dbPath}");
+            conn.Open();
+
+            var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT COUNT(*) FROM PolicyChunks";
+            return Convert.ToInt32(cmd.ExecuteScalar());
         }
 
         private sealed record PreparedChatTurn(
