@@ -81,13 +81,15 @@ Manual responsible-AI and behavior checks live in [tests/chatbot-eval-prompts.md
 
 The workflow [.github/workflows/main_zaid-s-dev.yml](.github/workflows/main_zaid-s-dev.yml) uses Azure OIDC login and expects the Azure service principal secrets created by the App Service deployment setup.
 
-### 3. Configure Azure App Settings
+### 3. Configure Azure secrets
 
-In Azure App Service > Configuration > Application settings, add:
+Store secrets in Azure, not in git or GitHub Actions. The app reads `OpenAI:ApiKey` from configuration, which maps to the App Service setting `OpenAI__ApiKey`.
 
-| Name | Example |
+In **Azure Portal → App Service → Environment variables**, add:
+
+| Name | Value |
 | --- | --- |
-| `OpenAI__ApiKey` | your OpenAI key |
+| `OpenAI__ApiKey` | your OpenAI key, or a Key Vault reference (see below) |
 | `AllowedHosts` | `*.azurewebsites.net` |
 | `Storage__DataPath` | `/home/data` |
 | `PromptLogging__Enabled` | `false` |
@@ -95,7 +97,11 @@ In Azure App Service > Configuration > Application settings, add:
 | `RateLimiting__Chat__PermitLimit` | `10` |
 | `RateLimiting__Chat__WindowSeconds` | `60` |
 
-Do not commit secrets to git.
+App Service encrypts application settings at rest. For Key Vault, store the secret in Azure Key Vault and set `OpenAI__ApiKey` to a Key Vault reference such as:
+
+`@Microsoft.KeyVault(SecretUri=https://<vault-name>.vault.azure.net/secrets/<secret-name>/)`
+
+Enable a managed identity on the App Service and grant it **Get** permission on that secret. GitHub Actions only deploys code; it does not need your OpenAI key.
 
 ### 4. Deploy
 

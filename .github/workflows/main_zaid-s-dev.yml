@@ -55,20 +55,6 @@ jobs:
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_8C77999102944E599AF36B97DD2BF006 }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_AB398A3B99024B84847CC21944968242 }}
 
-      - name: Configure Azure App Settings
-        uses: azure/cli@v2
-        with:
-          azcliversion: agentazcliversion
-          inlineScript: |
-            RG=$(az webapp list --query "[?name=='zaid-s-dev'].resourceGroup | [0]" -o tsv)
-            az webapp config appsettings set \
-              --name zaid-s-dev \
-              --resource-group "$RG" \
-              --settings \
-                OpenAI__ApiKey="${{ secrets.OPENAI_API_KEY }}" \
-                OPENAI_API_KEY="${{ secrets.OPENAI_API_KEY }}" \
-                Storage__DataPath="/home/data"
-
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
