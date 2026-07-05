@@ -12,6 +12,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
     options.KnownIPNetworks.Clear();
     options.KnownProxies.Clear();
+    options.ForwardLimit = null;
 });
 
 builder.Services.AddControllers();
@@ -38,11 +39,24 @@ app.UseForwardedHeaders();
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/error");
+    app.UseExceptionHandler(errorApp =>
+    {
+        errorApp.Run(async context =>
+        {
+            context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+            context.Response.ContentType = "text/plain; charset=utf-8";
+            await context.Response.WriteAsync(
+                "Sorry, the assistant is temporarily unavailable. Please try again shortly.");
+        });
+    });
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+// Azure App Service terminates TLS at the front-end proxy and forwards HTTP to Kestrel.
+if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WEBSITE_SITE_NAME")))
+{
+    app.UseHttpsRedirection();
+}
 
 app.Use(async (context, next) =>
 {
@@ -53,8 +67,13 @@ app.Use(async (context, next) =>
     await next();
 });
 
-app.UseDefaultFiles();
-app.UseStaticFiles();
+app.UseWhen(
+    context => !context.Request.Path.StartsWithSegments("/api"),
+    staticBranch =>
+    {
+        staticBranch.UseDefaultFiles();
+        staticBranch.UseStaticFiles();
+    });
 app.UseRateLimiter();
 
 app.MapHealthChecks("/health");

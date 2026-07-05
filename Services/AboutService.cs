@@ -92,7 +92,7 @@ namespace GetToKnowZaid.Services
         private readonly bool _promptLoggingEnabled;
         private readonly bool _scopeGuardEnabled;
 
-        public AboutService(IConfiguration config, ILogger<AboutService> logger)
+        public AboutService(IConfiguration config, IWebHostEnvironment environment, ILogger<AboutService> logger)
         {
             _logger = logger;
 
@@ -109,7 +109,7 @@ namespace GetToKnowZaid.Services
             var dataRoot = ResolveDataRoot(config);
             Directory.CreateDirectory(dataRoot);
 
-            _aboutPath = Path.Combine(Directory.GetCurrentDirectory(), "Data", "about.txt");
+            _aboutPath = Path.Combine(environment.ContentRootPath, "Data", "about.txt");
             _dbPath = Path.Combine(dataRoot, "embeddings.db");
 
             _promptLoggingEnabled = config.GetValue("PromptLogging:Enabled", false);

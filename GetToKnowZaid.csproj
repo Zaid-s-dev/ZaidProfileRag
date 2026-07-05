@@ -11,4 +11,8 @@
     <PackageReference Include="OpenAI" Version="2.5.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="Data\about.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
