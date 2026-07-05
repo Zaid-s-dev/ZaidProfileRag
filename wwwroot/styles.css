@@ -831,10 +831,11 @@ a:hover {
 }
 
 .message-assistant:not(.message-welcome) .message-body {
-  background: transparent;
-  border: none;
-  padding: 0.15rem 0.25rem;
-  color: var(--text-muted);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px 10px 10px 4px;
+  padding: 0.45rem 0.6rem;
+  color: var(--text);
 }
 
 .message-body.markdown-body {
@@ -846,7 +847,7 @@ a:hover {
 }
 
 .message-assistant:not(.message-welcome) .message-body.markdown-body {
-  color: var(--text);
+  white-space: normal;
 }
 
 .message-body.markdown-body p {
