@@ -108,7 +108,7 @@ namespace GetToKnowZaid.Services
                 }
 
                 throw new InvalidOperationException(
-                    "Missing OpenAI API key. In Azure App Service, set application setting OpenAI__ApiKey.");
+                    "Missing OpenAI API key. In Azure App Service, set application setting OpenAI_ApiKey or OpenAI__ApiKey.");
             }
 
             var client = new OpenAIClient(apiKey);

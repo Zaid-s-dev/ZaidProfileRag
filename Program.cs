@@ -35,18 +35,21 @@ builder.Services.AddSingleton<AboutService>();
 
 var app = builder.Build();
 
+OpenAiApiKeyResolver.LogConfigurationPresence(builder.Configuration, app.Logger);
+
 if (string.IsNullOrWhiteSpace(OpenAiApiKeyResolver.Resolve(builder.Configuration)))
 {
     if (OpenAiApiKeyResolver.HasUnresolvedKeyVaultReference(builder.Configuration))
     {
         app.Logger.LogWarning(
-            "OpenAI__ApiKey is a Key Vault reference but could not be resolved. " +
-            "Enable a managed identity on the App Service and grant it Key Vault secret Get permission.");
+            "OpenAI API key Key Vault reference could not be resolved. " +
+            "Enable a system-assigned managed identity on the App Service and grant it Key Vault secret Get permission, " +
+            "or use Pull reference values in Environment variables.");
     }
     else
     {
         app.Logger.LogWarning(
-            "OpenAI API key is not configured. Set App Service application setting OpenAI__ApiKey.");
+            "OpenAI API key is not configured. Set App Service application setting OpenAI_ApiKey or OpenAI__ApiKey.");
     }
 }
 

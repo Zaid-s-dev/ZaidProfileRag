@@ -22,11 +22,30 @@ internal static class OpenAiApiKeyResolver
         GetCandidates(config).Any(candidate =>
             candidate?.StartsWith("@Microsoft.KeyVault(", StringComparison.OrdinalIgnoreCase) == true);
 
+    public static void LogConfigurationPresence(IConfiguration config, ILogger logger)
+    {
+        logger.LogInformation(
+            "OpenAI key sources: OpenAI:ApiKey={Nested}, OpenAI_ApiKey config={Flat}, " +
+            "env OpenAI_ApiKey={EnvSingle}, env OpenAI__ApiKey={EnvDouble}, env OPENAI_API_KEY={EnvStd}",
+            Describe(config["OpenAI:ApiKey"]),
+            Describe(config["OpenAI_ApiKey"]),
+            Describe(Environment.GetEnvironmentVariable("OpenAI_ApiKey")),
+            Describe(Environment.GetEnvironmentVariable("OpenAI__ApiKey")),
+            Describe(Environment.GetEnvironmentVariable("OPENAI_API_KEY")));
+    }
+
     private static IEnumerable<string?> GetCandidates(IConfiguration config) =>
     [
         config["OpenAI:ApiKey"],
+        config["OpenAI_ApiKey"],
+        config["OPENAI_API_KEY"],
         Environment.GetEnvironmentVariable("OpenAI__ApiKey"),
         Environment.GetEnvironmentVariable("OpenAI_ApiKey"),
         Environment.GetEnvironmentVariable("OPENAI_API_KEY"),
     ];
+
+    private static string Describe(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? "missing"
+        : value.StartsWith("@Microsoft.KeyVault(", StringComparison.OrdinalIgnoreCase) ? "keyvault-ref"
+        : "set";
 }
