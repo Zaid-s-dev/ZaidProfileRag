@@ -48,3 +48,8 @@ Developed Ziksuka Basta, a student progress monitoring app with interactive char
 
 Education:
 Bachelor of Science in Business and Information Technology (BBIT), Virtual University of Pakistan, September 2018 to July 2022.
+
+Certifications:
+Building with the Claude API - Anthropic, July 2026. Credential ID: ubup5bmka743. Verify: https://verify.skilljar.com/c/ubup5bmka743
+Machine Learning Specialization - Stanford University, February 2025. Credential ID: D8OE61INYRNI. Verify: https://www.coursera.org/account/accomplishments/specialization/D8OE61INYRNI
+IBM Data Science Specialization - IBM, November 2022. Credential ID: QUV85T32J8Q4. Verify: https://www.coursera.org/account/accomplishments/specialization/certificate/QUV85T32J8Q4
