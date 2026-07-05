@@ -96,12 +96,20 @@ namespace GetToKnowZaid.Services
         {
             _logger = logger;
 
-            var apiKey = config["OpenAI:ApiKey"]
-                ?? Environment.GetEnvironmentVariable("OPENAI_API_KEY");
+            var apiKey = OpenAiApiKeyResolver.Resolve(config);
 
             if (string.IsNullOrWhiteSpace(apiKey))
+            {
+                if (OpenAiApiKeyResolver.HasUnresolvedKeyVaultReference(config))
+                {
+                    throw new InvalidOperationException(
+                        "OpenAI API key Key Vault reference could not be resolved. " +
+                        "Check the App Service managed identity and Key Vault secret permissions.");
+                }
+
                 throw new InvalidOperationException(
-                    "Missing OpenAI API key. Set OpenAI:ApiKey or OPENAI_API_KEY.");
+                    "Missing OpenAI API key. In Azure App Service, set application setting OpenAI__ApiKey.");
+            }
 
             var client = new OpenAIClient(apiKey);
 
@@ -133,7 +141,9 @@ namespace GetToKnowZaid.Services
 
         private static string ResolveDataRoot(IConfiguration config)
         {
-            var configuredPath = config["Storage:DataPath"];
+            var configuredPath = config["Storage:DataPath"]
+                ?? Environment.GetEnvironmentVariable("Storage__DataPath")
+                ?? Environment.GetEnvironmentVariable("Storage_DataPath");
             if (!string.IsNullOrWhiteSpace(configuredPath))
                 return Path.GetFullPath(configuredPath);
 

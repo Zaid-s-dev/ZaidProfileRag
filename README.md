@@ -90,8 +90,13 @@ In **Azure Portal → App Service → Environment variables**, add:
 | Name | Value |
 | --- | --- |
 | `OpenAI__ApiKey` | your OpenAI key, or a Key Vault reference (see below) |
-| `AllowedHosts` | `*.azurewebsites.net` |
+
+Use **double underscores** (`__`) in App Service setting names so ASP.NET Core maps them to nested config (`OpenAI__ApiKey` → `OpenAI:ApiKey`). A single underscore such as `OpenAI_ApiKey` does not map automatically, though the app also checks `OPENAI_API_KEY` and `OpenAI_ApiKey` as fallbacks.
+
+| Name | Value |
+| --- | --- |
 | `Storage__DataPath` | `/home/data` |
+| `AllowedHosts` | `*.azurewebsites.net` |
 | `PromptLogging__Enabled` | `false` |
 | `ChatGuardrails__Enabled` | `true` |
 | `RateLimiting__Chat__PermitLimit` | `10` |
