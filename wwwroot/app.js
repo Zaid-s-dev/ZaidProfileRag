@@ -13,6 +13,7 @@
   const suggestedButtons = document.querySelectorAll(".chip[data-question]");
   const chatPopup = document.getElementById("chat-popup");
   const chatDialog = document.getElementById("chat-dialog");
+  const chatCompose = document.querySelector(".chat-compose");
   const chatBackdrop = document.getElementById("chat-backdrop");
   const closeChatButton = document.getElementById("close-chat");
   const openChatButtons = document.querySelectorAll("[data-open-chat]");
@@ -60,6 +61,61 @@
   themeToggle.addEventListener("click", () => {
     setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   });
+
+  function scrollMessagesToBottom() {
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function isMobileChat() {
+    return window.matchMedia("(max-width: 600px)").matches;
+  }
+
+  function syncChatComposeState() {
+    if (!chatCompose || !chatDialog) {
+      return;
+    }
+
+    chatCompose.classList.toggle(
+      "is-active",
+      !chatDialog.classList.contains("is-initial"));
+  }
+
+  function setChatActive() {
+    chatDialog?.classList.remove("is-initial");
+    syncChatComposeState();
+  }
+
+  function setChatInitial() {
+    chatDialog?.classList.add("is-initial");
+    syncChatComposeState();
+  }
+
+  function updateMobileChatViewport() {
+    if (!chatDialog || !isMobileChat()) {
+      chatDialog?.classList.remove("is-keyboard-open");
+      chatDialog?.style.removeProperty("--chat-viewport-height");
+      return;
+    }
+
+    const viewport = window.visualViewport;
+    if (!viewport) {
+      return;
+    }
+
+    const keyboardOpen = viewport.height < window.innerHeight * 0.75;
+    if (keyboardOpen) {
+      chatDialog.style.setProperty("--chat-viewport-height", `${viewport.height}px`);
+      chatDialog.classList.add("is-keyboard-open");
+    } else {
+      chatDialog.style.removeProperty("--chat-viewport-height");
+      chatDialog.classList.remove("is-keyboard-open");
+    }
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", updateMobileChatViewport);
+    window.visualViewport.addEventListener("scroll", updateMobileChatViewport);
+  }
 
   function setLoading(loading) {
     isLoading = loading;
@@ -204,7 +260,7 @@
       wrapper.append(body);
     }
     chatMessages.appendChild(wrapper);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+    scrollMessagesToBottom();
 
     return wrapper;
   }
@@ -311,7 +367,7 @@
 
     setStatus("");
     appendMessage("user", trimmed);
-    chatDialog?.classList.remove("is-initial");
+    setChatActive();
     chatInput.value = "";
     updateCharCount();
     setLoading(true);
@@ -373,7 +429,7 @@
 
         streamedText += decoder.decode(value, { stream: true });
         assistantBody.textContent = streamedText;
-        chatMessages.scrollTop = chatMessages.scrollHeight;
+        scrollMessagesToBottom();
       }
 
       streamedText += decoder.decode();
@@ -394,7 +450,7 @@
   function showWelcomeMessage() {
     chatMessages.innerHTML = "";
     appendMessage("assistant", WELCOME_MESSAGE, { welcome: true });
-    chatDialog?.classList.add("is-initial");
+    setChatInitial();
   }
 
   function resetConversation() {
@@ -415,6 +471,11 @@
   });
 
   chatInput.addEventListener("input", updateCharCount);
+
+  chatInput.addEventListener("focus", () => {
+    scrollMessagesToBottom();
+    updateMobileChatViewport();
+  });
 
   chatInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey) {
@@ -439,7 +500,7 @@
       }
       const question = button.getAttribute("data-question");
       if (question) {
-        chatDialog?.classList.remove("is-initial");
+        setChatActive();
         sendQuestion(question);
       }
     });
@@ -453,4 +514,5 @@
   });
 
   updateCharCount();
+  syncChatComposeState();
 })();
