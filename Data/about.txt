@@ -1,50 +1,51 @@
-Zaid Sanaullah is a Senior Software Engineer based in Lahore, Pakistan.
+Zaid Sanaullah is a Senior .NET Backend Engineer based in Lahore, Pakistan.
 
 Contact:
 Phone: +923352996065
 Email: zaid.s.dev@gmail.com
 LinkedIn: https://linkedin.com/in/zaid-s-dev
 GitHub: https://github.com/zaid-s-dev
+Upwork: https://www.upwork.com/freelancers/zaidsdev
+Toptal: https://www.toptal.com/developers/resume/zaid-sanaullah#Wawlw0
 
 Summary:
-Senior software engineer with 6+ years building production web applications, RESTful APIs, and distributed backend systems. Currently at Turing delivering LLM evaluation infrastructure and agent-training platforms; previously led full-stack delivery on a city-scale logistics platform processing thousands of daily orders. Strong across C#, .NET Core, Python, FastAPI, Angular, PostgreSQL, and SQL Server. Experienced in remote, cross-time-zone collaboration with European and US teams.
+Senior .NET backend engineer with 6+ years building production REST APIs, data-driven platforms, and cloud deployments across logistics, payments, productivity, and enterprise workflows. Strong in C#, ASP.NET Core, SQL Server, and Microsoft Azure, with experience leading backend architecture, coordinating 2 to 4 developers, and delivering with distributed teams across Europe, the UK, and the US. Led backend delivery for a city-scale last-mile logistics platform processing roughly 1,000 to 5,000 daily orders/transactions and migrated legacy ASP.NET systems to .NET Core. Additional experience in Python/FastAPI, PostgreSQL, Google Cloud Platform, Docker, and AI evaluation workflows. Zaid is also represented with a Toptal Top 3% Talent badge.
 
 Core Skills:
-Languages: C#, JavaScript, TypeScript, Python, SQL, HTML/CSS
-Backend: .NET Core, ASP.NET, FastAPI, Node.js, REST APIs, Microservices
-Frontend: Angular, Blazor
-Databases: PostgreSQL, SQL Server, MongoDB
-AI / LLM: RLHF, LLM Evaluation, Prompt Engineering, Code Evaluation
-Integrations: Stripe, JWT, WebSockets, Socket.io, Daily.co
-Practices: API Design, SOLID, CI/CD, Code Reviews, Agile/Scrum, Git
+Backend / APIs: C#, ASP.NET Core, .NET Core, REST APIs, Microservices, API Design, Python, FastAPI
+Cloud / DevOps: Microsoft Azure, Google Cloud Platform (GCP), Docker, CI/CD, Git
+Databases: SQL Server, PostgreSQL, MongoDB, relational schema design
+Frontend: Angular, Blazor, TypeScript, JavaScript, HTML/CSS
+AI / Engineering: LLM evaluation, RLHF, code quality review, agents, Claude API
+Integrations / Practices: Stripe, JWT, WebSockets, Agile/Scrum, SOLID, remote collaboration
 
 Experience:
-Turing - Lead Backend Engineer, January 2026 to Present, Palo Alto, CA, Remote.
-Owned the backend for UI Gyms, interactive browser environments for vision-language agent training, from design through production: PostgreSQL schemas and Python/FastAPI REST APIs for gym configuration, task definitions, session lifecycle, and state management, with concurrency and load controls for simultaneous agent runs. Built a Python pipeline to populate each gym's PostgreSQL schema with relationally consistent synthetic data across dozens of linked tables, with custom per-schema mapping, FK-aware generation, and post-processing.
+Turing - Lead Backend Engineer, January 2026 to Present, Palo Alto, CA, Remote, Contract.
+Owned backend architecture and delivery for UI Gyms, browser-based training and evaluation environments for vision-language AI agents, designing PostgreSQL schemas and Python/FastAPI REST APIs for configuration, task definitions, session lifecycle, and state management. Coordinated backend implementation, reviewed API and schema design decisions, and aligned technical delivery with agent-training workflow requirements. Implemented concurrency and load controls for simultaneous agent runs, containerized services with Docker, and deployed backend workloads on Google Cloud Platform (GCP). Built a Python data-generation pipeline to populate PostgreSQL schemas with relationally consistent synthetic data across dozens of linked tables, including FK-aware generation and post-processing.
 
-Turing - LLM Data Annotation Pod Lead, September 2025 to December 2025, Palo Alto, CA, Remote.
-Led a pod of LLM data annotators, coordinating task execution, quality reviews, and delivery alignment for AI lab annotation workflows.
+Turing - AI Code Evaluation Pod Lead, September 2025 to December 2025, Palo Alto, CA, Remote, Contract.
+Coordinated a remote engineering pod on coding-evaluation and RLHF workflows, managing task execution, quality reviews, and delivery alignment for AI lab evaluation pipelines. Reviewed code solutions, architecture decisions, and implementation reasoning across multi-language evaluation tasks, setting standards for correctness, maintainability, and engineering best practices.
 
-Turing - LLM Data Annotator, March 2024 to August 2025, Palo Alto, CA, Remote.
-Evaluated frontier AI models on complex coding tasks, assessing correctness, reasoning quality, efficiency, and adherence to best practices across multiple languages. Provided ideal solutions and expert reference outputs for coding prompts, supporting model training, benchmarking, and quality improvement workflows. Contributed to RLHF and code-evaluation pipelines by delivering high-quality annotations, preference signals, and feedback used to align LLM outputs with expected standards.
+Turing - AI Code Evaluation Engineer, March 2024 to August 2025, Palo Alto, CA, Remote, Contract.
+Evaluated frontier AI models on complex coding tasks, assessing correctness, efficiency, and adherence to software engineering best practices across multiple languages. Authored expert reference solutions and preference feedback for code-evaluation and RLHF workflows used in model training, benchmarking, and quality improvement.
 
-MeshLogix Solutions - Lead Software Developer, May 2023 to June 2024, Lahore, Pakistan, Hybrid.
-Led development of Mandoob Tuwaiq, a city-scale delivery platform with admin dashboard and mobile APIs on C#, .NET Core, and SQL Server, serving thousands of daily transactions. Designed and implemented core modules for order routing, live GPS tracking, driver scheduling, and multi-gateway payment processing. Led a full-stack migration from legacy ASP.NET to .NET Core, reducing response times and simplifying future feature development. Shipped Focus Time, a video-powered productivity app with streak-based gamification, using Blazor, .NET Core, and the Daily.co real-time video API.
+MeshLogix Solutions - Lead Software Developer, May 2023 to June 2024, Lahore, Pakistan, Hybrid Full-Time.
+Led backend architecture and delivery for Mandoob Tuwaiq, a city-scale last-mile delivery platform processing roughly 1,000 to 5,000 daily orders/transactions across admin, driver, and mobile API workflows backed by SQL Server. Designed REST API modules for order routing, live GPS tracking, driver scheduling, order lifecycle management, real-time status updates, and multi-gateway payment processing. Coordinated 2 to 4 developers, mentored junior engineers, owned backend architecture decisions, and aligned delivery priorities directly with product stakeholders. Led migration from legacy ASP.NET to .NET Core, improving maintainability, service stability, and the team's ability to ship future backend features. Shipped MyFocusTime, a video-based productivity and focus platform using Blazor WebAssembly, .NET Core, and the Daily.co real-time video API. Maintained My Happy Street, a UK rewards and loyalty platform on Microsoft Azure, delivering Umbraco CMS features, email integrations, and partner-tracking workflows.
 
-MeshLogix Solutions - Software Developer, March 2022 to May 2023, Lahore, Pakistan, Hybrid.
-Built and maintained admin panels and RESTful APIs powering logistics and productivity products across multiple client deployments. Owned feature delivery for order lifecycle management, real-time status updates, and Stripe/payment gateway integrations.
+MeshLogix Solutions - Software Developer, March 2022 to May 2023, Lahore, Pakistan, Hybrid Full-Time.
+Built and maintained C#/.NET Core admin panels and REST APIs for logistics and productivity products across multiple client deployments. Owned feature delivery for order lifecycle management, real-time status updates, SQL Server-backed workflows, and Stripe/payment gateway integrations.
 
-PlatformCore - Software Developer, Remote Part-Time, August 2020 to April 2023, Paris, France.
-Engineered modular Angular components and drove migration from LoopBack 3 to LoopBack 4 with MongoDB, adopting a microservice architecture that improved scalability. Unified seven social media and blogging platforms into a single content management workflow. Implemented JWT authentication and Stripe billing for secure multi-tenant access and automated subscription management.
+PlatformCore - Software Developer, August 2020 to April 2023, Paris, France, Remote Part-Time.
+Engineered Angular components and led migration from LoopBack 3 to LoopBack 4 with MongoDB, adopting a microservice architecture for improved scalability. Implemented JWT authentication and Stripe billing for secure multi-tenant access and automated subscription management.
 
-Auto SmartTech - Software Developer, September 2021 to February 2022, Lahore, Pakistan.
-Built features for an Examination Management Tool for the University of West London and a Language Testing Platform for the UK Ministry of Defence (Angular + .NET Core), covering exam scheduling, secure test delivery, automated scoring, and candidate management.
+Auto SmartTech - Software Developer, September 2021 to February 2022, Lahore, Pakistan, Hybrid Part-Time.
+Delivered Angular + .NET Core modules for UK education and government testing systems, including exam scheduling, secure test delivery, and candidate management for regulated assessment workflows.
 
 Best of PK - Web Developer, April 2020 to August 2021, Lahore, Pakistan.
-Created Best of PK IMS, an end-to-end inventory management system with sales analytics and accounting dashboards (ASP.NET MVC, SQL Server).
+Built Best of PK IMS, an inventory management system with sales analytics and accounting dashboards (ASP.NET MVC, SQL Server).
 
 Spectam Solutions - Junior Software Developer, January 2020 to March 2020, Lahore, Pakistan.
-Developed Ziksuka Basta, a student progress monitoring app with interactive chart visualizations of grades, attendance, and participation trends.
+Developed a student progress monitoring app with chart visualizations for grades, attendance, and participation trends.
 
 Education:
 Bachelor of Science in Business and Information Technology (BBIT), Virtual University of Pakistan, September 2018 to July 2022.

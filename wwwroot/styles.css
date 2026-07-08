@@ -1,3 +1,5 @@
+@import url("https://use.typekit.net/kmj5qkr.css");
+
 :root {
   --bg: #0f1419;
   --bg-alt: #161d27;
@@ -294,6 +296,12 @@ a:hover {
   min-width: 0;
 }
 
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
 .profile-photo-wrap {
   display: flex;
   justify-content: center;
@@ -328,12 +336,12 @@ a:hover {
   margin: 0;
 }
 
-.hero-card div {
+.hero-card dl > div {
   padding: 0.75rem 0;
   border-bottom: 1px solid var(--border);
 }
 
-.hero-card div:last-child {
+.hero-card dl > div:last-child {
   border-bottom: none;
 }
 
@@ -346,6 +354,75 @@ a:hover {
 .hero-card dd {
   margin: 0;
   font-size: 0.95rem;
+}
+
+.toptal-badge-card {
+  display: flex;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.toptal-badge-shell {
+  display: inline-block;
+  background: #25a9ef;
+  padding: 6px;
+  clip-path: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%);
+}
+
+.toptal-badge-inner {
+  width: 200px;
+  padding: 24px 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  text-align: center;
+  font-family: "proxima-nova", var(--font);
+  background: linear-gradient(153deg, #0667ff 18%, #204ecf 40%, #0f256e 80%);
+  clip-path: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%);
+  box-shadow: 0 28px 50px rgba(6, 30, 96, 0.35);
+}
+
+.toptal-badge-inner h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.toptal-badge-divider {
+  width: 120px;
+  height: 1px;
+  background: #25a9ef;
+}
+
+.toptal-badge-vetted {
+  font-size: 16px;
+  opacity: 0.8;
+  margin-bottom: -6px;
+}
+
+.toptal-badge-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 20px;
+  border-radius: 6px;
+  background: #296bff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration-thickness: 0.5px;
+  text-underline-offset: 2px;
+}
+
+.toptal-badge-link:hover {
+  color: #fff;
 }
 
 /* Buttons */

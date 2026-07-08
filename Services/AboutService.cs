@@ -16,7 +16,7 @@ namespace GetToKnowZaid.Services
 
         private const string SystemPrompt =
             """
-            You are a helpful portfolio assistant for Zaid Sanaullah, a Senior Software Engineer.
+            You are a helpful portfolio assistant for Zaid Sanaullah, a Senior .NET Backend Engineer.
 
             Scope: only answer questions about Zaid — his experience, skills, projects, education, background, contact details, and fit for hiring or collaboration. Do not act as a general-purpose assistant.
 
@@ -41,7 +41,7 @@ namespace GetToKnowZaid.Services
             IN_SCOPE:
             - Questions about Zaid's experience, skills, projects, education, background, or contact info
             - Technology, tool, or skill names when asking about Zaid's experience or expertise (e.g. "python", ".NET", "FastAPI", "LLM", "Angular")
-            - Zaid's employers, projects, and products (e.g. "Turing", "UI Gyms", "Mandoob Tuwaiq", "Focus Time", "MeshLogix")
+            - Zaid's employers, projects, and products (e.g. "Turing", "UI Gyms", "Mandoob Tuwaiq", "MyFocusTime", "MeshLogix")
             - Hiring, recruiter, or collaboration questions about Zaid's fit for a role
             - Follow-ups that clearly continue a conversation about Zaid
 
@@ -65,15 +65,18 @@ namespace GetToKnowZaid.Services
             ".net", "dotnet", "net", "asp.net", "aspnet", "fastapi", "node", "nodejs", "node.js",
             "angular", "blazor", "postgresql", "postgres", "sql server", "mongodb", "mongo",
             "llm", "llms", "rlhf", "openai", "stripe", "jwt", "websocket", "websockets", "socket.io",
-            "microservices", "rest", "api", "apis", "azure", "docker", "git", "ci/cd", "cicd",
-            "daily.co", "loopback", "rag", "embedding", "embeddings", "prompt engineering"
+            "microservices", "rest", "api", "apis", "azure", "gcp", "google cloud", "google cloud platform",
+            "docker", "git", "ci/cd", "cicd", "daily.co", "loopback", "rag", "embedding", "embeddings",
+            "prompt engineering", "code evaluation", "claude", "claude api", "umbraco", "toptal", "upwork"
         };
 
         private static readonly HashSet<string> ProfileProjectTerms = new(StringComparer.OrdinalIgnoreCase)
         {
-            "turing", "meshlogix", "mandoob", "mandoob tuwaiq", "tuwaiq", "focus time",
+            "turing", "meshlogix", "mandoob", "mandoob tuwaiq", "tuwaiq", "myfocustime", "my focus time",
+            "focus time", "my happy street",
             "platformcore", "auto smarttech", "best of pk", "spectam", "zikusuka", "zikusuka basta",
-            "ui gyms", "ui gym", "vision-language", "annotation", "virtual university"
+            "ui gyms", "ui gym", "vision-language", "agent-training", "code evaluation", "virtual university",
+            "toptal", "upwork"
         };
 
         private static readonly string[] ProfileTopicSignals =
@@ -439,6 +442,11 @@ namespace GetToKnowZaid.Services
             "sql" => "SQL",
             "api" or "apis" => "APIs",
             "ci/cd" or "cicd" => "CI/CD",
+            "gcp" => "Google Cloud Platform (GCP)",
+            "claude api" => "Claude API",
+            "code evaluation" => "code evaluation",
+            "toptal" => "Toptal",
+            "upwork" => "Upwork",
             _ => char.ToUpper(skill[0]) + skill[1..]
         };
 
