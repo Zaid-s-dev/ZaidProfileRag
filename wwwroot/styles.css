@@ -124,7 +124,12 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   padding: 1rem 0;
+}
+
+.site-header nav {
+  min-width: 0;
 }
 
 .logo {
@@ -132,6 +137,8 @@ a:hover {
   font-size: 1.1rem;
   color: var(--text);
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .logo:hover {
@@ -145,6 +152,10 @@ a:hover {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.nav-links li {
+  flex-shrink: 0;
 }
 
 .nav-links a {
@@ -230,14 +241,78 @@ a:hover {
 }
 
 @media (max-width: 767px) {
-  .hero-main {
-    display: flex;
-    flex-direction: column;
+  .hero {
+    padding: 2rem 0 2.5rem;
+  }
+
+  .hero-grid {
     gap: 1.5rem;
   }
 
+  .hero-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
   .profile-photo {
-    width: min(100%, 220px);
+    width: clamp(160px, 55vw, 220px);
+  }
+
+  .summary {
+    max-width: none;
+    font-size: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-links {
+    gap: 0.5rem 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-links a {
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .toptal-badge-card {
+    padding: 1rem;
+  }
+
+  .toptal-badge-inner {
+    width: min(200px, 75vw);
+    padding: 20px 0 34px;
+  }
+
+  .toptal-badge-inner h3 {
+    font-size: 17px;
+  }
+
+  .toptal-badge-divider {
+    width: min(120px, 70%);
+  }
+
+  .toptal-badge-vetted,
+  .toptal-badge-link {
+    font-size: 14px;
+  }
+
+  .toptal-badge-stars {
+    width: 56px;
+  }
+
+  .toptal-badge-logo {
+    width: 88px;
   }
 }
 
@@ -1161,7 +1236,42 @@ a:hover {
 }
 
 /* Mobile */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem 0;
+  }
+
+  .nav-links {
+    flex-wrap: nowrap;
+    gap: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.15rem;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a,
+  .nav-chat-btn,
+  .theme-toggle {
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 600px) {
+  .header-inner {
+    padding: 0.65rem 0;
+  }
+
+  .logo {
+    font-size: 1rem;
+  }
+
   .nav-links {
     gap: 0.75rem;
   }
@@ -1169,6 +1279,14 @@ a:hover {
   .nav-links a,
   .nav-chat-btn {
     font-size: 0.8rem;
+  }
+
+  #theme-toggle-label {
+    display: none;
+  }
+
+  .theme-toggle {
+    padding: 0.35rem 0.5rem;
   }
 
   .message {
