@@ -67,7 +67,8 @@ namespace GetToKnowZaid.Services
             "llm", "llms", "rlhf", "openai", "stripe", "jwt", "websocket", "websockets", "socket.io",
             "microservices", "rest", "api", "apis", "azure", "gcp", "google cloud", "google cloud platform",
             "docker", "git", "ci/cd", "cicd", "daily.co", "loopback", "rag", "embedding", "embeddings",
-            "prompt engineering", "code evaluation", "claude", "claude api", "umbraco", "toptal", "upwork"
+            "prompt engineering", "code evaluation", "claude", "claude api", "umbraco", "toptal", "upwork",
+            "pseb", "freelancer", "freelancer registration", "registration"
         };
 
         private static readonly HashSet<string> ProfileProjectTerms = new(StringComparer.OrdinalIgnoreCase)
@@ -76,7 +77,7 @@ namespace GetToKnowZaid.Services
             "focus time", "my happy street",
             "platformcore", "auto smarttech", "best of pk", "spectam", "zikusuka", "zikusuka basta",
             "ui gyms", "ui gym", "vision-language", "agent-training", "code evaluation", "virtual university",
-            "toptal", "upwork"
+            "toptal", "upwork", "pseb", "pakistan software export board", "freelancer registration"
         };
 
         private static readonly string[] ProfileTopicSignals =
@@ -447,6 +448,8 @@ namespace GetToKnowZaid.Services
             "code evaluation" => "code evaluation",
             "toptal" => "Toptal",
             "upwork" => "Upwork",
+            "pseb" => "PSEB",
+            "freelancer registration" => "freelancer registration",
             _ => char.ToUpper(skill[0]) + skill[1..]
         };
 
