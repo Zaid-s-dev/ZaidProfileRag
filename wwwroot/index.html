@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Zaid Sanaullah, Senior .NET Backend Engineer portfolio and AI chat assistant.">
+  <meta name="description" content="Zaid Sanaullah — Senior .NET Backend Engineer. Field notes from 6+ years building production APIs, cloud platforms, and AI evaluation systems across Lahore, Palo Alto, and Paris.">
   <title>Zaid Sanaullah | Senior .NET Backend Engineer</title>
   <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
@@ -13,21 +13,20 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header" role="banner">
     <div class="container header-inner">
-      <a class="logo" href="#">Zaid Sanaullah</a>
-      <nav aria-label="Primary">
+      <a class="logo" href="#" aria-label="Home">Zaid Sanaullah</a>
+      <nav aria-label="Primary navigation">
         <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#certifications">Certifications</a></li>
-          <li><button type="button" class="nav-chat-btn" data-open-chat>Chat</button></li>
+          <li><a href="#about" aria-current="page">About</a></li>
+          <li><a href="#skills">Toolkit</a></li>
+          <li><a href="#experience">Field Logs</a></li>
+          <li><a href="#education">Credentials</a></li>
+          <li><button type="button" class="nav-chat-btn" data-open-chat aria-label="Open AI assistant">Ask AI</button></li>
           <li>
             <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
               <span id="theme-toggle-icon" aria-hidden="true">☀</span>
-              <span id="theme-toggle-label">Light</span>
+              <span id="theme-toggle-label" class="theme-toggle-label">Light</span>
             </button>
           </li>
         </ul>
@@ -35,123 +34,258 @@
     </div>
   </header>
 
-  <main id="main">
-    <section id="about" class="hero">
+  <main id="main" role="main">
+    <section id="about" class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-main">
-          <div class="profile-photo-wrap">
-            <img
-              src="/Zaid%20Profile%20Photo.png"
-              alt="Portrait of Zaid Sanaullah"
-              class="profile-photo"
-              width="320"
-              height="320"
-              loading="eager">
-          </div>
-          <div class="hero-content">
-            <p class="eyebrow">Senior .NET Backend Engineer</p>
-            <h1>Zaid Sanaullah</h1>
-            <p class="location">Lahore, Pakistan</p>
-            <p class="summary">
-              Senior .NET backend engineer with 6+ years building production REST APIs, data-driven
-              platforms, and cloud deployments across logistics, payments, productivity, and enterprise
-              workflows. Strong in C#, ASP.NET Core, SQL Server, and Microsoft Azure, with additional
-              Python/FastAPI, PostgreSQL, GCP, Docker, and AI evaluation experience.
-            </p>
-            <ul class="contact-links">
-              <li><a href="mailto:zaid.s.dev@gmail.com">zaid.s.dev@gmail.com</a></li>
-              <li><a href="https://linkedin.com/in/zaid-s-dev" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              <li><a href="https://github.com/zaid-s-dev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-              <li><a href="https://www.upwork.com/freelancers/zaidsdev" target="_blank" rel="noopener noreferrer">Upwork</a></li>
-              <li><a href="https://www.toptal.com/developers/resume/zaid-sanaullah#Wawlw0" target="_blank" rel="noopener noreferrer">Toptal</a></li>
-              <li><a href="tel:+923352996065">+92 335 2996065</a></li>
-            </ul>
-            <div class="hero-actions">
-              <button type="button" class="btn btn-primary" data-open-chat>Ask me anything</button>
-              <a class="btn btn-secondary" href="#experience">View experience</a>
+          <span class="hero-badge">Active — Field Notes</span>
+          <h1 id="hero-title">Zaid Sanaullah</h1>
+          <p class="location">Lahore, Pakistan</p>
+          <p class="summary">
+            Senior <strong>.NET backend engineer</strong> with 6+ years building production <strong>REST APIs</strong>, <strong>data-driven platforms</strong>, and <strong>cloud deployments</strong> across logistics, payments, productivity, and enterprise workflows. Strong in <strong>C#</strong>, <strong>ASP.NET Core</strong>, <strong>SQL Server</strong>, and <strong>Microsoft Azure</strong>, with additional <strong>Python/FastAPI</strong>, <strong>PostgreSQL</strong>, <strong>GCP</strong>, <strong>Docker</strong>, and <strong>AI evaluation</strong> experience.
+          </p>
+
+          <section class="field-notes-card" aria-label="Quick facts">
+            <div class="field-notes-header">
+              <h3>Field Notes</h3>
+              <span class="field-notes-tag">v2026.07</span>
             </div>
+            <ul class="field-notes-list">
+              <li class="field-note">
+                <span class="field-note-icon" aria-hidden="true">⚙</span>
+                <div class="field-note-content">
+                  <div class="field-note-label">Current Stack</div>
+                  <div class="field-note-value"><strong>.NET 8</strong>, ASP.NET Core, Azure, GCP, Docker, PostgreSQL, Python/FastAPI</div>
+                </div>
+              </li>
+              <li class="field-note">
+                <span class="field-note-icon" aria-hidden="true">🤖</span>
+                <div class="field-note-content">
+                  <div class="field-note-label">AI Work</div>
+                  <div class="field-note-value">LLM evaluation, RLHF pipelines, code quality review, agent benchmarks at <a href="#experience">Turing</a></div>
+                </div>
+              </li>
+              <li class="field-note">
+                <span class="field-note-icon" aria-hidden="true">🌍</span>
+                <div class="field-note-content">
+                  <div class="field-note-label">Remote Since</div>
+                  <div class="field-note-value">2020 — European, UK, and US teams across <strong>3 time zones</strong></div>
+                </div>
+              </li>
+              <li class="field-note">
+                <span class="field-note-icon" aria-hidden="true">📦</span>
+                <div class="field-note-content">
+                  <div class="field-note-label">Scale</div>
+                  <div class="field-note-value">City-scale logistics (<strong>1K–5K orders/day</strong>), multi-tenant SaaS, AI training infra</div>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <ul class="contact-links">
+            <li><a href="mailto:zaid.s.dev@gmail.com" aria-label="Email"><span class="visually-hidden">Email</span>zaid.s.dev@gmail.com</a></li>
+            <li><a href="https://linkedin.com/in/zaid-s-dev" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span class="visually-hidden">LinkedIn</span>LinkedIn</a></li>
+            <li><a href="https://github.com/zaid-s-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span class="visually-hidden">GitHub</span>GitHub</a></li>
+            <li><a href="https://www.upwork.com/freelancers/~018c734d38d1d36c71?mp_source=share" target="_blank" rel="noopener noreferrer" aria-label="Upwork"><span class="visually-hidden">Upwork</span>Upwork</a></li>
+            <li><a href="tel:+923352996065" aria-label="Phone"><span class="visually-hidden">Phone</span>+92 335 2996065</a></li>
+          </ul>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-chat>Ask me anything</button>
+            <a class="btn btn-secondary" href="#experience">View field logs →</a>
           </div>
         </div>
+
         <div class="hero-side">
-          <aside class="hero-card" aria-label="Highlights">
-            <h2>At a glance</h2>
-            <dl>
-              <div>
-                <dt>Experience</dt>
-                <dd>6+ years</dd>
-              </div>
-              <div>
-                <dt>Current role</dt>
-                <dd>Lead Backend Engineer at Turing</dd>
-              </div>
-              <div>
-                <dt>Focus</dt>
-                <dd>.NET, Azure, GCP, Python/FastAPI</dd>
-              </div>
-              <div>
-                <dt>Collaboration</dt>
-                <dd>Remote with European, UK, and US teams</dd>
-              </div>
-            </dl>
-          </aside>
-          <section class="toptal-badge-card" aria-label="Toptal Top 3% Talent badge">
-            <div class="toptal-badge-shell">
-              <div class="toptal-badge-inner">
-                <svg class="toptal-badge-stars" width="64" viewBox="0 0 60 17" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                  <path d="m20.85 6.38 6.06-.89 2.72-5.49 2.71 5.49 6.06.89-4.39 4.28 1.04 6.03-5.42-2.85-5.43 2.85 1.04-6.03zm33.06 7.17 1.85-.27.82-1.67.83 1.67 1.84.27-1.33 1.31.31 1.83-1.65-.87-1.66.87.32-1.83zm-3.38-3.01-3.61-.52-1.61-3.26-1.62 3.26-3.6.52 2.6 2.55-.61 3.59 3.23-1.69 3.21 1.69-.61-3.59zm-45.19 3.01-1.85-.27-.82-1.67-.83 1.67-1.84.27 1.33 1.31-.31 1.83 1.65-.87 1.65.87-.31-1.83zm3.38-3.01 3.61-.52 1.61-3.26 1.61 3.26 3.61.52-2.6 2.55.61 3.59-3.23-1.69-3.22 1.69.62-3.59z" fill="#fff"/>
-                </svg>
-                <h3>TOP 3% TALENT</h3>
-                <div class="toptal-badge-divider"></div>
-                <span class="toptal-badge-vetted">Vetted by</span>
-                <svg class="toptal-badge-logo" viewBox="0 0 108 30" width="100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toptal">
-                  <g clip-rule="evenodd" fill="#fff" fill-rule="evenodd">
-                    <path d="m8.11 0 6.71 6.7c.05.05.09.1.15.15l5.85 5.85-9.51 9.46 4.35 4.36-2.91 2.89-6.66-6.66c-.08-.07-.16-.15-.24-.23l-5.85-5.84 9.48-9.43-4.32-4.31zm4.25 10.5c-.09-.02-.18-.02-.26 0-.09.03-.16.07-.32.22l-5.41 5.39c-.16.16-.2.23-.22.31-.03.09-.03.18 0 .26.02.09.07.17.22.32l1.72 1.72c.15.15.22.19.31.22.09.02.17.02.26 0 .09-.03.16-.07.31-.22l5.41-5.39c.16-.15.2-.23.23-.31.02-.09.02-.17 0-.26s-.07-.16-.22-.31l-1.72-1.72c-.15-.16-.23-.2-.31-.23z"/>
-                    <path d="m62.65 7.76c2.11 0 3.91.82 5.34 2.4 1.46 1.53 2.19 3.64 2.18 6.26 0 2.56-.75 4.8-2.24 6.38-1.47 1.57-3.34 2.37-5.58 2.37-1.93-.01-3.68-.7-4.84-1.89l-.16-.17-.01 6.75-3.82-.01v-.28l.04-21.61h3.8l-.01 2.64c1.25-1.41 3.26-2.84 5.3-2.84zm24.45.06c2.18 0 3.68.49 4.84 1.44 1.11.92 1.7 2.56 1.75 4.29v.26l-.02 11.14h-3.87v-.46c0-.48 0-.97 0-1.47-1.12 1.55-2.68 2.3-4.76 2.3-1.65 0-3.05-.5-4.07-1.43-1.03-.94-1.58-2.23-1.58-3.73.02-2.83 2.02-4.79 5.52-5.4l.27-.05 4.64-.73v-.37c0-.78-.23-1.72-.69-2.11-.47-.4-1.04-.73-2.03-.73-2.73 0-3.29 2.01-3.32 3.02v.09l-3.42.04c0-1.49.69-3.42 2.08-4.63 1.12-.97 2.75-1.42 4.33-1.47h.3zm-14.98-4.36h3.81l-.01 4.56h3.53v3.18l-3.54-.01-.01 8.54c0 .94.19 1.56.6 1.85.43.3 1.3.02 1.3.02l.34 3.32s-1.2.31-1.96.31c-.99 0-1.84-.25-2.49-.75-1.06-.8-1.6-2.2-1.6-4.17l.02-9.12-3.19-3.19 3.2.01zm-22.46 6.8c1.1 1.13 2.41 3.14 2.4 6.26-.01 3.11-1.32 5.11-2.41 6.24-1.5 1.54-3.54 2.42-5.59 2.42-.08 0-.16 0-.25-.01-2.19-.01-4.13-.79-5.75-2.33-1.63-1.55-2.46-3.68-2.46-6.36s.84-4.82 2.47-6.36c1.62-1.53 3.55-2.3 5.75-2.3 2.17-.07 4.29.83 5.84 2.44zm-8.81-7.04v3.77l-7.36.01.02 17.97-3.97-.01v-.34l.03-17.63h-7.51l.01-3.77zm54.68.25 3.42.01v.09l-.03 21.38-3.42-.01v-.1zm-5.71 13.58-3.81.64c-1.86.32-2.72 1.04-2.73 2.3-.01 1.15.81 1.92 2.09 1.99h.16.02c2.44 0 4.17-1.9 4.26-4.67l.01-.22zm-46.02-5.84c-1.28 0-2.39.49-3.29 1.47-.88.96-1.33 2.24-1.33 3.81 0 1.58.45 2.86 1.33 3.82.89.98 2 1.47 3.28 1.48 1.3 0 2.42-.49 3.31-1.47.9-.98 1.35-2.26 1.36-3.81.01-1.56-.45-2.84-1.35-3.82s-2.01-1.48-3.31-1.48zm17.94.12h-.02c-1.28 0-2.34.46-3.24 1.43-.9.94-1.35 2.16-1.36 3.63 0 1.49.45 2.83 1.35 3.8.92.95 1.98 1.42 3.25 1.42 1.29 0 2.38-.48 3.25-1.41.91-.97 1.35-2.3 1.36-3.79 0-1.48-.46-2.7-1.34-3.63-.87-.96-1.96-1.45-3.25-1.45z"/>
-                  </g>
-                </svg>
-                <a class="toptal-badge-link" href="https://www.toptal.com/developers/resume/zaid-sanaullah#Wawlw0" target="_blank" rel="noopener noreferrer">Hire me</a>
+          <aside class="profile-card" aria-label="Profile">
+            <div class="profile-photo-wrap">
+              <img
+                src="/Zaid%20Profile%20Photo.png"
+                alt="Portrait of Zaid Sanaullah"
+                class="profile-photo"
+                loading="eager">
+            </div>
+            <div class="profile-meta">
+              <h2 class="profile-name">Zaid Sanaullah</h2>
+              <p class="profile-role">Lead Backend Engineer @ Turing</p>
+              <div class="profile-stats">
+                <div class="stat">
+                  <div class="stat-value">6+</div>
+                  <div class="stat-label">Years Exp</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">3</div>
+                  <div class="stat-label">Continents</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">Top 3%</div>
+                  <div class="stat-label">Toptal Talent</div>
+                </div>
               </div>
             </div>
-          </section>
+          </aside>
+
+          <div class="badges-stack">
+            <section class="toptal-card" aria-label="Toptal Top 3% Talent badge">
+              <div class="toptal-badge">
+                <div class="toptal-badge-top">
+                  <span class="toptal-badge-stars" aria-hidden="true">★★★</span>
+                </div>
+                <h3 class="toptal-badge-title">Top 3% Talent</h3>
+                <div class="toptal-badge-divider" aria-hidden="true"></div>
+                <p class="toptal-badge-desc">Vetted by Toptal</p>
+                <a class="toptal-badge-link" href="https://www.toptal.com/developers/resume/zaid-sanaullah#Wawlw0" target="_blank" rel="noopener noreferrer">
+                  View profile <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </section>
+
+            <section class="turing-card" aria-label="Turing Pre-vetted Developer badge">
+              <div class="turing-badge">
+                <div class="turing-badge-logo" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+                    <rect width="32" height="32" rx="8" fill="currentColor"/>
+                    <path d="M16 6L22 16L16 26L10 16L16 6Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 6V26" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M10 16H22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h3 class="turing-badge-title">Pre-vetted Developer</h3>
+                <div class="turing-badge-divider" aria-hidden="true"></div>
+                <p class="turing-badge-desc">Verified by Turing</p>
+                <a class="turing-badge-link" href="https://matching.turing.com/developer-resume-preview/db6bf83a18251fb133af668dc5ba235468a71691f49656" target="_blank" rel="noopener noreferrer">
+                  View profile <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </section>
+
+            <section class="upwork-card" aria-label="Upwork Top Rated badge">
+              <div class="upwork-badge">
+                <div class="upwork-badge-logo" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+                    <rect width="32" height="32" rx="8" fill="#14a800"/>
+                    <path d="M16 8L22 16L16 24L10 16L16 8Z" fill="white"/>
+                    <path d="M16 8V24M10 16H22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h3 class="upwork-badge-title">Top Rated</h3>
+                <div class="upwork-badge-divider" aria-hidden="true"></div>
+                <p class="upwork-badge-desc">100% Job Success - Upwork</p>
+                <a class="upwork-badge-link" href="https://www.upwork.com/freelancers/~018c734d38d1d36c71?mp_source=share" target="_blank" rel="noopener noreferrer">
+                  View profile <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="skills" class="section">
+    <section id="skills" class="section" aria-labelledby="skills-title">
       <div class="container">
-        <h2>Core Skills</h2>
+        <header class="section-header">
+          <span class="section-label">Toolkit</span>
+          <h2 id="skills-title">Core Skills</h2>
+          <p>Languages, frameworks, platforms, and practices I reach for daily — built through production work, not tutorials.</p>
+        </header>
         <div class="skills-grid">
           <article class="skill-card">
-            <h3>Backend / APIs</h3>
-            <p>C#, ASP.NET Core, .NET Core, REST APIs, Microservices, API Design, Python, FastAPI</p>
+            <header class="skill-card-header">
+              <span class="skill-category">Backend / APIs</span>
+              <span class="skill-count">7 technologies</span>
+            </header>
+            <h3>Server-Side Engineering</h3>
+            <ul class="skill-tags">
+              <li>C#</li>
+              <li>ASP.NET Core</li>
+              <li>.NET 6/7/8</li>
+              <li>REST API Design</li>
+              <li>Microservices</li>
+              <li>Python</li>
+              <li>FastAPI</li>
+            </ul>
           </article>
           <article class="skill-card">
-            <h3>Cloud / DevOps</h3>
-            <p>Microsoft Azure, Google Cloud Platform (GCP), Docker, CI/CD, Git</p>
+            <header class="skill-card-header">
+              <span class="skill-category">Cloud / DevOps</span>
+              <span class="skill-count">6 technologies</span>
+            </header>
+            <h3>Cloud & Infrastructure</h3>
+            <ul class="skill-tags">
+              <li>Microsoft Azure</li>
+              <li>Google Cloud (GCP)</li>
+              <li>Docker</li>
+              <li>CI/CD Pipelines</li>
+              <li>Git/GitHub Actions</li>
+              <li>Container Orchestration</li>
+            </ul>
           </article>
           <article class="skill-card">
-            <h3>Databases</h3>
-            <p>SQL Server, PostgreSQL, MongoDB, relational schema design</p>
+            <header class="skill-card-header">
+              <span class="skill-category">Databases</span>
+              <span class="skill-count">4 technologies</span>
+            </header>
+            <h3>Data Layer</h3>
+            <ul class="skill-tags">
+              <li>SQL Server</li>
+              <li>PostgreSQL</li>
+              <li>MongoDB</li>
+              <li>Schema Design</li>
+            </ul>
           </article>
           <article class="skill-card">
-            <h3>Frontend</h3>
-            <p>Angular, Blazor, TypeScript, JavaScript, HTML/CSS</p>
+            <header class="skill-card-header">
+              <span class="skill-category">Frontend</span>
+              <span class="skill-count">5 technologies</span>
+            </header>
+            <h3>Client-Side</h3>
+            <ul class="skill-tags">
+              <li>Angular</li>
+              <li>Blazor</li>
+              <li>TypeScript</li>
+              <li>JavaScript</li>
+              <li>HTML/CSS</li>
+            </ul>
           </article>
           <article class="skill-card">
-            <h3>AI / Engineering</h3>
-            <p>LLM evaluation, RLHF, code quality review, agents, Claude API</p>
+            <header class="skill-card-header">
+              <span class="skill-category">AI / Evaluation</span>
+              <span class="skill-count">5 areas</span>
+            </header>
+            <h3>AI Engineering</h3>
+            <ul class="skill-tags">
+              <li>LLM Evaluation</li>
+              <li>RLHF / RLAIF</li>
+              <li>Code Quality Review</li>
+              <li>Agent Benchmarks</li>
+              <li>Claude API</li>
+            </ul>
           </article>
           <article class="skill-card">
-            <h3>Integrations / Practices</h3>
-            <p>Stripe, JWT, WebSockets, Agile/Scrum, SOLID, remote collaboration</p>
+            <header class="skill-card-header">
+              <span class="skill-category">Integrations</span>
+              <span class="skill-count">6 practices</span>
+            </header>
+            <h3>Platforms & Practices</h3>
+            <ul class="skill-tags">
+              <li>Stripe</li>
+              <li>JWT / Auth</li>
+              <li>WebSockets</li>
+              <li>Agile/Scrum</li>
+              <li>SOLID / Clean Arch</li>
+              <li>Remote Collaboration</li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="experience" class="section section-alt">
+    <section id="experience" class="section section-alt" aria-labelledby="experience-title">
       <div class="container">
-        <h2>Experience</h2>
+        <header class="section-header">
+          <span class="section-label">Field Logs</span>
+          <h2 id="experience-title">Experience</h2>
+          <p>Production systems shipped, teams led, architectures decided — reverse chronological.</p>
+        </header>
         <ol class="timeline">
           <li class="timeline-item">
             <div class="timeline-meta">
@@ -166,11 +300,11 @@
                   <span>Jan 2026 – Present</span>
                 </div>
                 <ul class="timeline-bullets">
-                  <li>Owned backend architecture and delivery for UI Gyms, browser-based training and evaluation environments for vision-language AI agents.</li>
-                  <li>Designed PostgreSQL schemas and Python/FastAPI REST APIs for configuration, task definitions, session lifecycle, and state management.</li>
+                  <li>Owned backend architecture and delivery for <strong>UI Gyms</strong> — browser-based training and evaluation environments for vision-language AI agents.</li>
+                  <li>Designed <strong>PostgreSQL schemas</strong> and <strong>Python/FastAPI REST APIs</strong> for configuration, task definitions, session lifecycle, and state management.</li>
                   <li>Coordinated backend implementation, reviewed API and schema design decisions, and aligned delivery with agent-training workflow requirements.</li>
-                  <li>Implemented concurrency and load controls for simultaneous agent runs, containerized services with Docker, and deployed backend workloads on GCP.</li>
-                  <li>Built a Python data-generation pipeline for relationally consistent synthetic data across dozens of linked tables, including FK-aware generation and post-processing.</li>
+                  <li>Implemented concurrency and load controls for simultaneous agent runs, containerized services with <strong>Docker</strong>, and deployed backend workloads on <strong>GCP</strong>.</li>
+                  <li>Built a <strong>Python data-generation pipeline</strong> for relationally consistent synthetic data across dozens of linked tables, including FK-aware generation and post-processing.</li>
                 </ul>
               </article>
               <article class="role">
@@ -179,7 +313,7 @@
                   <span>Sep 2025 – Dec 2025</span>
                 </div>
                 <ul class="timeline-bullets">
-                  <li>Coordinated a remote engineering pod on coding-evaluation and RLHF workflows, managing task execution, quality reviews, and delivery alignment for AI lab evaluation pipelines.</li>
+                  <li>Coordinated a remote engineering pod on <strong>coding-evaluation and RLHF workflows</strong>, managing task execution, quality reviews, and delivery alignment for AI lab evaluation pipelines.</li>
                   <li>Reviewed code solutions, architecture decisions, and implementation reasoning across multi-language evaluation tasks.</li>
                 </ul>
               </article>
@@ -189,12 +323,13 @@
                   <span>Mar 2024 – Aug 2025</span>
                 </div>
                 <ul class="timeline-bullets">
-                  <li>Evaluated frontier AI models on complex coding tasks, assessing correctness, efficiency, and adherence to software engineering best practices across multiple languages.</li>
+                  <li>Evaluated frontier AI models on complex coding tasks, assessing <strong>correctness</strong>, <strong>efficiency</strong>, and adherence to <strong>software engineering best practices</strong> across multiple languages.</li>
                   <li>Authored expert reference solutions and preference feedback for code-evaluation and RLHF workflows used in model training, benchmarking, and quality improvement.</li>
                 </ul>
               </article>
             </div>
           </li>
+
           <li class="timeline-item">
             <div class="timeline-meta">
               <span class="timeline-date">Mar 2022 – Jun 2024</span>
@@ -208,12 +343,12 @@
                   <span>May 2023 – Jun 2024</span>
                 </div>
                 <ul class="timeline-bullets">
-                  <li>Led backend architecture and delivery for Mandoob Tuwaiq, a city-scale last-mile delivery platform processing roughly 1,000 to 5,000 daily orders/transactions.</li>
+                  <li>Led backend architecture and delivery for <strong>Mandoob Tuwaiq</strong>, a city-scale last-mile delivery platform processing roughly <strong>1,000 to 5,000 daily orders/transactions</strong>.</li>
                   <li>Designed REST API modules for order routing, live GPS tracking, driver scheduling, order lifecycle management, real-time status updates, and multi-gateway payment processing.</li>
                   <li>Coordinated 2 to 4 developers, mentored junior engineers, owned backend architecture decisions, and aligned delivery priorities directly with product stakeholders.</li>
-                  <li>Led migration from legacy ASP.NET to .NET Core, improving maintainability, service stability, and the team's ability to ship future backend features.</li>
-                  <li>Shipped MyFocusTime, a video-based productivity and focus platform using Blazor WebAssembly, .NET Core, and the Daily.co real-time video API.</li>
-                  <li>Maintained My Happy Street, a UK rewards and loyalty platform on Microsoft Azure, delivering Umbraco CMS features, email integrations, and partner-tracking workflows.</li>
+                  <li>Led migration from legacy <strong>ASP.NET to .NET Core</strong>, improving maintainability, service stability, and the team's ability to ship future backend features.</li>
+                  <li>Shipped <strong>MyFocusTime</strong>, a video-based productivity and focus platform using <strong>Blazor WebAssembly</strong>, .NET Core, and the Daily.co real-time video API.</li>
+                  <li>Maintained <strong>My Happy Street</strong>, a UK rewards and loyalty platform on Microsoft Azure, delivering Umbraco CMS features, email integrations, and partner-tracking workflows.</li>
                 </ul>
               </article>
               <article class="role">
@@ -222,12 +357,13 @@
                   <span>Mar 2022 – May 2023</span>
                 </div>
                 <ul class="timeline-bullets">
-                  <li>Built and maintained C#/.NET Core admin panels and REST APIs for logistics and productivity products across multiple client deployments.</li>
+                  <li>Built and maintained <strong>C#/.NET Core admin panels and REST APIs</strong> for logistics and productivity products across multiple client deployments.</li>
                   <li>Owned feature delivery for order lifecycle management, real-time status updates, SQL Server-backed workflows, and Stripe/payment gateway integrations.</li>
                 </ul>
               </article>
             </div>
           </li>
+
           <li class="timeline-item">
             <div class="timeline-meta">
               <span class="timeline-date">Aug 2020 – Apr 2023</span>
@@ -241,12 +377,13 @@
                   <span>Aug 2020 – Apr 2023</span>
                 </div>
                 <ul class="timeline-bullets">
-                  <li>Engineered Angular components and led migration from LoopBack 3 to LoopBack 4 with MongoDB, adopting a microservice architecture for improved scalability.</li>
-                  <li>Implemented JWT authentication and Stripe billing for secure multi-tenant access and automated subscription management.</li>
+                  <li>Engineered <strong>Angular components</strong> and led migration from <strong>LoopBack 3 to LoopBack 4</strong> with MongoDB, adopting a microservice architecture for improved scalability.</li>
+                  <li>Implemented <strong>JWT authentication</strong> and <strong>Stripe billing</strong> for secure multi-tenant access and automated subscription management.</li>
                 </ul>
               </article>
             </div>
           </li>
+
           <li class="timeline-item">
             <div class="timeline-meta">
               <span class="timeline-date">Sep 2021 – Feb 2022</span>
@@ -260,11 +397,12 @@
                   <span>Sep 2021 – Feb 2022</span>
                 </div>
                 <ul class="timeline-bullets">
-                  <li>Delivered Angular + .NET Core modules for UK education and government testing systems, including exam scheduling, secure test delivery, and candidate management for regulated assessment workflows.</li>
+                  <li>Delivered <strong>Angular + .NET Core</strong> modules for UK education and government testing systems, including exam scheduling, secure test delivery, and candidate management for regulated assessment workflows.</li>
                 </ul>
               </article>
             </div>
           </li>
+
           <li class="timeline-item">
             <div class="timeline-meta">
               <span class="timeline-date">Apr 2020 – Aug 2021</span>
@@ -278,11 +416,12 @@
                   <span>Apr 2020 – Aug 2021</span>
                 </div>
                 <ul class="timeline-bullets">
-                  <li>Built Best of PK IMS, an inventory management system with sales analytics and accounting dashboards using ASP.NET MVC and SQL Server.</li>
+                  <li>Built <strong>Best of PK IMS</strong>, an inventory management system with sales analytics and accounting dashboards using <strong>ASP.NET MVC</strong> and <strong>SQL Server</strong>.</li>
                 </ul>
               </article>
             </div>
           </li>
+
           <li class="timeline-item">
             <div class="timeline-meta">
               <span class="timeline-date">Jan 2020 – Mar 2020</span>
@@ -305,47 +444,45 @@
       </div>
     </section>
 
-    <section id="education" class="section">
+    <section id="education" class="section" aria-labelledby="education-title">
       <div class="container">
-        <h2>Education</h2>
-        <article class="education-card">
-          <div class="timeline-meta">
-            <span class="timeline-date">Sep 2018 – Jul 2022</span>
-          </div>
-          <h3>Bachelor of Science in Business and Information Technology (BBIT)</h3>
-          <p>Virtual University of Pakistan</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="certifications" class="section section-alt">
-      <div class="container">
-        <h2>Certifications</h2>
-        <div class="certifications-grid">
-          <article class="education-card">
-            <div class="timeline-meta">
-              <span class="timeline-date">Jul 2026</span>
+        <header class="section-header">
+          <span class="section-label">Credentials</span>
+          <h2 id="education-title">Education & Certifications</h2>
+          <p>Formal credentials and verified certifications — each link opens the issuing authority's verification page.</p>
+        </header>
+        <div class="credentials-grid">
+          <article class="credential-card">
+            <div class="credential-meta">
+              <span class="credential-date">Sep 2018 – Jul 2022</span>
+            </div>
+            <h3>Bachelor of Science in Business and Information Technology (BBIT)</h3>
+            <p>Virtual University of Pakistan</p>
+          </article>
+          <article class="credential-card">
+            <div class="credential-meta">
+              <span class="credential-date">Jul 2026</span>
             </div>
             <h3><a href="https://verify.skilljar.com/c/ubup5bmka743" target="_blank" rel="noopener noreferrer">Building with the Claude API</a></h3>
             <p>Anthropic · Credential ID: ubup5bmka743</p>
           </article>
-          <article class="education-card">
-            <div class="timeline-meta">
-              <span class="timeline-date">Sep 2025 – Aug 2026</span>
+          <article class="credential-card">
+            <div class="credential-meta">
+              <span class="credential-date">Sep 2025 – Aug 2026</span>
             </div>
             <h3><a href="/91ddd2c6-6b24-4080-86d0-dd8861f7667f_35d9d03b-2f84-4224-bf83-22dc1a9cfaf4.pdf" target="_blank" rel="noopener noreferrer">PSEB Freelancer Registration</a></h3>
             <p>Pakistan Software Export Board · Registration No: FL21/PSEB/2025/18740</p>
           </article>
-          <article class="education-card">
-            <div class="timeline-meta">
-              <span class="timeline-date">Feb 2025</span>
+          <article class="credential-card">
+            <div class="credential-meta">
+              <span class="credential-date">Feb 2025</span>
             </div>
             <h3><a href="https://www.coursera.org/account/accomplishments/specialization/D8OE61INYRNI" target="_blank" rel="noopener noreferrer">Machine Learning Specialization</a></h3>
             <p>Stanford University · Credential ID: D8OE61INYRNI</p>
           </article>
-          <article class="education-card">
-            <div class="timeline-meta">
-              <span class="timeline-date">Nov 2022</span>
+          <article class="credential-card">
+            <div class="credential-meta">
+              <span class="credential-date">Nov 2022</span>
             </div>
             <h3><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/QUV85T32J8Q4" target="_blank" rel="noopener noreferrer">IBM Data Science Specialization</a></h3>
             <p>IBM · Credential ID: QUV85T32J8Q4</p>
@@ -355,15 +492,22 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; <span id="year"></span> Zaid Sanaullah. Built with ASP.NET Core.</p>
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p class="footer-copyright">&copy; <span id="year"></span> Zaid Sanaullah. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="mailto:zaid.s.dev@gmail.com"><span class="visually-hidden">Email</span>Email</a></li>
+        <li><a href="https://linkedin.com/in/zaid-s-dev" target="_blank" rel="noopener noreferrer"><span class="visually-hidden">LinkedIn</span>LinkedIn</a></li>
+        <li><a href="https://github.com/zaid-s-dev" target="_blank" rel="noopener noreferrer"><span class="visually-hidden">GitHub</span>GitHub</a></li>
+        <li><a href="https://www.upwork.com/freelancers/~018c734d38d1d36c71?mp_source=share" target="_blank" rel="noopener noreferrer"><span class="visually-hidden">Upwork</span>Upwork</a></li>
+      </ul>
+      <p class="footer-built">Built with <code>ASP.NET Core</code> · Designed like field notes</p>
     </div>
   </footer>
 
-  <button type="button" class="chat-fab" id="chat-fab" aria-label="Open chat" data-open-chat>
+  <button type="button" class="chat-fab" id="chat-fab" aria-label="Open AI assistant" data-open-chat>
     <span class="chat-fab-icon" aria-hidden="true">💬</span>
-    <span class="chat-fab-label">Chat</span>
+    <span class="chat-fab-label">Ask AI</span>
   </button>
 
   <div class="chat-popup" id="chat-popup" hidden>
@@ -380,8 +524,8 @@
             src="/Zaid%20Profile%20Photo.png"
             alt=""
             class="chat-avatar"
-            width="32"
-            height="32"
+            width="36"
+            height="36"
             aria-hidden="true">
           <h2 id="chat-dialog-title">Zaid's AI</h2>
         </div>

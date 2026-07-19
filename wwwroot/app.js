@@ -32,13 +32,74 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
+  // Scroll Spy: Update active nav link based on scroll position
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  const sections = Array.from(navLinks).map(link => {
+    const id = link.getAttribute('href');
+    return document.querySelector(id);
+  }).filter(Boolean);
+
+  function updateActiveNavLink() {
+    const headerHeight = 64; // matches --header-h CSS variable
+    const scrollY = window.scrollY + headerHeight + 20; // Small buffer
+
+    let activeSection = null;
+    for (const section of sections) {
+      const rect = section.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      if (scrollY >= top) {
+        activeSection = section;
+      } else {
+        break;
+      }
+    }
+
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      const isActive = activeSection && activeSection.id === href.slice(1);
+      link.setAttribute('aria-current', isActive ? 'page' : 'false');
+      if (isActive) {
+        link.classList.add('is-active');
+      } else {
+        link.classList.remove('is-active');
+      }
+    });
+  }
+
+  // Throttle scroll handler for performance
+  let scrollTicking = false;
+  function onScroll() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        updateActiveNavLink();
+        updateHeaderOnScroll();
+        scrollTicking = false;
+      });
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  // Initial check
+  updateActiveNavLink();
+  updateHeaderOnScroll();
+
+  function updateHeaderOnScroll() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+
+    if (window.scrollY > 20) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  }
+
   function getInitialTheme() {
     const savedTheme = localStorage.getItem("theme");
-
     if (savedTheme === "light" || savedTheme === "dark") {
       return savedTheme;
     }
-
     return window.matchMedia("(prefers-color-scheme: light)").matches
       ? "light"
       : "dark";
@@ -53,13 +114,16 @@
     themeToggleLabel.textContent = isDark ? "Light" : "Dark";
     themeToggle.setAttribute(
       "aria-label",
-      isDark ? "Switch to light mode" : "Switch to dark mode");
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
   }
 
   setTheme(getInitialTheme());
 
   themeToggle.addEventListener("click", () => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    setTheme(
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark"
+    );
   });
 
   function scrollMessagesToBottom() {
@@ -74,10 +138,10 @@
     if (!chatCompose || !chatDialog) {
       return;
     }
-
     chatCompose.classList.toggle(
       "is-active",
-      !chatDialog.classList.contains("is-initial"));
+      !chatDialog.classList.contains("is-initial")
+    );
   }
 
   function setChatActive() {
@@ -147,7 +211,8 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function renderInlineMarkdown(text) {
@@ -217,7 +282,6 @@
       body.innerHTML = renderMarkdown(text);
       return;
     }
-
     body.textContent = text;
   }
 
@@ -230,7 +294,6 @@
     if (options.error) {
       wrapper.classList.add("message-error");
     }
-
     if (options.streaming) {
       wrapper.classList.add("message-streaming");
     }
