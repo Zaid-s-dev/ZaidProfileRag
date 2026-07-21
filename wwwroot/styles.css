@@ -1203,6 +1203,35 @@ p {
   color: var(--accent);
 }
 
+.stack-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+}
+
+.stack-icon-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink);
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.45rem 0.2rem 0.3rem;
+  border-radius: var(--radius);
+  line-height: 1.2;
+}
+
+.stack-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
+}
+
 /* Toptal Badge - Reimagined */
 
 .toptal-card {
@@ -1737,6 +1766,9 @@ p {
 }
 
 .skill-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--ink-muted);
@@ -1747,6 +1779,30 @@ p {
   transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
   overflow-wrap: break-word;
   word-wrap: break-word;
+}
+
+.skill-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
+}
+
+.skill-icon-mono {
+  opacity: 0.85;
+}
+
+[data-theme="dark"] .skill-icon-mono {
+  filter: invert(1) brightness(0.9);
+  opacity: 0.75;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .skill-icon-mono {
+    filter: invert(1) brightness(0.9);
+    opacity: 0.75;
+  }
 }
 
 .skill-card:hover .skill-tags li {
