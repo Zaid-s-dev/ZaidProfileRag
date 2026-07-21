@@ -1,6 +1,7 @@
 (function () {
   const {
     API_URL,
+    WARMUP_URL,
     MAX_LENGTH,
     CHAT_LAYOUT_KEY,
     THEME_KEY,
@@ -32,6 +33,49 @@
   let conversationId = null;
   let isLoading = false;
   let lastFocusedElement = null;
+  let chatWarmupPromise = null;
+  let chatReady = false;
+
+  function warmupChatAssistant() {
+    if (chatReady) {
+      return Promise.resolve();
+    }
+
+    if (chatWarmupPromise) {
+      return chatWarmupPromise;
+    }
+
+    chatWarmupPromise = fetch(WARMUP_URL, {
+      method: "GET",
+      cache: "no-store",
+      headers: { Accept: "application/json" },
+    })
+      .then((response) => {
+        if (response.ok) {
+          chatReady = true;
+          return;
+        }
+
+        chatWarmupPromise = null;
+      })
+      .catch(() => {
+        chatWarmupPromise = null;
+      });
+
+    return chatWarmupPromise;
+  }
+
+  async function ensureChatWarmedUp() {
+    if (chatReady) {
+      return;
+    }
+
+    setStatus("Starting assistant…");
+    await warmupChatAssistant();
+    if (chatReady) {
+      setStatus("");
+    }
+  }
 
   function withContactDetails(message) {
     return `${message}\n\n${CONTACT_REACH_OUT}`;
@@ -423,6 +467,8 @@
   }
 
   function openChat(options = {}) {
+    warmupChatAssistant();
+
     const preferredLayout = options.layout === "modal" || options.layout === "docked"
       ? options.layout
       : getChatLayout();
@@ -546,6 +592,8 @@
     const { wrapper: assistantWrapper, body: assistantBody } = createAssistantMessage();
 
     try {
+      await ensureChatWarmedUp();
+
       const response = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -694,4 +742,5 @@
 
   updateCharCount();
   syncChatComposeState();
+  warmupChatAssistant();
 })();

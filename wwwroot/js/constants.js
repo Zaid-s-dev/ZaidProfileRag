@@ -1,5 +1,6 @@
 window.ChatConstants = Object.freeze({
   API_URL: "/api/about/ask",
+  WARMUP_URL: "/api/about/warmup",
   MAX_LENGTH: 500,
   CHAT_LAYOUT_KEY: "chat-layout",
   THEME_KEY: "theme",

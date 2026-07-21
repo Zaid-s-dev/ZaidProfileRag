@@ -19,6 +19,26 @@ public class AboutController : ControllerBase
         _logger = logger;
     }
 
+    [HttpGet("warmup")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> Warmup(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await _aboutService.WarmupAsync(cancellationToken);
+            return Ok(new { ready = true });
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            return NoContent();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Chat warmup failed.");
+            return StatusCode(StatusCodes.Status503ServiceUnavailable, new { ready = false });
+        }
+    }
+
     [HttpPost("ask")]
     [EnableRateLimiting("chat")]
     public async Task Ask([FromBody] ChatRequest? request, CancellationToken cancellationToken)

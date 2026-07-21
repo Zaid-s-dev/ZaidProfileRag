@@ -366,6 +366,11 @@ namespace GetToKnowZaid.Services
             }
         }
 
+        public async Task WarmupAsync(CancellationToken cancellationToken = default)
+        {
+            await EnsureReadyAsync(cancellationToken);
+        }
+
         public async IAsyncEnumerable<ChatStreamUpdate> StreamChatAnswerAsync(
             string question,
             string? conversationId,
