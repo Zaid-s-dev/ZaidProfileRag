@@ -1,8 +1,14 @@
+using GetToKnowZaid;
 using GetToKnowZaid.Services;
 using Microsoft.AspNetCore.HttpOverrides;
 using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
+
+if (args.Contains("--verify-chunker", StringComparer.OrdinalIgnoreCase))
+{
+    Environment.Exit(OfflineProfileVerification.Run(builder.Environment.ContentRootPath));
+}
 
 var chatRateLimitPermitLimit = builder.Configuration.GetValue<int?>("RateLimiting:Chat:PermitLimit") ?? 10;
 var chatRateLimitWindowSeconds = builder.Configuration.GetValue<int?>("RateLimiting:Chat:WindowSeconds") ?? 60;
@@ -16,7 +22,6 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 });
 
 builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddHealthChecks();
 builder.Services.AddRateLimiter(options =>
 {

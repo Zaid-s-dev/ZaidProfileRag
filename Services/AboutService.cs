@@ -5,14 +5,16 @@ using OpenAI.Chat;
 using OpenAI.Embeddings;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace GetToKnowZaid.Services
 {
     public class AboutService
     {
         private const int MaxHistoryMessages = 20;
-        private const int RetrievalChunkMaxLength = 1200;
-        private const int RetrievalChunkCount = 4;
+        private const int RetrievalCandidateCount = 8;
+        private const int RetrievalResultCount = 6;
+        private const int RrfK = 60;
 
         private const string SystemPrompt =
             """
@@ -75,7 +77,7 @@ namespace GetToKnowZaid.Services
             "docker", "git", "ci/cd", "cicd", "daily.co", "loopback", "rag", "embedding", "embeddings",
             "prompt engineering", "code evaluation", "agent evaluation", "benchmark", "benchmarks", "verifier", "verifiers",
             "claude", "claude api", "langchain", "langgraph", "ambient agents", "umbraco", "toptal", "upwork",
-            "pseb", "freelancer", "freelancer registration", "registration"
+            "pseb", "freelancer", "freelancer registration", "registration", "solid", "bm25", "design patterns"
         };
 
         private static readonly HashSet<string> ProfileProjectTerms = new(StringComparer.OrdinalIgnoreCase)
@@ -96,60 +98,46 @@ namespace GetToKnowZaid.Services
             "role", "job", "company", "employer", "built", "shipped", "led", "currently"
         ];
 
-        private readonly ChatClient _chatClient;
-        private readonly EmbeddingClient _embeddingClient;
+        private readonly IConfiguration _config;
         private readonly ILogger<AboutService> _logger;
         private readonly string _aboutPath;
-        private readonly string _dbPath;
+        private readonly string _dataRoot;
+        private readonly string _profileDbPath;
+        private readonly string _profileVersionPath;
+        private readonly string _conversationsDbPath;
         private readonly string? _promptLogDir;
         private readonly bool _promptLoggingEnabled;
         private readonly bool _scopeGuardEnabled;
+        private readonly SemaphoreSlim _readyLock = new(1, 1);
+
+        private ChatClient? _chatClient;
+        private EmbeddingClient? _embeddingClient;
+        private bool _ready;
 
         public AboutService(IConfiguration config, IWebHostEnvironment environment, ILogger<AboutService> logger)
         {
+            _config = config;
             _logger = logger;
 
-            var apiKey = OpenAiApiKeyResolver.Resolve(config);
-
-            if (string.IsNullOrWhiteSpace(apiKey))
-            {
-                if (OpenAiApiKeyResolver.HasUnresolvedKeyVaultReference(config))
-                {
-                    throw new InvalidOperationException(
-                        "OpenAI API key Key Vault reference could not be resolved. " +
-                        "Check the App Service managed identity and Key Vault secret permissions.");
-                }
-
-                throw new InvalidOperationException(
-                    "Missing OpenAI API key. In Azure App Service, set application setting OpenAI_ApiKey or OpenAI__ApiKey.");
-            }
-
-            var client = new OpenAIClient(apiKey);
-
-            _chatClient = client.GetChatClient("gpt-4o-mini");
-            _embeddingClient = client.GetEmbeddingClient("text-embedding-3-small");
-
-            var dataRoot = ResolveDataRoot(config);
-            Directory.CreateDirectory(dataRoot);
+            _dataRoot = ResolveDataRoot(config);
+            Directory.CreateDirectory(_dataRoot);
 
             _aboutPath = Path.Combine(environment.ContentRootPath, "Data", "about.txt");
-            _dbPath = Path.Combine(dataRoot, "embeddings.db");
+            _profileDbPath = Path.Combine(_dataRoot, "profile-index.db");
+            _profileVersionPath = Path.Combine(_dataRoot, "profile-index.version");
+            _conversationsDbPath = Path.Combine(_dataRoot, "conversations.db");
 
             _promptLoggingEnabled = config.GetValue("PromptLogging:Enabled", false);
             _scopeGuardEnabled = config.GetValue("ChatGuardrails:Enabled", true);
             if (_promptLoggingEnabled)
             {
-                _promptLogDir = Path.Combine(dataRoot, "prompt-logs");
+                _promptLogDir = Path.Combine(_dataRoot, "prompt-logs");
                 Directory.CreateDirectory(_promptLogDir);
             }
 
-            _logger.LogInformation("AboutService initialized. Data root: {DataRoot}", dataRoot);
-
-            InitializeDatabase();
-            LoadPolicyIntoDatabaseAsync().GetAwaiter().GetResult();
-
-            var chunkCount = GetPolicyChunkCount();
-            _logger.LogInformation("Profile chunk store contains {ChunkCount} embedded chunks.", chunkCount);
+            _logger.LogInformation(
+                "AboutService constructed (lazy). Data root: {DataRoot}",
+                _dataRoot);
         }
 
         private static string ResolveDataRoot(IConfiguration config)
@@ -167,18 +155,64 @@ namespace GetToKnowZaid.Services
             return Path.Combine(Directory.GetCurrentDirectory(), "Data");
         }
 
-        private void InitializeDatabase()
+        private async Task EnsureReadyAsync(CancellationToken cancellationToken)
         {
-            using var conn = new SqliteConnection($"Data Source={_dbPath}");
+            if (_ready)
+                return;
+
+            await _readyLock.WaitAsync(cancellationToken);
+            try
+            {
+                if (_ready)
+                    return;
+
+                InitializeOpenAiClients();
+                InitializeConversationsDatabase();
+                await EnsureProfileIndexAsync(cancellationToken);
+
+                var chunkCount = GetPolicyChunkCount();
+                _logger.LogInformation("Profile chunk store contains {ChunkCount} embedded chunks.", chunkCount);
+
+                _ready = true;
+            }
+            finally
+            {
+                _readyLock.Release();
+            }
+        }
+
+        private void InitializeOpenAiClients()
+        {
+            if (_chatClient is not null && _embeddingClient is not null)
+                return;
+
+            var apiKey = OpenAiApiKeyResolver.Resolve(_config);
+
+            if (string.IsNullOrWhiteSpace(apiKey))
+            {
+                if (OpenAiApiKeyResolver.HasUnresolvedKeyVaultReference(_config))
+                {
+                    throw new InvalidOperationException(
+                        "OpenAI API key Key Vault reference could not be resolved. " +
+                        "Check the App Service managed identity and Key Vault secret permissions.");
+                }
+
+                throw new InvalidOperationException(
+                    "Missing OpenAI API key. In Azure App Service, set application setting OpenAI_ApiKey or OpenAI__ApiKey.");
+            }
+
+            var client = new OpenAIClient(apiKey);
+            _chatClient = client.GetChatClient("gpt-4o-mini");
+            _embeddingClient = client.GetEmbeddingClient("text-embedding-3-small");
+        }
+
+        private void InitializeConversationsDatabase()
+        {
+            using var conn = new SqliteConnection($"Data Source={_conversationsDbPath}");
             conn.Open();
 
             var cmd = conn.CreateCommand();
             cmd.CommandText = @"
-                CREATE TABLE IF NOT EXISTS PolicyChunks (
-                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    Text TEXT NOT NULL,
-                    Embedding BLOB NOT NULL
-                );
                 CREATE TABLE IF NOT EXISTS Conversations (
                     Id TEXT PRIMARY KEY,
                     CreatedAt TEXT NOT NULL
@@ -192,70 +226,237 @@ namespace GetToKnowZaid.Services
                     FOREIGN KEY (ConversationId) REFERENCES Conversations(Id)
                 );";
             cmd.ExecuteNonQuery();
+
+            TryMigrateConversationsFromLegacyEmbeddingsDb(conn);
         }
 
-        private async Task LoadPolicyIntoDatabaseAsync()
+        private void TryMigrateConversationsFromLegacyEmbeddingsDb(SqliteConnection conversationsConn)
         {
-            var policyText = await File.ReadAllTextAsync(_aboutPath);
-            var chunks = SplitIntoChunks(policyText, RetrievalChunkMaxLength)
-                .Distinct()
-                .ToList();
-            var currentChunkTexts = chunks.ToHashSet(StringComparer.Ordinal);
+            var legacyPath = Path.Combine(_dataRoot, "embeddings.db");
+            if (!File.Exists(legacyPath))
+                return;
 
-            using var conn = new SqliteConnection($"Data Source={_dbPath}");
-            conn.Open();
+            var countCmd = conversationsConn.CreateCommand();
+            countCmd.CommandText = "SELECT COUNT(*) FROM Conversations";
+            if (Convert.ToInt32(countCmd.ExecuteScalar()) > 0)
+                return;
 
-            var dedupeCmd = conn.CreateCommand();
-            dedupeCmd.CommandText = @"
-                DELETE FROM PolicyChunks
-                WHERE Id NOT IN (
-                    SELECT MIN(Id)
-                    FROM PolicyChunks
-                    GROUP BY Text
-                )";
-            dedupeCmd.ExecuteNonQuery();
-
-            var selectCmd = conn.CreateCommand();
-            selectCmd.CommandText = "SELECT Text FROM PolicyChunks";
-
-            var existingChunkTexts = new HashSet<string>(StringComparer.Ordinal);
-            using (var reader = selectCmd.ExecuteReader())
+            try
             {
-                while (reader.Read())
-                    existingChunkTexts.Add(reader.GetString(0));
+                using var legacy = new SqliteConnection($"Data Source={legacyPath}");
+                legacy.Open();
+
+                var tableCheck = legacy.CreateCommand();
+                tableCheck.CommandText =
+                    "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='Conversations'";
+                if (Convert.ToInt32(tableCheck.ExecuteScalar()) == 0)
+                    return;
+
+                using var tx = conversationsConn.BeginTransaction();
+
+                var readConversations = legacy.CreateCommand();
+                readConversations.CommandText = "SELECT Id, CreatedAt FROM Conversations";
+                using (var reader = readConversations.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var insert = conversationsConn.CreateCommand();
+                        insert.Transaction = tx;
+                        insert.CommandText =
+                            "INSERT OR IGNORE INTO Conversations (Id, CreatedAt) VALUES ($id, $createdAt)";
+                        insert.Parameters.AddWithValue("$id", reader.GetString(0));
+                        insert.Parameters.AddWithValue("$createdAt", reader.GetString(1));
+                        insert.ExecuteNonQuery();
+                    }
+                }
+
+                var msgCheck = legacy.CreateCommand();
+                msgCheck.CommandText =
+                    "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='ConversationMessages'";
+                if (Convert.ToInt32(msgCheck.ExecuteScalar()) > 0)
+                {
+                    var readMessages = legacy.CreateCommand();
+                    readMessages.CommandText =
+                        "SELECT ConversationId, Role, Content, CreatedAt FROM ConversationMessages";
+                    using var reader = readMessages.ExecuteReader();
+                    while (reader.Read())
+                    {
+                        var insert = conversationsConn.CreateCommand();
+                        insert.Transaction = tx;
+                        insert.CommandText = @"
+                            INSERT INTO ConversationMessages (ConversationId, Role, Content, CreatedAt)
+                            VALUES ($conversationId, $role, $content, $createdAt)";
+                        insert.Parameters.AddWithValue("$conversationId", reader.GetString(0));
+                        insert.Parameters.AddWithValue("$role", reader.GetString(1));
+                        insert.Parameters.AddWithValue("$content", reader.GetString(2));
+                        insert.Parameters.AddWithValue("$createdAt", reader.GetString(3));
+                        insert.ExecuteNonQuery();
+                    }
+                }
+
+                tx.Commit();
+                _logger.LogInformation("Migrated conversations from legacy embeddings.db.");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Could not migrate conversations from legacy embeddings.db.");
+            }
+        }
+
+        private async Task EnsureProfileIndexAsync(CancellationToken cancellationToken)
+        {
+            var aboutText = await File.ReadAllTextAsync(_aboutPath, cancellationToken);
+            var expectedHash = ProfileChunker.ComputeVersionHash(aboutText);
+            var chunkCount = GetPolicyChunkCount();
+            var hasFts = ProfileIndexHasFts();
+
+            if (chunkCount > 0
+                && hasFts
+                && File.Exists(_profileVersionPath)
+                && string.Equals(
+                    (await File.ReadAllTextAsync(_profileVersionPath, cancellationToken)).Trim(),
+                    expectedHash,
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                _logger.LogInformation("Profile index up to date.");
+                return;
             }
 
-            foreach (var staleChunk in existingChunkTexts.Except(currentChunkTexts))
+            _logger.LogInformation(
+                "Rebuilding profile index (hash mismatch, missing FTS, or missing index). Chunks={ChunkCount}, HasFts={HasFts}",
+                chunkCount,
+                hasFts);
+            try
             {
-                var deleteCmd = conn.CreateCommand();
-                deleteCmd.CommandText = "DELETE FROM PolicyChunks WHERE Text = $text";
-                deleteCmd.Parameters.AddWithValue("$text", staleChunk);
-                deleteCmd.ExecuteNonQuery();
+                await RebuildProfileIndexAsync(aboutText, expectedHash, cancellationToken);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(
+                    ex,
+                    "Profile index rebuild failed; chat will fall back to full about.txt when chunks are missing.");
+            }
+        }
+
+        private async Task RebuildProfileIndexAsync(
+            string aboutText,
+            string expectedHash,
+            CancellationToken cancellationToken)
+        {
+            var chunks = ProfileChunker.Split(aboutText, ProfileChunker.DefaultMaxLength);
+            if (chunks.Count == 0)
+            {
+                _logger.LogWarning("No profile chunks produced from about.txt.");
+                return;
             }
 
-            foreach (var chunk in chunks)
+            InitializeOpenAiClients();
+            if (_embeddingClient is null)
             {
-                if (existingChunkTexts.Contains(chunk)) continue;
+                _logger.LogWarning("Cannot rebuild profile index without an OpenAI embedding client.");
+                return;
+            }
 
-                try
+            var buildingPath = _profileDbPath + ".building";
+            DeleteSqliteFiles(buildingPath);
+
+            try
+            {
+                await using (var conn = new SqliteConnection($"Data Source={buildingPath}"))
                 {
-                    var embeddingResult = await _embeddingClient.GenerateEmbeddingAsync(chunk);
+                    await conn.OpenAsync(cancellationToken);
 
-                    float[] vector = embeddingResult.Value.ToFloats().ToArray();
+                    var pragma = conn.CreateCommand();
+                    pragma.CommandText = "PRAGMA journal_mode=DELETE;";
+                    await pragma.ExecuteNonQueryAsync(cancellationToken);
 
-                    var insertComand = conn.CreateCommand();
+                    var create = conn.CreateCommand();
+                    create.CommandText = @"
+                        CREATE TABLE PolicyChunks (
+                            Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                            Text TEXT NOT NULL,
+                            Embedding BLOB NOT NULL
+                        );
+                        CREATE VIRTUAL TABLE PolicyChunksFts USING fts5(
+                            Text,
+                            content='PolicyChunks',
+                            content_rowid='Id'
+                        );";
+                    await create.ExecuteNonQueryAsync(cancellationToken);
 
-                    insertComand.CommandText = "INSERT INTO PolicyChunks (Text, Embedding) VALUES ($text, $embedding)";
+                    _logger.LogInformation("Rebuilding profile index ({ChunkCount} chunks).", chunks.Count);
 
-                    insertComand.Parameters.AddWithValue("$text", chunk);
-                    insertComand.Parameters.AddWithValue("$embedding", FloatArrayToBytes(vector));
+                    foreach (var chunk in chunks)
+                    {
+                        cancellationToken.ThrowIfCancellationRequested();
 
-                    insertComand.ExecuteNonQuery();
+                        try
+                        {
+                            var embeddingResult = await _embeddingClient.GenerateEmbeddingAsync(
+                                chunk,
+                                cancellationToken: cancellationToken);
+                            var vector = embeddingResult.Value.ToFloats().ToArray();
+
+                            var insert = conn.CreateCommand();
+                            insert.CommandText =
+                                "INSERT INTO PolicyChunks (Text, Embedding) VALUES ($text, $embedding)";
+                            insert.Parameters.AddWithValue("$text", chunk);
+                            insert.Parameters.AddWithValue("$embedding", FloatArrayToBytes(vector));
+                            await insert.ExecuteNonQueryAsync(cancellationToken);
+
+                            var rowId = conn.CreateCommand();
+                            rowId.CommandText = "SELECT last_insert_rowid()";
+                            var id = Convert.ToInt64(await rowId.ExecuteScalarAsync(cancellationToken));
+
+                            var fts = conn.CreateCommand();
+                            fts.CommandText =
+                                "INSERT INTO PolicyChunksFts(rowid, Text) VALUES ($id, $text)";
+                            fts.Parameters.AddWithValue("$id", id);
+                            fts.Parameters.AddWithValue("$text", chunk);
+                            await fts.ExecuteNonQueryAsync(cancellationToken);
+                        }
+                        catch (Exception ex)
+                        {
+                            _logger.LogWarning(ex, "Failed to embed profile chunk during rebuild.");
+                        }
+                    }
                 }
-                catch (Exception ex)
-                {
-                    _logger.LogWarning(ex, "Failed to embed profile chunk.");
-                }
+
+                ReplaceSqliteDatabase(buildingPath, _profileDbPath);
+                await File.WriteAllTextAsync(_profileVersionPath, expectedHash, cancellationToken);
+                _logger.LogInformation("Profile index rebuild complete.");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Profile index rebuild failed.");
+                DeleteSqliteFiles(buildingPath);
+                throw;
+            }
+        }
+
+        private static void ReplaceSqliteDatabase(string sourcePath, string destinationPath)
+        {
+            DeleteSqliteFiles(destinationPath + ".bak");
+
+            if (File.Exists(destinationPath))
+            {
+                File.Replace(sourcePath, destinationPath, destinationPath + ".bak");
+                DeleteSqliteFiles(destinationPath + ".bak");
+            }
+            else
+            {
+                File.Move(sourcePath, destinationPath);
+            }
+
+            DeleteSqliteFiles(sourcePath);
+        }
+
+        private static void DeleteSqliteFiles(string dbPath)
+        {
+            foreach (var path in new[] { dbPath, dbPath + "-wal", dbPath + "-shm" })
+            {
+                if (File.Exists(path))
+                    File.Delete(path);
             }
         }
 
@@ -264,6 +465,8 @@ namespace GetToKnowZaid.Services
             string? conversationId,
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
         {
+            await EnsureReadyAsync(cancellationToken);
+
             conversationId = EnsureConversation(conversationId);
             var history = GetConversationHistory(conversationId, MaxHistoryMessages);
 
@@ -283,15 +486,13 @@ namespace GetToKnowZaid.Services
 
             var answerBuilder = new StringBuilder();
 
-            await foreach (var update in _chatClient
+            await foreach (var update in _chatClient!
                 .CompleteChatStreamingAsync(prepared.Messages, cancellationToken: cancellationToken))
             {
                 foreach (var contentPart in update.ContentUpdate)
                 {
                     if (string.IsNullOrEmpty(contentPart.Text))
-                    {
                         continue;
-                    }
 
                     answerBuilder.Append(contentPart.Text);
                     yield return new ChatStreamUpdate(null, contentPart.Text);
@@ -338,7 +539,7 @@ namespace GetToKnowZaid.Services
 
             try
             {
-                var response = await _chatClient.CompleteChatAsync(messages, cancellationToken: cancellationToken);
+                var response = await _chatClient!.CompleteChatAsync(messages, cancellationToken: cancellationToken);
                 var verdict = response.Value.Content[0].Text.Trim().ToUpperInvariant();
                 var normalized = verdict.Replace("_", "", StringComparison.Ordinal)
                     .Replace("-", "", StringComparison.Ordinal)
@@ -412,9 +613,7 @@ namespace GetToKnowZaid.Services
             var lower = core.ToLowerInvariant();
 
             if (ProfileSkillTerms.Contains(core))
-            {
                 return $"What is Zaid's experience and expertise with {FormatSkillLabel(core)}?";
-            }
 
             foreach (var term in ProfileProjectTerms.OrderByDescending(term => term.Length))
             {
@@ -459,6 +658,8 @@ namespace GetToKnowZaid.Services
             "upwork" => "Upwork",
             "pseb" => "PSEB",
             "freelancer registration" => "freelancer registration",
+            "solid" => "SOLID",
+            "design patterns" => "design patterns",
             _ => char.ToUpper(skill[0]) + skill[1..]
         };
 
@@ -502,30 +703,73 @@ namespace GetToKnowZaid.Services
 
             try
             {
-                var queryEmbedding = await _embeddingClient.GenerateEmbeddingAsync(
+                var queryEmbedding = await _embeddingClient!.GenerateEmbeddingAsync(
                     retrievalQuery,
                     cancellationToken: cancellationToken);
                 var queryVector = queryEmbedding.Value.ToFloats().ToArray();
-                var topChunks = GetTopChunks(queryVector, RetrievalChunkCount);
+
+                var cosineChunks = GetTopChunksByCosine(queryVector, RetrievalCandidateCount);
+                var bm25Chunks = GetTopChunksByBm25(retrievalQuery, RetrievalCandidateCount);
+                var topChunks = FuseByReciprocalRank(cosineChunks, bm25Chunks, RetrievalResultCount);
+
                 if (topChunks.Count > 0)
                     return (topChunks, string.Join("\n\n", topChunks));
             }
             catch (Exception ex)
             {
-                _logger.LogWarning(ex, "Embedding retrieval failed; using full profile text.");
+                _logger.LogWarning(ex, "Hybrid retrieval failed; using full profile text.");
             }
 
             return ([], await File.ReadAllTextAsync(_aboutPath, cancellationToken));
         }
 
+        private bool ProfileIndexHasFts()
+        {
+            if (!File.Exists(_profileDbPath))
+                return false;
+
+            try
+            {
+                using var conn = new SqliteConnection($"Data Source={_profileDbPath}");
+                conn.Open();
+
+                var tableCheck = conn.CreateCommand();
+                tableCheck.CommandText =
+                    "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='PolicyChunksFts'";
+                return Convert.ToInt32(tableCheck.ExecuteScalar()) > 0;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Could not verify FTS5 table.");
+                return false;
+            }
+        }
+
         private int GetPolicyChunkCount()
         {
-            using var conn = new SqliteConnection($"Data Source={_dbPath}");
-            conn.Open();
+            if (!File.Exists(_profileDbPath))
+                return 0;
 
-            var cmd = conn.CreateCommand();
-            cmd.CommandText = "SELECT COUNT(*) FROM PolicyChunks";
-            return Convert.ToInt32(cmd.ExecuteScalar());
+            try
+            {
+                using var conn = new SqliteConnection($"Data Source={_profileDbPath}");
+                conn.Open();
+
+                var tableCheck = conn.CreateCommand();
+                tableCheck.CommandText =
+                    "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='PolicyChunks'";
+                if (Convert.ToInt32(tableCheck.ExecuteScalar()) == 0)
+                    return 0;
+
+                var cmd = conn.CreateCommand();
+                cmd.CommandText = "SELECT COUNT(*) FROM PolicyChunks";
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Could not read profile chunk count.");
+                return 0;
+            }
         }
 
         private sealed record PreparedChatTurn(
@@ -540,7 +784,7 @@ namespace GetToKnowZaid.Services
                 return conversationId;
 
             var newId = Guid.NewGuid().ToString();
-            using var conn = new SqliteConnection($"Data Source={_dbPath}");
+            using var conn = new SqliteConnection($"Data Source={_conversationsDbPath}");
             conn.Open();
 
             var cmd = conn.CreateCommand();
@@ -554,7 +798,7 @@ namespace GetToKnowZaid.Services
 
         private bool ConversationExists(string conversationId)
         {
-            using var conn = new SqliteConnection($"Data Source={_dbPath}");
+            using var conn = new SqliteConnection($"Data Source={_conversationsDbPath}");
             conn.Open();
 
             var cmd = conn.CreateCommand();
@@ -566,7 +810,7 @@ namespace GetToKnowZaid.Services
 
         private List<(string Role, string Content)> GetConversationHistory(string conversationId, int maxMessages)
         {
-            using var conn = new SqliteConnection($"Data Source={_dbPath}");
+            using var conn = new SqliteConnection($"Data Source={_conversationsDbPath}");
             conn.Open();
 
             var cmd = conn.CreateCommand();
@@ -589,7 +833,7 @@ namespace GetToKnowZaid.Services
 
         private void SaveMessage(string conversationId, string role, string content)
         {
-            using var conn = new SqliteConnection($"Data Source={_dbPath}");
+            using var conn = new SqliteConnection($"Data Source={_conversationsDbPath}");
             conn.Open();
 
             var cmd = conn.CreateCommand();
@@ -624,7 +868,7 @@ namespace GetToKnowZaid.Services
                     $"Conversation history:\n{historyText}\n\nLatest question: {question}")
             ];
 
-            var response = await _chatClient.CompleteChatAsync(rewriteMessages);
+            var response = await _chatClient!.CompleteChatAsync(rewriteMessages);
             var rewritten = response.Value.Content[0].Text.Trim();
 
             return string.IsNullOrWhiteSpace(rewritten) ? question : rewritten;
@@ -649,15 +893,16 @@ namespace GetToKnowZaid.Services
 
             if (isNewFile)
             {
-                builder.AppendLine($"# OpenAI Prompt Log");
+                builder.AppendLine("# OpenAI Prompt Log");
                 builder.AppendLine();
                 builder.AppendLine($"- Conversation ID: `{conversationId}`");
                 builder.AppendLine($"- Model: `gpt-4o-mini`");
                 builder.AppendLine($"- Embedding model: `text-embedding-3-small`");
+                builder.AppendLine($"- Retrieval: hybrid cosine + FTS5 BM25 (RRF)");
                 builder.AppendLine();
             }
 
-            builder.AppendLine($"## Turn {turnNumber} — {DateTime.UtcNow:yyyy-MM-dd HH:mm:ss} UTC");
+            builder.AppendLine($"## Turn {turnNumber} - {DateTime.UtcNow:yyyy-MM-dd HH:mm:ss} UTC");
             builder.AppendLine();
             builder.AppendLine("### User question");
             builder.AppendLine();
@@ -734,17 +979,15 @@ namespace GetToKnowZaid.Services
             _ => message.ToString() ?? string.Empty
         };
 
-        private List<string> GetTopChunks(float[] queryEmbedding, int topN)
+        private List<string> GetTopChunksByCosine(float[] queryEmbedding, int topN)
         {
-            using var conn = new SqliteConnection($"Data Source={_dbPath}");
+            using var conn = new SqliteConnection($"Data Source={_profileDbPath}");
             conn.Open();
 
             var selectCmd = conn.CreateCommand();
-
             selectCmd.CommandText = "SELECT Text, Embedding FROM PolicyChunks";
 
             using var reader = selectCmd.ExecuteReader();
-
             var scoredChunks = new List<(string Text, double Score)>();
 
             while (reader.Read())
@@ -752,7 +995,6 @@ namespace GetToKnowZaid.Services
                 var text = reader.GetString(0);
                 var embeddingBytes = (byte[])reader["Embedding"];
                 var embedding = BytesToFloatArray(embeddingBytes);
-
                 var similarity = CosineSimilarity(embedding, queryEmbedding);
                 scoredChunks.Add((text, similarity));
             }
@@ -764,82 +1006,103 @@ namespace GetToKnowZaid.Services
                 .ToList();
         }
 
-        private static IEnumerable<string> SplitIntoChunks(string text, int maxLength)
+        private List<string> GetTopChunksByBm25(string retrievalQuery, int topN)
         {
-            var normalizedText = text.Replace("\r\n", "\n").Trim();
+            var ftsQuery = BuildFtsQuery(retrievalQuery);
+            if (string.IsNullOrWhiteSpace(ftsQuery))
+                return [];
 
-            if (string.IsNullOrWhiteSpace(normalizedText))
-                yield break;
-
-            var currentChunk = new StringBuilder();
-            var paragraphs = normalizedText.Split(
-                "\n\n",
-                StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-
-            foreach (var paragraph in paragraphs)
+            try
             {
-                foreach (var part in SplitLongParagraph(paragraph, maxLength))
-                {
-                    if (currentChunk.Length == 0)
-                    {
-                        currentChunk.Append(part);
-                        continue;
-                    }
+                using var conn = new SqliteConnection($"Data Source={_profileDbPath}");
+                conn.Open();
 
-                    if (currentChunk.Length + 2 + part.Length <= maxLength)
-                    {
-                        currentChunk.AppendLine();
-                        currentChunk.AppendLine();
-                        currentChunk.Append(part);
-                        continue;
-                    }
+                var tableCheck = conn.CreateCommand();
+                tableCheck.CommandText =
+                    "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='PolicyChunksFts'";
+                if (Convert.ToInt32(tableCheck.ExecuteScalar()) == 0)
+                    return [];
 
-                    yield return currentChunk.ToString();
-                    currentChunk.Clear();
-                    currentChunk.Append(part);
-                }
+                var cmd = conn.CreateCommand();
+                cmd.CommandText = @"
+                    SELECT c.Text
+                    FROM PolicyChunksFts
+                    JOIN PolicyChunks c ON c.Id = PolicyChunksFts.rowid
+                    WHERE PolicyChunksFts MATCH $query
+                    ORDER BY bm25(PolicyChunksFts)
+                    LIMIT $limit";
+                cmd.Parameters.AddWithValue("$query", ftsQuery);
+                cmd.Parameters.AddWithValue("$limit", topN);
+
+                var results = new List<string>();
+                using var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                    results.Add(reader.GetString(0));
+
+                return results;
             }
-
-            if (currentChunk.Length > 0)
-                yield return currentChunk.ToString();
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "FTS5 BM25 retrieval failed for query: {Query}", ftsQuery);
+                return [];
+            }
         }
 
-        private static IEnumerable<string> SplitLongParagraph(string paragraph, int maxLength)
+        internal static string BuildFtsQuery(string retrievalQuery)
         {
-            var start = 0;
+            var tokens = Regex.Split(retrievalQuery.ToLowerInvariant(), @"[^\p{L}\p{N}.#+]+")
+                .Where(token => token.Length > 1 || token is "c" or "#")
+                .Select(token => token.Trim('.'))
+                .Where(token => token.Length > 0)
+                .Distinct(StringComparer.Ordinal)
+                .Take(16)
+                .Select(token => "\"" + token.Replace("\"", "", StringComparison.Ordinal) + "\"")
+                .ToList();
 
-            while (start < paragraph.Length)
+            return tokens.Count == 0 ? string.Empty : string.Join(" OR ", tokens);
+        }
+
+        private static List<string> FuseByReciprocalRank(
+            IReadOnlyList<string> cosineChunks,
+            IReadOnlyList<string> bm25Chunks,
+            int topN)
+        {
+            var scores = new Dictionary<string, double>(StringComparer.Ordinal);
+
+            void AddRanks(IReadOnlyList<string> chunks)
             {
-                var remainingLength = paragraph.Length - start;
-
-                if (remainingLength <= maxLength)
+                for (var rank = 0; rank < chunks.Count; rank++)
                 {
-                    yield return paragraph[start..].Trim();
-                    yield break;
+                    var text = chunks[rank];
+                    var contribution = 1.0 / (RrfK + rank + 1);
+                    scores[text] = scores.TryGetValue(text, out var existing)
+                        ? existing + contribution
+                        : contribution;
                 }
-
-                var splitAt = paragraph.LastIndexOf(' ', start + maxLength, maxLength);
-                if (splitAt <= start)
-                    splitAt = start + maxLength;
-
-                yield return paragraph[start..splitAt].Trim();
-                start = splitAt;
-
-                while (start < paragraph.Length && char.IsWhiteSpace(paragraph[start]))
-                    start++;
             }
+
+            AddRanks(cosineChunks);
+            AddRanks(bm25Chunks);
+
+            return scores
+                .OrderByDescending(pair => pair.Value)
+                .Take(topN)
+                .Select(pair => pair.Key)
+                .ToList();
         }
 
         private static double CosineSimilarity(float[] v1, float[] v2)
         {
             double dot = 0.0, mag1 = 0.0, mag2 = 0.0;
-            for (int i = 0; i < v1.Length; i++)
+            for (var i = 0; i < v1.Length; i++)
             {
                 dot += v1[i] * v2[i];
                 mag1 += v1[i] * v1[i];
                 mag2 += v2[i] * v2[i];
             }
-            return dot / (Math.Sqrt(mag1) * Math.Sqrt(mag2));
+
+            var denom = Math.Sqrt(mag1) * Math.Sqrt(mag2);
+            return denom <= 0 ? 0 : dot / denom;
         }
 
         private static byte[] FloatArrayToBytes(float[] array)
@@ -852,7 +1115,6 @@ namespace GetToKnowZaid.Services
         private static float[] BytesToFloatArray(byte[] bytes)
         {
             var floats = new float[bytes.Length / sizeof(float)];
-
             Buffer.BlockCopy(bytes, 0, floats, 0, bytes.Length);
             return floats;
         }
