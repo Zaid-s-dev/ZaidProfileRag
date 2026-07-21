@@ -74,7 +74,7 @@ namespace GetToKnowZaid.Services
             "microservices", "rest", "api", "apis", "azure", "gcp", "google cloud", "google cloud platform",
             "docker", "git", "ci/cd", "cicd", "daily.co", "loopback", "rag", "embedding", "embeddings",
             "prompt engineering", "code evaluation", "agent evaluation", "benchmark", "benchmarks", "verifier", "verifiers",
-            "claude", "claude api", "umbraco", "toptal", "upwork",
+            "claude", "claude api", "langchain", "langgraph", "ambient agents", "umbraco", "toptal", "upwork",
             "pseb", "freelancer", "freelancer registration", "registration"
         };
 
@@ -84,7 +84,8 @@ namespace GetToKnowZaid.Services
             "focus time", "my happy street",
             "platformcore", "auto smarttech", "best of pk", "spectam", "zikusuka", "zikusuka basta",
             "ui gyms", "ui gym", "vision-language", "agent-training", "agent evaluation", "code evaluation", "virtual university",
-            "toptal", "upwork", "pseb", "pakistan software export board", "freelancer registration",
+            "toptal", "upwork", "peopleperhour", "people per hour", "feedback", "testimonial", "testimonials", "client feedback", "reviews",
+            "pseb", "pakistan software export board", "freelancer registration",
             "benchmark", "benchmarks", "verifier", "verifiers", "automated verifier"
         };
 
