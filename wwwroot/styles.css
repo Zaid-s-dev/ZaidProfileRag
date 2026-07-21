@@ -37,7 +37,7 @@ body {
   --accent-strong: #4f46e5;
   --accent-pale: #ede9fe;
   --accent-deep: #312e81;
-  --blue: #0ea5e9;
+  --blue: #1d4ed8;
   --blue-soft: #e0f2fe;
   --blue-pale: #f0f9ff;
   --green: #10b981;
@@ -83,7 +83,7 @@ body {
     --accent-strong: #fb923c;
     --accent-pale: #1f1408;
     --accent-deep: #fed7aa;
-    --blue: #3b82f6;
+    --blue: #93c5fd;
     --blue-soft: #1e2a3a;
     --blue-pale: #0f1722;
     --green: #22c55e;
@@ -115,8 +115,8 @@ body {
   --accent-glow: rgba(249, 115, 22, 0.18);
   --accent-strong: #ea580c;
   --accent-pale: #fed7aa;
-  --accent-deep: #c2410c;
-  --blue: #3b82f6;
+  --accent-deep: #9a3412;
+  --blue: #1d4ed8;
   --blue-soft: #eff6ff;
   --blue-pale: #dbeafe;
   --green: #22c55e;
@@ -148,7 +148,7 @@ body {
   --accent-strong: #fb923c;
   --accent-pale: #1f1408;
   --accent-deep: #fed7aa;
-  --blue: #3b82f6;
+  --blue: #93c5fd;
   --blue-soft: #1e2a3a;
   --blue-pale: #0f1722;
   --green: #22c55e;
@@ -1071,9 +1071,10 @@ p {
   border-bottom: 1px dashed var(--border);
 }
 
-.field-notes-header h3 {
+.field-notes-header h2 {
   font-family: var(--font-serif);
   font-size: 1rem;
+  font-weight: 400;
   margin: 0;
 }
 
@@ -1082,8 +1083,8 @@ p {
   font-size: 0.6rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--accent);
-  background: var(--accent-pale);
+  color: var(--accent-deep);
+  background: var(--accent-soft);
   padding: 0.2rem 0.5rem;
   border-radius: var(--radius-full);
 }
@@ -1591,8 +1592,8 @@ p {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: var(--accent);
-  background: var(--accent-pale);
+  color: var(--accent-deep);
+  background: var(--accent-soft);
   padding: 0.35rem 0.75rem;
   border-radius: var(--radius-full);
   margin-bottom: 1rem;
@@ -1689,8 +1690,8 @@ p {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--accent);
-  background: var(--accent-pale);
+  color: var(--accent-deep);
+  background: var(--accent-soft);
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-full);
   flex-shrink: 0;
@@ -1867,8 +1868,8 @@ p {
 
 .timeline-date {
   font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-pale);
+  color: var(--accent-deep);
+  background: var(--accent-soft);
   padding: 0.2rem 0.5rem;
   border-radius: var(--radius);
 }
@@ -2233,9 +2234,9 @@ p {
 .feedback-tags li {
   font-family: var(--font-mono);
   font-size: 0.65rem;
-  color: var(--accent);
-  background: var(--accent-pale);
-  border: 1px solid var(--accent-soft);
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-pale);
   padding: 0.2rem 0.45rem;
   border-radius: var(--radius);
 }
@@ -2446,8 +2447,8 @@ p {
 }
 
 .footer-built code {
-  color: var(--accent);
-  background: var(--accent-pale);
+  color: var(--accent-deep);
+  background: var(--accent-soft);
   padding: 0.1rem 0.35rem;
   border-radius: var(--radius);
 }
