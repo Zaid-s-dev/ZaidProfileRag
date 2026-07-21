@@ -74,7 +74,7 @@ namespace GetToKnowZaid.Services
             "microservices", "rest", "api", "apis", "azure", "gcp", "google cloud", "google cloud platform",
             "docker", "git", "ci/cd", "cicd", "daily.co", "loopback", "rag", "embedding", "embeddings",
             "prompt engineering", "code evaluation", "agent evaluation", "benchmark", "benchmarks", "verifier", "verifiers",
-            "claude", "claude api", "umbraco", "toptal", "upwork",
+            "claude", "claude api", "langchain", "langgraph", "ambient agents", "umbraco", "toptal", "upwork",
             "pseb", "freelancer", "freelancer registration", "registration"
         };
 
