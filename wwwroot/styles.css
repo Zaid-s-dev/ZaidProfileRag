@@ -1206,33 +1206,8 @@ p {
   color: var(--accent);
 }
 
-.stack-icons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+.stack-tags {
   margin-top: 0.15rem;
-}
-
-.stack-icon-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--ink);
-  background: var(--bg-warm);
-  border: 1px solid var(--border);
-  padding: 0.2rem 0.45rem 0.2rem 0.3rem;
-  border-radius: var(--radius);
-  line-height: 1.2;
-}
-
-.stack-icon {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  display: block;
-  object-fit: contain;
 }
 
 /* Toptal Badge - Reimagined */
@@ -1765,6 +1740,8 @@ p {
 .skill-tags li {
   display: inline-flex;
   align-items: center;
+  flex-direction: row;
+  flex-wrap: nowrap;
   gap: 0.35rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -1774,16 +1751,18 @@ p {
   padding: 0.3rem 0.6rem;
   border-radius: var(--radius);
   transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
-  overflow-wrap: break-word;
-  word-wrap: break-word;
+  white-space: nowrap;
+  max-width: none;
 }
 
 .skill-icon {
   width: 14px;
   height: 14px;
   flex-shrink: 0;
-  display: block;
+  display: inline-block;
+  vertical-align: middle;
   object-fit: contain;
+  max-width: 14px;
 }
 
 .skill-icon-mono {
