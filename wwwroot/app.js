@@ -16,6 +16,7 @@
   const chatCompose = document.querySelector(".chat-compose");
   const chatBackdrop = document.getElementById("chat-backdrop");
   const closeChatButton = document.getElementById("close-chat");
+  const chatLayoutToggle = document.getElementById("chat-layout-toggle");
   const openChatButtons = document.querySelectorAll("[data-open-chat]");
   const themeToggle = document.getElementById("theme-toggle");
   const themeToggleIcon = document.getElementById("theme-toggle-icon");
@@ -25,8 +26,51 @@
   let isLoading = false;
   let lastFocusedElement = null;
 
-  const WELCOME_MESSAGE =
-    "Hi! I answer questions about Zaid's experience, skills, projects, and hiring fit.";
+  const CHAT_LAYOUT_KEY = "chat-layout";
+  const LAYOUT_ICON_MODAL =
+    '<svg class="chat-layout-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5"/></svg>';
+  const LAYOUT_ICON_DOCK =
+    '<svg class="chat-layout-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/><rect x="12" y="12" width="7" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>';
+  const CONTACT_REACH_OUT =
+    "Want to reach Zaid directly? " +
+    "[Email](mailto:zaid.s.dev@gmail.com) · " +
+    "[WhatsApp](https://wa.me/923352996065) · " +
+    "[Phone](tel:+923352996065) · " +
+    "[LinkedIn](https://linkedin.com/in/zaid-s-dev)";
+
+  function withContactDetails(message) {
+    return `${message}\n\n${CONTACT_REACH_OUT}`;
+  }
+
+  function getChatLayout() {
+    const saved = localStorage.getItem(CHAT_LAYOUT_KEY);
+    return saved === "modal" ? "modal" : "docked";
+  }
+
+  function applyChatLayout(layout) {
+    const isModal = layout === "modal";
+    chatPopup?.classList.toggle("is-modal", isModal);
+    chatDialog?.setAttribute("aria-modal", isModal ? "true" : "false");
+
+    if (chatLayoutToggle) {
+      chatLayoutToggle.setAttribute("aria-pressed", isModal ? "true" : "false");
+      chatLayoutToggle.setAttribute(
+        "aria-label",
+        isModal ? "Switch chat to corner panel" : "Open chat in modal"
+      );
+      chatLayoutToggle.title = isModal ? "Dock to corner" : "Open in modal";
+      // When modal is active, show dock icon (action to dock). When docked, show modal icon.
+      chatLayoutToggle.innerHTML = isModal ? LAYOUT_ICON_DOCK : LAYOUT_ICON_MODAL;
+    }
+  }
+
+  function setChatLayout(layout) {
+    const next = layout === "modal" ? "modal" : "docked";
+    localStorage.setItem(CHAT_LAYOUT_KEY, next);
+    applyChatLayout(next);
+  }
+
+  applyChatLayout(getChatLayout());
 
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
@@ -334,7 +378,7 @@
     body.className = "message-body";
 
     if (role === "error") {
-      setMessageContent(body, text, { markdown: false });
+      setMessageContent(body, text, { markdown: true });
       const label = document.createElement("div");
       label.className = "message-label";
       label.textContent = "Error";
@@ -370,7 +414,12 @@
     wrapper.classList.remove("message-streaming");
   }
 
-  function openChat() {
+  function openChat(options = {}) {
+    const preferredLayout = options.layout === "modal" || options.layout === "docked"
+      ? options.layout
+      : getChatLayout();
+    applyChatLayout(preferredLayout);
+
     lastFocusedElement = document.activeElement;
     chatPopup.hidden = false;
     requestAnimationFrame(() => {
@@ -395,11 +444,28 @@
   }
 
   openChatButtons.forEach((button) => {
-    button.addEventListener("click", openChat);
+    button.addEventListener("click", () => {
+      const layout = button.getAttribute("data-open-chat");
+      openChat({
+        layout: layout === "modal" || layout === "docked" ? layout : undefined,
+      });
+    });
   });
 
   closeChatButton.addEventListener("click", closeChat);
-  chatBackdrop.addEventListener("click", closeChat);
+  chatBackdrop.addEventListener("click", () => {
+    if (chatPopup.classList.contains("is-modal")) {
+      closeChat();
+    }
+  });
+
+  chatLayoutToggle?.addEventListener("click", () => {
+    const next = getChatLayout() === "modal" ? "docked" : "modal";
+    setChatLayout(next);
+    if (!chatPopup.classList.contains("is-open")) {
+      openChat({ layout: next });
+    }
+  });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && chatPopup.classList.contains("is-open")) {
@@ -490,16 +556,19 @@
         }
 
         if (response.status === 429) {
-          const message =
-            "Too many requests. Please wait a moment and try again.";
+          const message = withContactDetails(
+            "Too many requests. Please wait a moment and try again."
+          );
           appendMessage("error", message, { error: true });
-          setStatus(message, "warning");
+          setStatus("Too many requests. Please wait a moment and try again.", "warning");
           return;
         }
 
-        const message = "Something went wrong. Please try again.";
+        const message = withContactDetails(
+          "Something went wrong. Please try again."
+        );
         appendMessage("error", message, { error: true });
-        setStatus(message, "error");
+        setStatus("Something went wrong. Please try again.", "error");
         return;
       }
 
@@ -528,14 +597,18 @@
       }
 
       streamedText += decoder.decode();
-      const finalText = streamedText.trim() || "No answer returned.";
+      const finalText = streamedText.trim()
+        ? streamedText.trim()
+        : withContactDetails("No answer returned. Please try again.");
       setMessageContent(assistantBody, finalText, { markdown: true });
       finishAssistantMessage(assistantWrapper);
     } catch {
       assistantWrapper.remove();
-      const message = "Unable to reach the server. Please try again.";
+      const message = withContactDetails(
+        "Unable to reach the server. Please try again."
+      );
       appendMessage("error", message, { error: true });
-      setStatus(message, "error");
+      setStatus("Unable to reach the server. Please try again.", "error");
     } finally {
       setLoading(false);
       chatInput.focus();

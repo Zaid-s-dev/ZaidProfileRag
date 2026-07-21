@@ -75,7 +75,12 @@ public class AboutController : ControllerBase
             {
                 Response.StatusCode = StatusCodes.Status500InternalServerError;
                 await Response.WriteAsync(
-                    "Sorry, the assistant is temporarily unavailable. Please try again shortly.",
+                    "Sorry, the assistant is temporarily unavailable. Please try again shortly.\n\n" +
+                    "Want to reach Zaid directly? " +
+                    "Email: zaid.s.dev@gmail.com · " +
+                    "WhatsApp: https://wa.me/923352996065 · " +
+                    "Phone: +923352996065 · " +
+                    "LinkedIn: https://linkedin.com/in/zaid-s-dev",
                     cancellationToken);
             }
         }

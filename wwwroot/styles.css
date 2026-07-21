@@ -39,6 +39,10 @@ label[for],
   cursor: pointer;
 }
 
+body.chat-open:has(.chat-popup.is-modal) {
+  overflow: hidden;
+}
+
 :root {
   --bg: #fafafa;
   --bg-elevated: #ffffff;
@@ -895,6 +899,9 @@ p {
   background: transparent;
   color: var(--ink-muted);
   border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-icon:hover:not(:disabled) {
@@ -2618,17 +2625,34 @@ img, svg, video, canvas {
 .chat-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(20, 20, 24, 0.6);
-  backdrop-filter: blur(8px);
+  background: transparent;
   opacity: 0;
-  transition: opacity var(--transition-normal);
+  transition: opacity var(--transition-normal), background var(--transition-normal);
   pointer-events: none;
   z-index: 0;
 }
 
-.chat-popup.is-open .chat-backdrop {
+.chat-popup.is-open.is-modal .chat-backdrop {
+  background: rgba(15, 15, 16, 0.45);
   opacity: 1;
   pointer-events: auto;
+}
+
+.chat-popup.is-modal {
+  align-items: center;
+  justify-content: center;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+
+.chat-popup.is-modal .chat-dialog,
+.chat-popup.is-modal .chat-dialog.is-initial,
+.chat-popup.is-modal .chat-dialog:not(.is-initial) {
+  width: min(100%, 720px);
+  height: min(85vh, 720px);
+  max-height: min(85vh, 720px);
+  align-self: center;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
 }
 
 .chat-dialog {
@@ -2756,6 +2780,11 @@ img, svg, video, canvas {
   display: flex;
   align-items: center;
   gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.chat-layout-icon {
+  display: block;
   flex-shrink: 0;
 }
 
@@ -3150,6 +3179,12 @@ img, svg, video, canvas {
     justify-content: center;
   }
 
+  .chat-popup.is-modal {
+    padding: max(0.5rem, env(safe-area-inset-top)) 0.5rem max(0.5rem, env(safe-area-inset-bottom));
+    align-items: center;
+    justify-content: center;
+  }
+
   .chat-dialog,
   .chat-dialog.is-initial,
   .chat-dialog:not(.is-initial) {
@@ -3160,6 +3195,17 @@ img, svg, video, canvas {
     border-radius: 16px 16px 0 0;
     border: 1px solid var(--border);
     border-bottom: none;
+  }
+
+  .chat-popup.is-modal .chat-dialog,
+  .chat-popup.is-modal .chat-dialog.is-initial,
+  .chat-popup.is-modal .chat-dialog:not(.is-initial) {
+    width: min(100%, 720px);
+    height: min(92dvh, 720px);
+    max-height: min(92dvh, 720px);
+    align-self: center;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
   }
 
   .chat-fab-label {
