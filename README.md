@@ -48,7 +48,6 @@ Use `appsettings.example.json` as the template.
 | `RateLimiting:Chat:PermitLimit` | Max chat requests per IP per window |
 | `RateLimiting:Chat:WindowSeconds` | Rate limit window in seconds |
 | `Storage:DataPath` | Writable runtime data directory. Leave empty to use `~/data` on Azure/Linux or `Data/` locally |
-| `PromptLogging:Enabled` | Enable markdown prompt logs. Keep `false` in production |
 | `ChatGuardrails:Enabled` | Block general-purpose queries unrelated to the portfolio. Keep `true` in production |
 
 ### Runtime data files
@@ -122,7 +121,6 @@ Use **double underscores** (`__`) in App Service setting names so ASP.NET Core m
 | --- | --- |
 | `Storage__DataPath` | `/home/data` |
 | `AllowedHosts` | `*.azurewebsites.net` |
-| `PromptLogging__Enabled` | `false` |
 | `ChatGuardrails__Enabled` | `true` |
 | `RateLimiting__Chat__PermitLimit` | `10` |
 | `RateLimiting__Chat__WindowSeconds` | `60` |

@@ -1,4 +1,4 @@
-namespace GetToKnowZaid.Models;
+namespace GetToKnowZaid.Constants;
 
 public static class ChatLimits
 {

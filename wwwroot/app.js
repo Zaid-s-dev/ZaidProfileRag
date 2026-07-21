@@ -1,6 +1,13 @@
 (function () {
-  const API_URL = "/api/about/ask";
-  const MAX_LENGTH = 500;
+  const {
+    API_URL,
+    MAX_LENGTH,
+    CHAT_LAYOUT_KEY,
+    THEME_KEY,
+    LAYOUT_ICON_MODAL,
+    LAYOUT_ICON_DOCK,
+    CONTACT_REACH_OUT,
+  } = window.ChatConstants;
 
   const chatForm = document.getElementById("chat-form");
   const chatInput = document.getElementById("chat-input");
@@ -25,18 +32,6 @@
   let conversationId = null;
   let isLoading = false;
   let lastFocusedElement = null;
-
-  const CHAT_LAYOUT_KEY = "chat-layout";
-  const LAYOUT_ICON_MODAL =
-    '<svg class="chat-layout-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5"/></svg>';
-  const LAYOUT_ICON_DOCK =
-    '<svg class="chat-layout-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/><rect x="12" y="12" width="7" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>';
-  const CONTACT_REACH_OUT =
-    "Want to reach Zaid directly? " +
-    "[Email](mailto:zaid.s.dev@gmail.com) · " +
-    "[WhatsApp](https://wa.me/923352996065) · " +
-    "[Phone](tel:+923352996065) · " +
-    "[LinkedIn](https://linkedin.com/in/zaid-s-dev)";
 
   function withContactDetails(message) {
     return `${message}\n\n${CONTACT_REACH_OUT}`;
@@ -181,7 +176,7 @@
       return current;
     }
 
-    const savedTheme = localStorage.getItem("theme");
+    const savedTheme = localStorage.getItem(THEME_KEY);
     if (savedTheme === "light" || savedTheme === "dark") {
       return savedTheme;
     }
@@ -192,7 +187,7 @@
 
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem("theme", theme);
+    localStorage.setItem(THEME_KEY, theme);
 
     const isDark = theme === "dark";
     themeToggleIcon.textContent = isDark ? "☀" : "☾";
