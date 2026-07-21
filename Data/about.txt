@@ -8,6 +8,9 @@ GitHub: https://github.com/zaid-s-dev
 Upwork: https://www.upwork.com/freelancers/zaidsdev
 Toptal: https://www.toptal.com/developers/resume/zaid-sanaullah#Wawlw0
 
+Hiring / Rates / Availability:
+Zaid does not publish a fixed public hourly rate on this portfolio profile. Rates depend on engagement type (freelance contract, Toptal/Upwork, or full-time), scope, and timeline. For current rate or availability, contact him directly by email (zaid.s.dev@gmail.com), WhatsApp/phone (+923352996065), LinkedIn, Upwork, or Toptal. Do not invent a dollar amount if asked about his hourly rate.
+
 Summary:
 Senior .NET backend engineer with 6+ years building production REST APIs, data-driven platforms, and cloud deployments across logistics, payments, productivity, and enterprise workflows. Strong in C#, ASP.NET Core, SQL Server, and Microsoft Azure, with experience leading backend architecture, coordinating 2 to 4 developers, and delivering with distributed teams across Europe, the UK, and the US. Led backend delivery for a city-scale last-mile logistics platform processing roughly 1,000 to 5,000 daily orders/transactions and migrated legacy ASP.NET systems to .NET Core. Additional experience in Python/FastAPI, PostgreSQL, and AI agent evaluation, including technical benchmarks, automated verifiers, and RLHF workflows. Also experienced with end-to-end RAG (retrieval-augmented generation) systems. Zaid is also represented with a Toptal Top 3% Talent badge.
 

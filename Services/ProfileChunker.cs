@@ -17,6 +17,7 @@ public static class ProfileChunker
     private static readonly string[] SectionPrefixes =
     [
         "Contact:",
+        "Hiring / Rates",
         "Summary:",
         "Core Skills:",
         "Integrations / Practices:",
