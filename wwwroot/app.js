@@ -34,46 +34,77 @@
 
   // Scroll Spy: Update active nav link based on scroll position
   const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-  let sectionOffsets = [];
+  const siteHeader = document.querySelector(".site-header");
+  const sectionById = new Map();
 
-  function refreshSectionOffsets() {
-    sectionOffsets = Array.from(navLinks)
-      .map((link) => {
-        const id = link.getAttribute("href");
-        const el = id ? document.querySelector(id) : null;
-        return el ? { id: el.id, top: el.offsetTop, link } : null;
-      })
-      .filter(Boolean)
-      .sort((a, b) => a.top - b.top);
-  }
-
-  function updateActiveNavLink() {
-    const headerHeight = 64;
-    const scrollY = window.scrollY + headerHeight + 20;
-    let active = sectionOffsets[0] || null;
-
-    for (const section of sectionOffsets) {
-      if (scrollY >= section.top) {
-        active = section;
-      } else {
-        break;
-      }
+  navLinks.forEach((link) => {
+    const href = link.getAttribute("href");
+    if (!href || !href.startsWith("#")) {
+      return;
     }
+    const el = document.querySelector(href);
+    if (el) {
+      sectionById.set(el.id, link);
+    }
+  });
 
+  function setActiveNavLink(activeId) {
     navLinks.forEach((link) => {
-      const isActive = active && active.link === link;
+      const href = link.getAttribute("href");
+      const isActive = href === `#${activeId}`;
       link.setAttribute("aria-current", isActive ? "page" : "false");
       link.classList.toggle("is-active", isActive);
     });
   }
 
-  // Throttle scroll handler for performance
+  if ("IntersectionObserver" in window && sectionById.size > 0) {
+    const observed = new Map();
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          observed.set(entry.target.id, entry);
+        });
+
+        let bestId = null;
+        let bestRatio = 0;
+        observed.forEach((entry, id) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= bestRatio) {
+            bestRatio = entry.intersectionRatio;
+            bestId = id;
+          }
+        });
+
+        if (bestId) {
+          setActiveNavLink(bestId);
+        }
+      },
+      {
+        rootMargin: "-72px 0px -55% 0px",
+        threshold: [0.1, 0.25, 0.5, 0.75],
+      }
+    );
+
+    sectionById.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        spyObserver.observe(el);
+      }
+    });
+  }
+
+  function updateHeaderOnScroll() {
+    if (!siteHeader) {
+      return;
+    }
+
+    siteHeader.classList.toggle("scrolled", window.scrollY > 20);
+  }
+
   let scrollTicking = false;
   function onScroll() {
     if (!scrollTicking) {
       scrollTicking = true;
       requestAnimationFrame(() => {
-        updateActiveNavLink();
         updateHeaderOnScroll();
         scrollTicking = false;
       });
@@ -81,23 +112,14 @@
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", refreshSectionOffsets, { passive: true });
-  refreshSectionOffsets();
-  updateActiveNavLink();
   updateHeaderOnScroll();
 
-  function updateHeaderOnScroll() {
-    const header = document.querySelector('.site-header');
-    if (!header) return;
-
-    if (window.scrollY > 20) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-  }
-
   function getInitialTheme() {
+    const current = document.documentElement.dataset.theme;
+    if (current === "light" || current === "dark") {
+      return current;
+    }
+
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "light" || savedTheme === "dark") {
       return savedTheme;
@@ -129,7 +151,9 @@
   });
 
   function scrollMessagesToBottom() {
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+    requestAnimationFrame(() => {
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
   }
 
   function isMobileChat() {
