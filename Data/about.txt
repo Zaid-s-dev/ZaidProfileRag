@@ -53,6 +53,9 @@ Built Best of PK IMS, an inventory management system with sales analytics and ac
 Spectam Solutions - Junior Software Developer, January 2020 to March 2020, Lahore, Pakistan, On-Site.
 Developed a student progress monitoring app with chart visualizations for grades, attendance, and participation trends.
 
+Client Feedback (Upwork and past collaborators):
+Clients consistently describe Zaid as professional, reliable, knowledgeable, and a clear communicator. Selected feedback includes: Tommy L. (Apr 2023, verified, PlatformCore) praised three years of full-stack collaboration and meticulous delivery; Jeremy W. (York, GB, May 2023, PeoplePerHour) recommended Zaid for Azure web app work delivered on time with prompt updates; Upwork clients rated projects 4.8 to 5.0 for Git/C# mentoring, Eos Report attachments, Employee Portal container work, and C#/ASP.NET tutoring, highlighting reliability, professionalism, collaboration, and quality.
+
 Education:
 Bachelor of Science in Business and Information Technology (BBIT), Virtual University of Pakistan, September 2018 to July 2022.
 
