@@ -20,6 +20,23 @@ body {
   overflow-x: clip;
   max-width: 100vw;
   position: relative;
+  cursor: default;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  cursor: text;
+}
+
+a,
+button,
+summary,
+label[for],
+[role="button"],
+.chip {
+  cursor: pointer;
 }
 
 :root {
@@ -670,6 +687,8 @@ p {
   color: var(--ink-muted);
   box-shadow: var(--shadow-soft);
   margin-bottom: 1.5rem;
+  cursor: default;
+  user-select: none;
 }
 
 .hero-badge::before {
@@ -1087,6 +1106,8 @@ p {
   background: var(--accent-soft);
   padding: 0.2rem 0.5rem;
   border-radius: var(--radius-full);
+  cursor: default;
+  user-select: none;
 }
 
 .field-notes-list {
@@ -1738,6 +1759,8 @@ p {
   transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
   white-space: nowrap;
   max-width: none;
+  cursor: default;
+  user-select: none;
 }
 
 .skill-icon {
@@ -2239,6 +2262,8 @@ p {
   border: 1px solid var(--accent-pale);
   padding: 0.2rem 0.45rem;
   border-radius: var(--radius);
+  cursor: default;
+  user-select: none;
 }
 
 .feedback-cta {
@@ -3011,6 +3036,7 @@ img, svg, video, canvas {
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
   cursor: pointer;
+  user-select: none;
   white-space: nowrap;
   flex-shrink: 0;
   transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
