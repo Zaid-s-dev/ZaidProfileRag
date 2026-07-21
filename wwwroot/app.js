@@ -217,6 +217,12 @@
 
   function renderInlineMarkdown(text) {
     return escapeHtml(text)
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
+        const safeHref = href.replace(/"/g, "&quot;");
+        const isExternal = /^https?:\/\//i.test(href);
+        const relAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return `<a href="${safeHref}"${relAttrs}>${label}</a>`;
+      })
       .replace(/`([^`]+)`/g, "<code>$1</code>")
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/\*([^*]+)\*/g, "<em>$1</em>");
