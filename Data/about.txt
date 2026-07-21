@@ -19,7 +19,7 @@ Backend / APIs: C#, ASP.NET Core, .NET Core, REST APIs, Microservices, API Desig
 Cloud / DevOps: Microsoft Azure, Google Cloud Platform (GCP), Docker, CI/CD, Git
 Databases: SQL Server, PostgreSQL, MongoDB, relational schema design
 Frontend: Angular, Blazor, TypeScript, JavaScript, HTML/CSS
-AI / Engineering: LLM and agent evaluation, benchmarks and automated verifiers, RLHF, code quality review, Claude API, RAG (retrieval-augmented generation), embeddings, vector retrieval, grounded generation
+AI / Engineering: LLM and agent evaluation, benchmarks and automated verifiers, RLHF, code quality review, Claude API, LangChain, LangGraph, RAG (retrieval-augmented generation), embeddings, vector retrieval, grounded generation
 Integrations / Practices: Stripe, JWT, WebSockets, Agile/Scrum, SOLID, remote collaboration
 
 .NET Platform Knowledge (common professional knowledge Zaid applies):
