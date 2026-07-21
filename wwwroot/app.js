@@ -43,16 +43,21 @@
   }
 
   function getChatLayout() {
+    if (isMobileChat()) {
+      return "docked";
+    }
     const saved = localStorage.getItem(CHAT_LAYOUT_KEY);
     return saved === "modal" ? "modal" : "docked";
   }
 
   function applyChatLayout(layout) {
-    const isModal = layout === "modal";
+    const effectiveLayout = isMobileChat() ? "docked" : layout;
+    const isModal = effectiveLayout === "modal";
     chatPopup?.classList.toggle("is-modal", isModal);
     chatDialog?.setAttribute("aria-modal", isModal ? "true" : "false");
 
     if (chatLayoutToggle) {
+      chatLayoutToggle.hidden = isMobileChat();
       chatLayoutToggle.setAttribute("aria-pressed", isModal ? "true" : "false");
       chatLayoutToggle.setAttribute(
         "aria-label",
@@ -65,12 +70,24 @@
   }
 
   function setChatLayout(layout) {
+    if (isMobileChat()) {
+      applyChatLayout("docked");
+      return;
+    }
     const next = layout === "modal" ? "modal" : "docked";
     localStorage.setItem(CHAT_LAYOUT_KEY, next);
     applyChatLayout(next);
   }
 
+  function isMobileChat() {
+    return window.matchMedia("(max-width: 600px)").matches;
+  }
+
   applyChatLayout(getChatLayout());
+
+  window.matchMedia("(max-width: 600px)").addEventListener("change", () => {
+    applyChatLayout(getChatLayout());
+  });
 
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
@@ -198,10 +215,6 @@
     requestAnimationFrame(() => {
       chatMessages.scrollTop = chatMessages.scrollHeight;
     });
-  }
-
-  function isMobileChat() {
-    return window.matchMedia("(max-width: 600px)").matches;
   }
 
   function syncChatComposeState() {
@@ -460,6 +473,9 @@
   });
 
   chatLayoutToggle?.addEventListener("click", () => {
+    if (isMobileChat()) {
+      return;
+    }
     const next = getChatLayout() === "modal" ? "docked" : "modal";
     setChatLayout(next);
     if (!chatPopup.classList.contains("is-open")) {

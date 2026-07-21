@@ -3173,6 +3173,10 @@ img, svg, video, canvas {
 }
 
 @media (max-width: 600px) {
+  #chat-layout-toggle {
+    display: none !important;
+  }
+
   .chat-popup {
     padding: 0;
     align-items: flex-end;
@@ -3180,14 +3184,23 @@ img, svg, video, canvas {
   }
 
   .chat-popup.is-modal {
-    padding: max(0.5rem, env(safe-area-inset-top)) 0.5rem max(0.5rem, env(safe-area-inset-bottom));
-    align-items: center;
+    padding: 0;
+    align-items: flex-end;
     justify-content: center;
+  }
+
+  .chat-popup.is-open.is-modal .chat-backdrop {
+    background: transparent;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .chat-dialog,
   .chat-dialog.is-initial,
-  .chat-dialog:not(.is-initial) {
+  .chat-dialog:not(.is-initial),
+  .chat-popup.is-modal .chat-dialog,
+  .chat-popup.is-modal .chat-dialog.is-initial,
+  .chat-popup.is-modal .chat-dialog:not(.is-initial) {
     width: 100%;
     height: 88dvh;
     max-height: 88dvh;
@@ -3195,17 +3208,6 @@ img, svg, video, canvas {
     border-radius: 16px 16px 0 0;
     border: 1px solid var(--border);
     border-bottom: none;
-  }
-
-  .chat-popup.is-modal .chat-dialog,
-  .chat-popup.is-modal .chat-dialog.is-initial,
-  .chat-popup.is-modal .chat-dialog:not(.is-initial) {
-    width: min(100%, 720px);
-    height: min(92dvh, 720px);
-    max-height: min(92dvh, 720px);
-    align-self: center;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border);
   }
 
   .chat-fab-label {
