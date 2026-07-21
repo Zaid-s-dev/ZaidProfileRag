@@ -9,19 +9,25 @@ Upwork: https://www.upwork.com/freelancers/zaidsdev
 Toptal: https://www.toptal.com/developers/resume/zaid-sanaullah#Wawlw0
 
 Summary:
-Senior .NET backend engineer with 6+ years building production REST APIs, data-driven platforms, and cloud deployments across logistics, payments, productivity, and enterprise workflows. Strong in C#, ASP.NET Core, SQL Server, and Microsoft Azure, with experience leading backend architecture, coordinating 2 to 4 developers, and delivering with distributed teams across Europe, the UK, and the US. Led backend delivery for a city-scale last-mile logistics platform processing roughly 1,000 to 5,000 daily orders/transactions and migrated legacy ASP.NET systems to .NET Core. Additional experience in Python/FastAPI, PostgreSQL, Google Cloud Platform, Docker, and AI evaluation workflows. Zaid is also represented with a Toptal Top 3% Talent badge.
+Senior .NET backend engineer with 6+ years building production REST APIs, data-driven platforms, and cloud deployments across logistics, payments, productivity, and enterprise workflows. Strong in C#, ASP.NET Core, SQL Server, and Microsoft Azure, with experience leading backend architecture, coordinating 2 to 4 developers, and delivering with distributed teams across Europe, the UK, and the US. Led backend delivery for a city-scale last-mile logistics platform processing roughly 1,000 to 5,000 daily orders/transactions and migrated legacy ASP.NET systems to .NET Core. Additional experience in Python/FastAPI, PostgreSQL, and AI agent evaluation, including technical benchmarks, automated verifiers, and RLHF workflows. Also experienced with end-to-end RAG (retrieval-augmented generation) systems. Zaid is also represented with a Toptal Top 3% Talent badge.
 
 Core Skills:
 Backend / APIs: C#, ASP.NET Core, .NET Core, REST APIs, Microservices, API Design, Python, FastAPI
 Cloud / DevOps: Microsoft Azure, Google Cloud Platform (GCP), Docker, CI/CD, Git
 Databases: SQL Server, PostgreSQL, MongoDB, relational schema design
 Frontend: Angular, Blazor, TypeScript, JavaScript, HTML/CSS
-AI / Engineering: LLM evaluation, RLHF, code quality review, agents, Claude API
+AI / Engineering: LLM and agent evaluation, benchmarks and automated verifiers, RLHF, code quality review, Claude API, RAG (retrieval-augmented generation), embeddings, vector retrieval, grounded generation
 Integrations / Practices: Stripe, JWT, WebSockets, Agile/Scrum, SOLID, remote collaboration
+
+RAG / AI Systems Experience:
+Zaid can handle a full RAG workflow end to end: document/profile ingest, text chunking, embedding generation (OpenAI text-embedding-3-small), vector similarity retrieval (cosine similarity over stored embeddings), context assembly, and grounded LLM answer generation with conversation history. He built this portfolio site's Ask AI assistant as a production-style RAG pipeline in ASP.NET Core with SQLite embedding storage, multi-turn chat, and scope guarding so answers stay grounded in his profile. Related AI work includes LLM and agent evaluation, RLHF preference feedback, technical benchmarks with automated verifiers, agent-training backends (Python/FastAPI, PostgreSQL, Docker, GCP), and Claude API usage. Comfortable owning or contributing to RAG features across ingest, retrieval quality, prompting, and evaluation.
 
 Experience:
 Turing - Lead Backend Engineer, January 2026 to Present, Palo Alto, CA, Remote, Contract.
 Owned backend architecture and delivery for UI Gyms, browser-based training and evaluation environments for vision-language AI agents, designing PostgreSQL schemas and Python/FastAPI REST APIs for configuration, task definitions, session lifecycle, and state management. Coordinated backend implementation, reviewed API and schema design decisions, and aligned technical delivery with agent-training workflow requirements. Implemented concurrency and load controls for simultaneous agent runs, containerized services with Docker, and deployed backend workloads on Google Cloud Platform (GCP). Built a Python data-generation pipeline to populate PostgreSQL schemas with relationally consistent synthetic data across dozens of linked tables, including FK-aware generation and post-processing.
+
+Vetto Inc (via Toptal) - AI Agent Evaluation Contractor, May 2026 to June 2026, Remote, Contract.
+Designed and delivered technical evaluation benchmarks across software engineering, data processing, and ML systems, iterating specs until they reliably separated weaker from stronger automated agents. Built reproducible test environments and automated verifiers that graded real engineering work on correctness, performance, and resource constraints, not surface-level output matching. Scoped and shipped complex multi-file engineering challenges involving debugging, data pipelines, model optimization, and systems constraints such as memory limits, latency targets, and large-input processing. Ran model evaluation cycles, analyzed failure patterns, and used results to refine task difficulty, close shortcut paths, and improve benchmark quality over multiple release iterations.
 
 Turing - AI Code Evaluation Pod Lead, September 2025 to December 2025, Palo Alto, CA, Remote, Contract.
 Coordinated a remote engineering pod on coding-evaluation and RLHF workflows, managing task execution, quality reviews, and delivery alignment for AI lab evaluation pipelines. Reviewed code solutions, architecture decisions, and implementation reasoning across multi-language evaluation tasks, setting standards for correctness, maintainability, and engineering best practices.
@@ -41,10 +47,10 @@ Engineered Angular components and led migration from LoopBack 3 to LoopBack 4 wi
 Auto SmartTech - Software Developer, September 2021 to February 2022, Lahore, Pakistan, Hybrid Part-Time.
 Delivered Angular + .NET Core modules for UK education and government testing systems, including exam scheduling, secure test delivery, and candidate management for regulated assessment workflows.
 
-Best of PK - Web Developer, April 2020 to August 2021, Lahore, Pakistan.
+Best of PK - Web Developer, April 2020 to August 2021, Lahore, Pakistan, On-Site.
 Built Best of PK IMS, an inventory management system with sales analytics and accounting dashboards (ASP.NET MVC, SQL Server).
 
-Spectam Solutions - Junior Software Developer, January 2020 to March 2020, Lahore, Pakistan.
+Spectam Solutions - Junior Software Developer, January 2020 to March 2020, Lahore, Pakistan, On-Site.
 Developed a student progress monitoring app with chart visualizations for grades, attendance, and participation trends.
 
 Education:
