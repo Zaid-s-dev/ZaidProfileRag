@@ -6,12 +6,14 @@
   <meta name="description" content="Zaid Sanaullah — Senior .NET Backend Engineer. Field notes from 6+ years building production APIs, cloud platforms, and AI evaluation systems across Lahore, Palo Alto, and Paris.">
   <meta name="google-site-verification" content="3eSt9esxgaRmZMfZ9RGoPkt3G1ybgBx2xaAAYQQ-Agg">
   <title>Zaid Sanaullah | Senior .NET Backend Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="preload" href="/zaid-profile.jpg" as="image" type="image/jpeg">
   <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <link rel="icon" href="https://www.toptal.com/favicon.ico" type="image/x-icon" sizes="16x16 32x32" media="(prefers-color-scheme: light)">
-  <link rel="icon" href="https://www.turing.com/favicon.ico" type="image/x-icon" sizes="16x16 32x32">
-  <link rel="icon" href="https://www.upwork.com/favicon.ico" type="image/x-icon" sizes="16x16 32x32">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -116,9 +118,13 @@
           <aside class="profile-card" aria-label="Profile">
             <div class="profile-photo-wrap">
               <img
-                src="/Zaid%20Profile%20Photo.png"
+                src="/zaid-profile.jpg"
                 alt="Portrait of Zaid Sanaullah"
                 class="profile-photo"
+                width="280"
+                height="280"
+                fetchpriority="high"
+                decoding="async"
                 loading="eager">
             </div>
             <div class="profile-meta">
@@ -750,11 +756,13 @@
       <header class="chat-dialog-header">
         <div class="chat-dialog-title">
           <img
-            src="/Zaid%20Profile%20Photo.png"
+            src="/zaid-profile.jpg"
             alt=""
             class="chat-avatar"
             width="36"
             height="36"
+            loading="lazy"
+            decoding="async"
             aria-hidden="true">
           <h2 id="chat-dialog-title">Zaid's AI</h2>
         </div>

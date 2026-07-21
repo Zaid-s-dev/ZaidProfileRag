@@ -34,35 +34,36 @@
 
   // Scroll Spy: Update active nav link based on scroll position
   const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-  const sections = Array.from(navLinks).map(link => {
-    const id = link.getAttribute('href');
-    return document.querySelector(id);
-  }).filter(Boolean);
+  let sectionOffsets = [];
+
+  function refreshSectionOffsets() {
+    sectionOffsets = Array.from(navLinks)
+      .map((link) => {
+        const id = link.getAttribute("href");
+        const el = id ? document.querySelector(id) : null;
+        return el ? { id: el.id, top: el.offsetTop, link } : null;
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.top - b.top);
+  }
 
   function updateActiveNavLink() {
-    const headerHeight = 64; // matches --header-h CSS variable
-    const scrollY = window.scrollY + headerHeight + 20; // Small buffer
+    const headerHeight = 64;
+    const scrollY = window.scrollY + headerHeight + 20;
+    let active = sectionOffsets[0] || null;
 
-    let activeSection = null;
-    for (const section of sections) {
-      const rect = section.getBoundingClientRect();
-      const top = rect.top + window.scrollY;
-      if (scrollY >= top) {
-        activeSection = section;
+    for (const section of sectionOffsets) {
+      if (scrollY >= section.top) {
+        active = section;
       } else {
         break;
       }
     }
 
-    navLinks.forEach(link => {
-      const href = link.getAttribute('href');
-      const isActive = activeSection && activeSection.id === href.slice(1);
-      link.setAttribute('aria-current', isActive ? 'page' : 'false');
-      if (isActive) {
-        link.classList.add('is-active');
-      } else {
-        link.classList.remove('is-active');
-      }
+    navLinks.forEach((link) => {
+      const isActive = active && active.link === link;
+      link.setAttribute("aria-current", isActive ? "page" : "false");
+      link.classList.toggle("is-active", isActive);
     });
   }
 
@@ -79,8 +80,9 @@
     }
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  // Initial check
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", refreshSectionOffsets, { passive: true });
+  refreshSectionOffsets();
   updateActiveNavLink();
   updateHeaderOnScroll();
 

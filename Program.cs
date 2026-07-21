@@ -32,6 +32,10 @@ builder.Services.AddRateLimiter(options =>
             }));
 });
 builder.Services.AddSingleton<AboutService>();
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+});
 
 var app = builder.Build();
 
@@ -54,6 +58,7 @@ if (string.IsNullOrWhiteSpace(OpenAiApiKeyResolver.Resolve(builder.Configuration
 }
 
 app.UseForwardedHeaders();
+app.UseResponseCompression();
 
 if (!app.Environment.IsDevelopment())
 {
@@ -85,12 +90,37 @@ app.Use(async (context, next) =>
     await next();
 });
 
+var staticFileOptions = new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        var name = ctx.File.Name;
+        var headers = ctx.Context.Response.Headers;
+
+        if (name.EndsWith(".html", StringComparison.OrdinalIgnoreCase))
+        {
+            headers.CacheControl = "no-cache";
+            return;
+        }
+
+        if (name.EndsWith(".css", StringComparison.OrdinalIgnoreCase) ||
+            name.EndsWith(".js", StringComparison.OrdinalIgnoreCase))
+        {
+            // Short cache so CSS/JS updates ship without hashed filenames.
+            headers.CacheControl = "public,max-age=86400";
+            return;
+        }
+
+        headers.CacheControl = "public,max-age=31536000,immutable";
+    }
+};
+
 app.UseWhen(
     context => !context.Request.Path.StartsWithSegments("/api"),
     staticBranch =>
     {
         staticBranch.UseDefaultFiles();
-        staticBranch.UseStaticFiles();
+        staticBranch.UseStaticFiles(staticFileOptions);
     });
 app.UseRateLimiter();
 

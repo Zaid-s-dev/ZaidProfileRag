@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap");
-
+/* Fonts are loaded from index.html to avoid render-blocking @import. */
 /* Global overflow protection
    Use clip (not hidden) so position:sticky on the header still works. */
 html {
@@ -56,24 +55,9 @@ body {
   --radius: 6px;
   --radius-lg: 12px;
   --radius-full: 999px;
-  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", monospace;
-  --font-serif: "Syne", Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --max-width: 960px;
-  --header-h: 64px;
-  --transition-fast: 120ms ease;
-  --transition-normal: 200ms ease;
-  --transition-slow: 350ms ease;
-  --paper-texture: none;
-  --paper-grain: none;
-}
-  --shadow-inner: inset 0 1px 2px rgba(15, 15, 16, 0.04);
-  --radius: 6px;
-  --radius-lg: 12px;
-  --radius-full: 999px;
-  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", monospace;
-  --font-serif: "Syne", Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", "Cascadia Code", "Fira Code", ui-monospace, monospace;
+  --font-serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --max-width: 960px;
   --header-h: 64px;
   --transition-fast: 120ms ease;
@@ -2542,7 +2526,13 @@ img, svg, video, canvas {
 .chat-fab-icon {
   font-size: 1.1rem;
   line-height: 1;
-  animation: bounce 2s ease-in-out infinite;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-fab-icon {
+    animation: bounce 2s ease-in-out infinite;
+  }
 }
 
 @keyframes bounce {
