@@ -52,28 +52,26 @@
 %----------HEADER----------
 \begin{center}
   {\LARGE\textbf{ZAID SANAULLAH}} \\[4pt]
-  {\large Senior .NET Backend Engineer} \\[8pt]
+  {\large Senior Full Stack Engineer (Backend-Heavy)} \\[8pt]
   \small
   Lahore, Pakistan \textbar{} +923352996065 \textbar{}
   \href{mailto:zaid.s.dev@gmail.com}{zaid.s.dev@gmail.com} \\[2pt]
   \href{https://linkedin.com/in/zaid-s-dev}{linkedin.com/in/zaid-s-dev} \textbar{}
-  \href{https://github.com/zaid-s-dev}{github.com/zaid-s-dev} \textbar{}
-  \href{https://www.upwork.com/freelancers/zaidsdev}{upwork.com/freelancers/zaidsdev}
+  \href{https://github.com/zaid-s-dev}{github.com/zaid-s-dev}
 \end{center}
 
 %----------SUMMARY----------
 \section{Summary}
 \small
-Senior .NET backend engineer with 6+ years building production REST APIs, data-driven platforms, and cloud deployments across logistics, payments, productivity, and enterprise workflows. Strong in C\#, ASP.NET Core, SQL Server, and Microsoft Azure, with experience leading backend architecture, coordinating 2 to 4 developers, and delivering with distributed teams across Europe, the UK, and the US. Led backend delivery for a city-scale last-mile logistics platform processing roughly 1,000 to 5,000 daily orders/transactions and migrated legacy ASP.NET systems to .NET Core. Additional experience in Python/FastAPI, PostgreSQL, and AI agent evaluation, including technical benchmarks, automated verifiers, and RLHF workflows.
+Senior full stack engineer (backend-heavy) shipping production APIs in .NET and Python for logistics, payments, AI tooling, and enterprise clients across Europe, the UK, and the US. Comfortable on the frontend with Angular, Blazor, and Material UI when delivery needs it. Led backend teams of 3 to 4 engineers. Built a last-mile platform handling up to 5,000 daily orders and scaled an AI training backend from 1 to 2 users to 70+ concurrent agents. Also designs agent evaluation tasks and rubrics for LLM training pipelines.
 
 %----------CORE SKILLS----------
 \section{Core Skills}
-\skillLine{Backend / APIs}{C\#, ASP.NET Core, .NET Core, REST APIs, Microservices, API Design, Python, FastAPI}
-\skillLine{Cloud / DevOps}{Microsoft Azure, Google Cloud Platform (GCP), Docker, CI/CD, Git}
-\skillLine{Databases}{SQL Server, PostgreSQL, MongoDB, relational schema design}
-\skillLine{Frontend}{Angular, Blazor, TypeScript, JavaScript, HTML/CSS}
-\skillLine{AI / Engineering}{LLM and agent evaluation, benchmarks and automated verifiers, RLHF, code quality review, Claude API, LangChain, LangGraph}
-\skillLine{Integrations / Practices}{Stripe, JWT, WebSockets, Agile/Scrum, SOLID, remote collaboration}
+\skillLine{Primary Backend}{C\#, ASP.NET Core, .NET Core, REST APIs, Microservices, SQL Server, Microsoft Azure}
+\skillLine{Also}{Python, FastAPI, PostgreSQL, Google Cloud Platform (GCP), gRPC, Docker, Firebase, MongoDB, CI/CD, Git}
+\skillLine{AI / Engineering}{LLM and agent evaluation, Terminal Bench-style envs, rubrics and verifiers, RLHF, Claude API, LangChain, LangGraph}
+\skillLine{Integrations / Practices}{Stripe, JWT, Umbraco, Brevo, Daily.co, Agile/Scrum, remote collaboration}
+\skillLine{Frontend}{Blazor, MudBlazor, Radzen, Telerik UI, Angular, Material UI, TypeScript, JavaScript, HTML/CSS}
 
 %----------EXPERIENCE----------
 \section{Experience}
@@ -83,85 +81,79 @@ Senior .NET backend engineer with 6+ years building production REST APIs, data-d
     {Lead Backend Engineer}{January 2026 -- Present}
     {Turing}{Palo Alto, CA (Remote, Contract)}
     \resumeItemListStart
-      \resumeItem{Owned backend architecture and delivery for UI Gyms, browser-based training and evaluation environments for vision-language AI agents, designing PostgreSQL schemas and Python/FastAPI REST APIs for configuration, task definitions, session lifecycle, and state management.}
-      \resumeItem{Coordinated backend implementation, reviewed API and schema design decisions, and aligned technical delivery with agent-training workflow requirements.}
-      \resumeItem{Implemented concurrency and load controls for simultaneous agent runs, containerized services with Docker, and deployed backend workloads on Google Cloud Platform (GCP).}
-      \resumeItem{Built a Python data-generation pipeline to populate PostgreSQL schemas with relationally consistent synthetic data across dozens of linked tables, including FK-aware generation and post-processing.}
+      \resumeItem{Backend tech lead for UI Gyms: mock apps where vision-language agents train and run tasks. Owned PostgreSQL schemas and Python/FastAPI APIs for config, tasks, sessions, and state; led 3 to 4 backend engineers and reviewed apps delivered by other teams.}
+      \resumeItem{Fixed concurrency that made the product unusable under load by tuning connection pooling, caching DB connections, isolating sessions per DB connection, and pre-warming session databases. Moved the system from struggling with 1 to 2 users to supporting 70+ concurrent agents cleanly.}
+      \resumeItem{Built semantic data generation per gym so agents trained against realistic, populated UIs instead of empty screens; containerized services with Docker and deployed on GCP.}
     \resumeItemListEnd
 
   \resumeSubheading
     {AI Agent Evaluation Contractor}{May 2026 -- June 2026}
     {Vetto Inc (via Toptal)}{Remote, Contract}
     \resumeItemListStart
-      \resumeItem{Designed and delivered technical evaluation benchmarks across software engineering, data processing, and ML systems, iterating specs until they reliably separated weaker from stronger automated agents.}
-      \resumeItem{Built reproducible test environments and automated verifiers that graded real engineering work on correctness, performance, and resource constraints, not surface-level output matching.}
-      \resumeItem{Scoped and shipped complex multi-file engineering challenges involving debugging, data pipelines, model optimization, and systems constraints such as memory limits, latency targets, and large-input processing.}
-      \resumeItem{Ran model evaluation cycles, analyzed failure patterns, and used results to refine task difficulty, close shortcut paths, and improve benchmark quality over multiple release iterations.}
+      \resumeItem{Task-based contract building Terminal Bench-style environments where agentic models fix multi-file code in data preprocessing, data science, and ML workflows.}
+      \resumeItem{For each task, authored three prompts (problem, environment, test cases). The system generated the sandbox from those prompts; agents attempted the fix and were graded on pass/fail against the test suite.}
     \resumeItemListEnd
 
   \resumeSubheading
     {AI Code Evaluation Pod Lead}{September 2025 -- December 2025}
     {Turing}{Palo Alto, CA (Remote, Contract)}
     \resumeItemListStart
-      \resumeItem{Coordinated a remote engineering pod on coding-evaluation and RLHF workflows, managing task execution, quality reviews, and delivery alignment for AI lab evaluation pipelines.}
-      \resumeItem{Reviewed code solutions, architecture decisions, and implementation reasoning across multi-language evaluation tasks, setting standards for correctness, maintainability, and engineering best practices.}
+      \resumeItem{Led a 4-person coding-evaluation pod on RLHF and agent-eval pipelines. Audited trainer-reported model failures to separate genuine model errors from weak prompts, ambiguity, or incomplete tests. Reviewed multi-language work including C\#/.NET and Angular.}
+      \resumeItem{Enforced prompt quality: concise reproducible specs, ideal solutions that matched the prompt, tests that covered the stated scenarios, and rubrics that avoided multiple conflicting ``right'' paths.}
     \resumeItemListEnd
 
   \resumeSubheading
     {AI Code Evaluation Engineer}{March 2024 -- August 2025}
     {Turing}{Palo Alto, CA (Remote, Contract)}
     \resumeItemListStart
-      \resumeItem{Evaluated frontier AI models on complex coding tasks, assessing correctness, efficiency, and adherence to software engineering best practices across multiple languages.}
-      \resumeItem{Authored expert reference solutions and preference feedback for code-evaluation and RLHF workflows used in model training, benchmarking, and quality improvement.}
+      \resumeItem{Scored real-user coding queries across multiple model samples on correctness, clarity, effectiveness, and conciseness, with written rationales for each judgment.}
+      \resumeItem{Authored ideal solutions and flexible rubrics across stacks including C\#/.NET and Angular, without locking models to a single golden path.}
     \resumeItemListEnd
 
   \resumeSubheading
     {Lead Software Developer}{May 2023 -- June 2024}
     {MeshLogix Solutions}{Lahore, Pakistan (Hybrid, Full-Time)}
     \resumeItemListStart
-      \resumeItem{Led backend architecture and delivery for Mandoob Tuwaiq, a city-scale last-mile delivery platform processing roughly 1,000 to 5,000 daily orders/transactions across admin, driver, and mobile API workflows backed by SQL Server.}
-      \resumeItem{Designed REST API modules for order routing, live GPS tracking, driver scheduling, order lifecycle management, real-time status updates, and multi-gateway payment processing.}
-      \resumeItem{Coordinated 2 to 4 developers, mentored junior engineers, owned backend architecture decisions, and aligned delivery priorities directly with product stakeholders.}
-      \resumeItem{Led migration from legacy ASP.NET to .NET Core, improving maintainability, service stability, and the team's ability to ship future backend features.}
-      \resumeItem{Shipped MyFocusTime, a video-based productivity and focus platform using Blazor WebAssembly, .NET Core, and the Daily.co real-time video API.}
-      \resumeItem{Maintained My Happy Street, a UK rewards and loyalty platform on Microsoft Azure, delivering Umbraco CMS features, email integrations, and partner-tracking workflows.}
+      \resumeItem{Led backend for Mandoob Tuwaiq, a city-scale last-mile platform at roughly 1,000 to 5,000 daily orders. Spoke directly with the client, translated requirements for 2 to 4 engineers, and owned architecture plus day-to-day delivery.}
+      \resumeItem{Shipped payment-gateway and Zid merchandise integrations end to end so store orders could fulfill through Mandoob delivery. Driver phones broadcast GPS to Firebase; admin and mobile maps showed live tracking.}
+      \resumeItem{Led migration from legacy ASP.NET to .NET Core, then kept shipping API fields, bug fixes, and maintenance that kept the platform moving.}
+      \resumeItem{Built MyFocusTime from scratch (.NET Core, Blazor, MudBlazor, Radzen, Telerik UI, Daily.co video). Extended My Happy Street with a 2-level multi-business referral flow, Umbraco-managed offers, and Brevo email (migrated from SendGrid) for daily/weekly/monthly draw emails plus prize-pot reminders.}
     \resumeItemListEnd
 
   \resumeSubheading
     {Software Developer}{March 2022 -- May 2023}
     {MeshLogix Solutions}{Lahore, Pakistan (Hybrid, Full-Time)}
     \resumeItemListStart
-      \resumeItem{Built and maintained C\#/.NET Core admin panels and REST APIs for logistics and productivity products across multiple client deployments.}
-      \resumeItem{Owned feature delivery for order lifecycle management, real-time status updates, SQL Server-backed workflows, and Stripe/payment gateway integrations.}
+      \resumeItem{Built C\#/.NET Core admin panels and REST APIs for logistics and productivity products before promotion to lead; owned order lifecycle, real-time status, SQL Server workflows, and payment integrations.}
     \resumeItemListEnd
 
   \resumeSubheading
     {Software Developer}{August 2020 -- April 2023}
     {PlatformCore}{Paris, France (Remote, Part-Time)}
     \resumeItemListStart
-      \resumeItem{Engineered Angular components and led migration from LoopBack 3 to LoopBack 4 with MongoDB, adopting a microservice architecture for improved scalability.}
-      \resumeItem{Implemented JWT authentication and Stripe billing for secure multi-tenant access and automated subscription management.}
+      \resumeItem{Frontend for a social publishing platform: create once, post to Facebook, Twitter, TikTok, Instagram, Blogger, and WordPress. Built Kanban boards, infinite scroll, per-network UI with Angular and Material UI, and Analytics-style charts (Chart.js / AM Charts), including one chart built from scratch when no library matched.}
+      \resumeItem{Solo-migrated LoopBack 3 to LoopBack 4 TypeScript: split the monolith into an API gateway and microservices with gRPC. Added working JWT auth and Stripe subscription billing for real users.}
     \resumeItemListEnd
 
   \resumeSubheading
     {Software Developer}{September 2021 -- February 2022}
     {Auto SmartTech}{Lahore, Pakistan (Hybrid, Part-Time)}
     \resumeItemListStart
-      \resumeItem{Delivered Angular + .NET Core modules for UK education and government testing systems, including exam scheduling, secure test delivery, and candidate management for regulated assessment workflows.}
+      \resumeItem{Extended University of West London exam software for music tests with tool attachments and usage/recording capture. Built multi-evaluator language-test reporting for a UK Ministry of Defence project so several scorers could grade one test and produce a final evaluation.}
     \resumeItemListEnd
 
   \resumeSubheading
     {Web Developer}{April 2020 -- August 2021}
     {Best of PK}{Lahore, Pakistan (On-Site)}
     \resumeItemListStart
-      \resumeItem{Built Best of PK IMS, an inventory management system with sales analytics and accounting dashboards (ASP.NET MVC, SQL Server).}
+      \resumeItem{Replaced Excel-based ops with an ASP.NET MVC / SQL Server IMS for thousands of SKUs: customer billing, courier shipping APIs, P\&L and balance sheet, customer advances, ecommerce storefront, and SMTP order alerts for customers and management.}
     \resumeItemListEnd
 
   \resumeSubheading
     {Junior Software Developer}{January 2020 -- March 2020}
     {Spectam Solutions}{Lahore, Pakistan (On-Site)}
     \resumeItemListStart
-      \resumeItem{Developed a student progress monitoring app with chart visualizations for grades, attendance, and participation trends.}
+      \resumeItem{Built Angular frontends for a school platform (attendance, notes, progress, test scheduling, AM Charts) and a webcomic site where users upload, share, and read comics, matched pixel-for-pixel to Figma.}
     \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -182,7 +174,7 @@ Senior .NET backend engineer with 6+ years building production REST APIs, data-d
     {Anthropic}{Credential ID: ubup5bmka743}
   \resumeSubheading
     {Project: Ambient Agents with LangGraph}{July 2026}
-    {LangChain Academy}{Certificate ID: xwamlk62wt}
+    {LangChain Academy}{Credential ID: xwamlk62wt}
   \resumeSubheading
     {Machine Learning Specialization}{February 2025}
     {Stanford University}{Credential ID: D8OE61INYRNI}
