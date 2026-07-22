@@ -1,7 +1,10 @@
 window.ChatConstants = Object.freeze({
   API_URL: "/api/about/ask",
   WARMUP_URL: "/api/about/warmup",
+  TRANSCRIBE_URL: "/api/about/transcribe",
   MAX_LENGTH: 500,
+  MAX_RECORDING_MS: 30000,
+  MAX_AUDIO_UPLOAD_BYTES: 1 * 1024 * 1024,
   CHAT_LAYOUT_KEY: "chat-layout",
   THEME_KEY: "theme",
   LAYOUT_ICON_MODAL:

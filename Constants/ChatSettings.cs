@@ -9,4 +9,5 @@ public static class ChatSettings
 
     public const string ChatModel = "gpt-4o-mini";
     public const string EmbeddingModel = "text-embedding-3-small";
+    public const string TranscriptionModel = "gpt-4o-mini-transcribe";
 }

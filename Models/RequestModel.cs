@@ -11,4 +11,6 @@ public record ChatRequest(
 
 public record ChatResponse(string ConversationId, string Answer);
 
+public record TranscribeResponse(string Text);
+
 public readonly record struct ChatStreamUpdate(string? ConversationId, string? Delta);

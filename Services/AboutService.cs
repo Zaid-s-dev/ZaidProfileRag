@@ -2,6 +2,7 @@ using GetToKnowZaid.Constants;
 using GetToKnowZaid.Models;
 using Microsoft.Data.Sqlite;
 using OpenAI;
+using OpenAI.Audio;
 using OpenAI.Chat;
 using OpenAI.Embeddings;
 using System.Runtime.CompilerServices;
@@ -24,6 +25,7 @@ namespace GetToKnowZaid.Services
 
         private ChatClient? _chatClient;
         private EmbeddingClient? _embeddingClient;
+        private AudioClient? _audioClient;
         private bool _ready;
 
         public AboutService(IConfiguration config, IWebHostEnvironment environment, ILogger<AboutService> logger)
@@ -89,7 +91,7 @@ namespace GetToKnowZaid.Services
 
         private void InitializeOpenAiClients()
         {
-            if (_chatClient is not null && _embeddingClient is not null)
+            if (_chatClient is not null && _embeddingClient is not null && _audioClient is not null)
                 return;
 
             var apiKey = OpenAiApiKeyResolver.Resolve(_config);
@@ -110,6 +112,7 @@ namespace GetToKnowZaid.Services
             var client = new OpenAIClient(apiKey);
             _chatClient = client.GetChatClient(ChatSettings.ChatModel);
             _embeddingClient = client.GetEmbeddingClient(ChatSettings.EmbeddingModel);
+            _audioClient = client.GetAudioClient(ChatSettings.TranscriptionModel);
         }
 
         private void InitializeConversationsDatabase()
@@ -369,6 +372,33 @@ namespace GetToKnowZaid.Services
         public async Task WarmupAsync(CancellationToken cancellationToken = default)
         {
             await EnsureReadyAsync(cancellationToken);
+        }
+
+        public async Task<string> TranscribeAudioAsync(
+            byte[] audioBytes,
+            string contentType,
+            CancellationToken cancellationToken = default)
+        {
+            await EnsureReadyAsync(cancellationToken);
+
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            timeoutCts.CancelAfter(TimeSpan.FromSeconds(ChatLimits.TranscriptionTimeoutSeconds));
+
+            var filename = AudioUploadValidator.FilenameForContentType(contentType);
+            await using var stream = new MemoryStream(audioBytes, writable: false);
+
+            var options = new AudioTranscriptionOptions
+            {
+                ResponseFormat = AudioTranscriptionFormat.Simple,
+            };
+
+            var result = await _audioClient!.TranscribeAudioAsync(
+                stream,
+                filename,
+                options,
+                timeoutCts.Token);
+
+            return AudioUploadValidator.SanitizeTranscript(result.Value.Text);
         }
 
         public async IAsyncEnumerable<ChatStreamUpdate> StreamChatAnswerAsync(

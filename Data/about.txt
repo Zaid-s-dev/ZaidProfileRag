@@ -7,9 +7,10 @@ LinkedIn: https://linkedin.com/in/zaid-s-dev
 GitHub: https://github.com/zaid-s-dev
 Upwork: https://www.upwork.com/freelancers/zaidsdev
 Toptal: https://www.toptal.com/developers/resume/zaid-sanaullah#Wawlw0
+PeoplePerHour: https://pph.me/zaidsdev
 
 Hiring / Rates / Availability:
-Zaid does not publish a fixed public hourly rate on this portfolio profile. Rates depend on engagement type (freelance contract, Toptal/Upwork, or full-time), scope, and timeline. For current rate or availability, contact him directly by email (zaid.s.dev@gmail.com), WhatsApp/phone (+923352996065), LinkedIn, Upwork, or Toptal. Do not invent a dollar amount if asked about his hourly rate.
+Zaid does not publish a fixed public hourly rate on this portfolio profile. Rates depend on engagement type (freelance contract, Toptal/Upwork/PeoplePerHour, or full-time), scope, and timeline. For current rate or availability, contact him directly by email (zaid.s.dev@gmail.com), WhatsApp/phone (+923352996065), LinkedIn, Upwork, Toptal, or PeoplePerHour (https://pph.me/zaidsdev). Do not invent a dollar amount if asked about his hourly rate.
 
 Summary:
 Senior full stack engineer (backend-heavy) shipping production APIs in .NET and Python for logistics, payments, AI tooling, and enterprise clients across Europe, the UK, and the US. Comfortable on the frontend with Angular, Blazor, and Material UI when delivery needs it. Led backend teams of 3 to 4 engineers. Built a last-mile platform handling up to 5,000 daily orders and scaled an AI training backend from 1 to 2 users to 70+ concurrent agents. Also designs agent evaluation tasks and rubrics for LLM training pipelines, and has shipped end-to-end RAG systems. Zaid is also represented with a Toptal Top 3% Talent badge.

@@ -11,11 +11,16 @@ namespace GetToKnowZaid.Controllers;
 public class AboutController : ControllerBase
 {
     private readonly AboutService _aboutService;
+    private readonly AllowedOriginOptions _allowedOrigins;
     private readonly ILogger<AboutController> _logger;
 
-    public AboutController(AboutService aboutService, ILogger<AboutController> logger)
+    public AboutController(
+        AboutService aboutService,
+        AllowedOriginOptions allowedOrigins,
+        ILogger<AboutController> logger)
     {
         _aboutService = aboutService;
+        _allowedOrigins = allowedOrigins;
         _logger = logger;
     }
 
@@ -105,5 +110,128 @@ public class AboutController : ControllerBase
                     cancellationToken);
             }
         }
+    }
+
+    [HttpPost("transcribe")]
+    [EnableRateLimiting("transcribe")]
+    [RequestSizeLimit(ChatLimits.MaxAudioMultipartBytes)]
+    [RequestFormLimits(MultipartBodyLengthLimit = ChatLimits.MaxAudioMultipartBytes)]
+    [Consumes("multipart/form-data")]
+    public async Task<IActionResult> Transcribe(CancellationToken cancellationToken)
+    {
+        if (!AudioUploadValidator.IsAllowedOrigin(Request, _allowedOrigins))
+        {
+            return StatusCode(StatusCodes.Status403Forbidden, new { error = "Forbidden." });
+        }
+
+        if (!Request.HasFormContentType)
+        {
+            return BadRequest(new { error = "Expected multipart audio upload." });
+        }
+
+        IFormFile? audio;
+        try
+        {
+            var form = await Request.ReadFormAsync(cancellationToken);
+            audio = form.Files.GetFile("audio");
+        }
+        catch (InvalidDataException)
+        {
+            return BadRequest(new { error = "Invalid or oversized upload." });
+        }
+        catch (BadHttpRequestException)
+        {
+            return BadRequest(new { error = "Invalid or oversized upload." });
+        }
+
+        if (audio is null || audio.Length == 0)
+        {
+            return BadRequest(new { error = "Audio file is required." });
+        }
+
+        if (audio.Length < ChatLimits.MinAudioUploadBytes)
+        {
+            return BadRequest(new { error = "Audio clip is too short." });
+        }
+
+        if (audio.Length > ChatLimits.MaxAudioUploadBytes)
+        {
+            return BadRequest(new { error = "Audio clip is too large." });
+        }
+
+        var declaredType = audio.ContentType;
+        if (!AudioUploadValidator.IsAllowedContentType(declaredType))
+        {
+            return BadRequest(new { error = "Unsupported audio type." });
+        }
+
+        var contentType = AudioUploadValidator.NormalizeContentType(declaredType);
+        byte[] bytes;
+        try
+        {
+            bytes = await ReadUploadInMemoryAsync(audio, ChatLimits.MaxAudioUploadBytes, cancellationToken);
+        }
+        catch (InvalidDataException)
+        {
+            return BadRequest(new { error = "Audio clip is too large." });
+        }
+
+        if (!AudioUploadValidator.MatchesMagicBytes(bytes, contentType))
+        {
+            return BadRequest(new { error = "Unsupported audio type." });
+        }
+
+        try
+        {
+            var text = await _aboutService.TranscribeAudioAsync(bytes, contentType, cancellationToken);
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                return BadRequest(new { error = "Could not understand that audio. Try again." });
+            }
+
+            return Ok(new TranscribeResponse(text));
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            return NoContent();
+        }
+        catch (OperationCanceledException)
+        {
+            _logger.LogWarning("Transcription timed out.");
+            return StatusCode(StatusCodes.Status503ServiceUnavailable, new { error = "Transcription timed out. Please try again." });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Transcription failed.");
+            return StatusCode(
+                StatusCodes.Status503ServiceUnavailable,
+                new { error = "Transcription is temporarily unavailable. Please try again." });
+        }
+    }
+
+    private static async Task<byte[]> ReadUploadInMemoryAsync(
+        IFormFile file,
+        long maxBytes,
+        CancellationToken cancellationToken)
+    {
+        await using var upload = file.OpenReadStream();
+        using var buffer = new MemoryStream(capacity: (int)Math.Min(file.Length, maxBytes));
+        var chunk = new byte[8192];
+        long total = 0;
+
+        while (true)
+        {
+            var read = await upload.ReadAsync(chunk.AsMemory(0, chunk.Length), cancellationToken);
+            if (read == 0)
+                break;
+
+            total += read;
+            if (total > maxBytes)
+                throw new InvalidDataException("Upload exceeds size limit.");
+
+            await buffer.WriteAsync(chunk.AsMemory(0, read), cancellationToken);
+        }
+
+        return buffer.ToArray();
     }
 }

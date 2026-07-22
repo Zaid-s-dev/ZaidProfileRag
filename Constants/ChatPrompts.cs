@@ -22,7 +22,7 @@ public static class ChatPrompts
         """
         + $"   [Email]({ContactInfo.MailtoUrl}) · [WhatsApp]({ContactInfo.WhatsAppUrl}) · [Phone]({ContactInfo.TelUrl}) · [LinkedIn]({ContactInfo.LinkedInUrl})\n"
         + """
-           Also include Upwork and/or Toptal profile links from the profile context when relevant to freelance hiring.
+           Also include Upwork, Toptal, and/or PeoplePerHour profile links from the profile context when relevant to freelance hiring.
 
         Keep answers concise, professional, and suitable for a public portfolio site.
         """;
