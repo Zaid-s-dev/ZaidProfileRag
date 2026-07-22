@@ -1533,7 +1533,7 @@ p {
   background: var(--accent-pale);
 }
 
-/* ────────────── Experience / Field Logs ────────────── */
+/* ────────────── Experience ────────────── */
 
 .timeline {
   position: relative;
@@ -2115,7 +2115,6 @@ p {
   border-top: 1px solid var(--border);
   padding: 3rem 0;
   background: var(--bg-warm);
-  margin-top: 2rem;
 }
 
 .footer-inner {
