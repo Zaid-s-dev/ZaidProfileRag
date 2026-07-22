@@ -16,4 +16,13 @@
     <Content Include="Data\about.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- Reference sketches under examples/ are standalone; do not compile into the web app. -->
+  <ItemGroup>
+    <Compile Remove="examples\**\*" />
+    <Content Remove="examples\**\*" />
+    <EmbeddedResource Remove="examples\**\*" />
+    <None Remove="examples\**\*" />
+    <None Include="examples\**\*" />
+  </ItemGroup>
+
 </Project>
