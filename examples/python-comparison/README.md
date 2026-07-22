@@ -33,5 +33,6 @@ Both scripts reuse the existing SQLite database at `Data/embeddings.db`, includi
 
 - **LangChain**: best when you want a simple chain and less boilerplate.
 - **LangGraph**: best when you expect branching, tool loops, retries, or human approval steps later.
+- **Semantic Kernel** (C#): see [`../semantic-kernel-comparison/`](../semantic-kernel-comparison/) for the same linear flow in .NET with Kernel + `ChatHistory`. Prefer SK if you stay on .NET and may add plugins/agents later.
 
-For the current linear `AboutService` pipeline, LangChain is the closer match. LangGraph becomes more useful if you add agent behavior later.
+For the current linear `AboutService` pipeline, LangChain (Python) or Semantic Kernel (C#) is the closer match. LangGraph becomes more useful if you add agent behavior later.

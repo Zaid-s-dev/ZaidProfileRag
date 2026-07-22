@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627" role="img" aria-labelledby="title desc">
+  <title id="title">Profile RAG: hybrid retrieval decisions</title>
+  <desc id="desc">Insight diagram: embedding-only fails on short skill queries; fix with FTS5 BM25 plus RRF; hash-gated rebuilds for idle hosts; scope guardrails; separate profile index and conversations.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#152033"/>
+    </linearGradient>
+    <filter id="soft" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.32"/>
+    </filter>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="2.5" orient="auto">
+      <path d="M0,0 L5.5,2.5 L0,5 Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowWarn" markerWidth="7" markerHeight="7" refX="5.5" refY="2.5" orient="auto">
+      <path d="M0,0 L5.5,2.5 L0,5 Z" fill="#fb7185"/>
+    </marker>
+    <marker id="arrowOk" markerWidth="7" markerHeight="7" refX="5.5" refY="2.5" orient="auto">
+      <path d="M0,0 L5.5,2.5 L0,5 Z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="627" fill="url(#bg)"/>
+  <circle cx="1100" cy="60" r="140" fill="#38bdf8" opacity="0.05"/>
+  <circle cx="80" cy="580" r="160" fill="#34d399" opacity="0.04"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#f8fafc">Profile RAG: what actually mattered</text>
+  <text x="36" y="66" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">Not the LLM call. Retrieval for short queries, rebuild cost on idle hosts, and scope control.</text>
+
+  <!-- Problem insight chip -->
+  <g filter="url(#soft)">
+    <rect x="720" y="18" width="444" height="56" rx="10" fill="#3f1d24" stroke="#fb7185" stroke-width="1.4"/>
+  </g>
+  <text x="738" y="40" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fda4af">Problem found in eval</text>
+  <text x="738" y="58" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#fecdd3">Embedding-only missed 1-word queries like &quot;python&quot; / &quot;.NET&quot;</text>
+
+  <!-- LEFT: Ingest column -->
+  <text x="36" y="108" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1.4">1. INGEST (once, then skip)</text>
+
+  <g filter="url(#soft)">
+    <rect x="36" y="120" width="200" height="118" rx="12" fill="url(#card)" stroke="#334155" stroke-width="1.4"/>
+  </g>
+  <text x="52" y="146" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Profile source</text>
+  <text x="52" y="168" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">Single grounded document</text>
+  <text x="52" y="188" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">Career / skills / projects</text>
+  <text x="52" y="216" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">No live web scrape</text>
+
+  <g filter="url(#soft)">
+    <rect x="36" y="254" width="200" height="118" rx="12" fill="url(#card)" stroke="#334155" stroke-width="1.4"/>
+  </g>
+  <text x="52" y="280" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Section chunking</text>
+  <text x="52" y="302" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">~1200 chars / chunk</text>
+  <text x="52" y="322" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">Keeps skills vs experience</text>
+  <text x="52" y="342" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">from smearing together</text>
+
+  <!-- Hash gate panel -->
+  <g filter="url(#soft)">
+    <rect x="36" y="388" width="200" height="108" rx="12" fill="#0b3b4a" stroke="#2dd4bf" stroke-width="1.5"/>
+  </g>
+  <text x="52" y="414" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#5eead4">Hash-gated rebuild</text>
+  <text x="52" y="436" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#99f6e4">SHA(source + chunker ver)</text>
+  <text x="52" y="454" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#99f6e4">Skip re-embed on idle wake</text>
+  <text x="52" y="472" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#99f6e4">Bump version if boundaries change</text>
+
+  <!-- Arrow ingest to retrieve -->
+  <path d="M236 180 H268" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M236 312 H268" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- CENTER: Dual retrieve -->
+  <text x="280" y="108" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1.4">2. RETRIEVE (why hybrid)</text>
+
+  <g filter="url(#soft)">
+    <rect x="280" y="120" width="320" height="252" rx="14" fill="#0c1524" stroke="#334155" stroke-width="1.4"/>
+  </g>
+
+  <!-- Embeddings path -->
+  <rect x="296" y="140" width="288" height="96" rx="10" fill="url(#card)" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="312" y="164" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fda4af">Embeddings (alone = weak here)</text>
+  <text x="312" y="184" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">text-embedding-3-small + cosine</text>
+  <text x="312" y="204" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#fda4af">OK on full sentences</text>
+  <text x="312" y="222" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#fda4af">Thin signal on short skill keywords</text>
+
+  <!-- FTS path -->
+  <rect x="296" y="252" width="288" height="96" rx="10" fill="url(#card)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="312" y="276" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#6ee7b7">SQLite FTS5 BM25 (fix)</text>
+  <text x="312" y="296" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">Lexical hit for &quot;python&quot;, &quot;.NET&quot;</text>
+  <text x="312" y="316" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#a7f3d0">Catches keyword queries vectors miss</text>
+  <text x="312" y="334" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#a7f3d0">Same SQLite index, no extra search cluster</text>
+
+  <!-- RRF -->
+  <g filter="url(#soft)">
+    <rect x="280" y="388" width="320" height="108" rx="12" fill="url(#card)" stroke="#fbbf24" stroke-width="1.5"/>
+  </g>
+  <text x="296" y="416" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fde68a">Reciprocal Rank Fusion</text>
+  <text x="296" y="438" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e7e5e4">Merge both ranked lists &#8594; top 6 chunks</text>
+  <text x="296" y="458" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e7e5e4">RRF k=60 &#183; vectors for paraphrase, BM25 for keywords</text>
+  <text x="296" y="478" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#a8a29e">Better than &quot;add more prompt instructions&quot;</text>
+
+  <path d="M440 348 V382" stroke="#fbbf24" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- RIGHT: Generate + guard -->
+  <text x="640" y="108" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1.4">3. GENERATE + CONTROL</text>
+
+  <path d="M600 442 H628" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <g filter="url(#soft)">
+    <rect x="640" y="120" width="524" height="100" rx="12" fill="url(#card)" stroke="#334155" stroke-width="1.4"/>
+  </g>
+  <text x="658" y="148" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Grounded generation</text>
+  <text x="658" y="170" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">OpenAI chat + retrieved chunks + conversation history</text>
+  <text x="658" y="190" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">Answer only from retrieved profile context</text>
+  <text x="658" y="208" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Streaming ASP.NET Core endpoint</text>
+
+  <g filter="url(#soft)">
+    <rect x="640" y="236" width="254" height="148" rx="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.5"/>
+  </g>
+  <text x="658" y="262" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#c4b5fd">Scope guardrails</text>
+  <text x="658" y="284" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ddd6fe">Decline off-topic tutoring</text>
+  <text x="658" y="302" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ddd6fe">Refuse injection / secret dumps</text>
+  <text x="658" y="320" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ddd6fe">Unknown personal facts = say so</text>
+  <text x="658" y="346" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#a5b4fc">Eval set before shipping</text>
+  <text x="658" y="364" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#a5b4fc">facts / off-topic / harmful / inject</text>
+
+  <g filter="url(#soft)">
+    <rect x="910" y="236" width="254" height="148" rx="12" fill="url(#card)" stroke="#38bdf8" stroke-width="1.4"/>
+  </g>
+  <text x="928" y="262" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#7dd3fc">Separate storage</text>
+  <text x="928" y="286" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#bae6fd">profile-index.db</text>
+  <text x="928" y="304" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">chunks + embeddings + FTS</text>
+  <text x="928" y="330" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#bae6fd">conversations.db</text>
+  <text x="928" y="348" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">chat history survives rebuild</text>
+  <text x="928" y="366" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">Azure App Service data path</text>
+
+  <!-- Decision strip -->
+  <g filter="url(#soft)">
+    <rect x="640" y="400" width="524" height="96" rx="12" fill="#052e16" stroke="#22c55e" stroke-width="1.4"/>
+  </g>
+  <text x="658" y="426" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#86efac">Two decisions worth talking through</text>
+  <text x="658" y="450" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#bbf7d0">1) Hybrid retrieval for short skill queries (not prompt-only fixes)</text>
+  <text x="658" y="472" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#bbf7d0">2) Hash-gated rebuilds so idle App Service wakes do not re-embed</text>
+
+  <!-- Footer -->
+  <rect x="0" y="520" width="1200" height="107" fill="#020617" opacity="0.72"/>
+  <text x="36" y="552" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#e2e8f0">Query path</text>
+  <text x="36" y="574" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">question &#8594; dual retrieve &#8594; RRF top 6 &#8594; guardrails &#8594; grounded answer</text>
+  <text x="36" y="598" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#cbd5e1">.NET &#183; SQLite &#183; OpenAI &#183; Azure App Service</text>
+
+  <text x="720" y="552" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#e2e8f0">Also measured in eval</text>
+  <text x="720" y="574" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">Unknown facts stay unknown &#183; off-topic declines</text>
+  <text x="720" y="594" font-family="DM Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">Injection does not leak prompts or keys</text>
+</svg>
