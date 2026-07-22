@@ -10,7 +10,7 @@ namespace GetToKnowZaid.Services;
 public static class ProfileChunker
 {
     /// <summary>Bump when chunk boundaries change so hash-gated ingest rebuilds.</summary>
-    public const string ChunkerVersion = "section-v1";
+    public const string ChunkerVersion = "section-v2";
 
     public const int DefaultMaxLength = 1200;
 
@@ -20,7 +20,6 @@ public static class ProfileChunker
         "Hiring / Rates",
         "Summary:",
         "Core Skills:",
-        "Integrations / Practices:",
         ".NET Platform Knowledge",
         "SOLID Principles",
         "Design Patterns",
