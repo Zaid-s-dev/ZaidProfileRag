@@ -91,6 +91,13 @@ Replaced Excel-based ops with an ASP.NET MVC / SQL Server IMS for thousands of S
 Spectam Solutions - Junior Software Developer, January 2020 to March 2020, Lahore, Pakistan, On-Site.
 Built Angular frontends for a school platform (attendance, notes, progress, test scheduling, AM Charts) and a webcomic site where users upload, share, and read comics, matched pixel-for-pixel to Figma.
 
+Projects:
+HPC Workforce App - Workforce management for HPC LLC covering schedules, shifts, job applications, and reporting. Built with a .NET API and Angular frontend on a SQL database, hosted on Azure, and secured with Azure Active Directory authentication. Modules include Dashboard, Schedule, Punches Report, QR barcodes, End-of-Shift (EoS) reporting with configurable bilingual (English/Spanish) lookup data, and bilingual job application intake plus admin review.
+
+My Happy Street - UK street-based daily prize-draw platform. Worked on enhancing the UI and introducing plus improving existing features. Tech stack: .NET MVC with a SQL database, hosted on Azure. Related MeshLogix delivery also covered a 2-level multi-business referral flow, Umbraco-managed offers, and Brevo email for draw and prize-pot reminders.
+
+PlatformCore - Angular developer on a marketing platform unifying social publishing, content management, support chat, analytics, and campaigns. Built responsive front-end components with Angular and Material UI. Assisted migrating the web application from LoopBack 3 to LoopBack 4 with a microservice architecture (API gateway, gRPC) to improve performance and scalability while keeping existing functionality. Related work also included JWT auth and Stripe subscription billing.
+
 Client Feedback (Upwork and past collaborators):
 Clients consistently describe Zaid as professional, reliable, knowledgeable, and a clear communicator. Selected feedback includes: Tommy L. (Apr 2023, verified, PlatformCore) praised three years of full-stack collaboration and meticulous delivery; Jeremy W. (York, GB, May 2023, PeoplePerHour) recommended Zaid for Azure web app work delivered on time with prompt updates; Upwork clients rated projects 4.8 to 5.0 for Git/C# mentoring, Eos Report attachments, Employee Portal container work, and C#/ASP.NET tutoring, highlighting reliability, professionalism, collaboration, and quality.
 

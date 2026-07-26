@@ -28,6 +28,7 @@ public static class ProfileChunker
         "How this maps to Zaid",
         "RAG / AI Systems Experience:",
         "Experience:",
+        "Projects:",
         "Client Feedback",
         "Education:",
         "Certifications and Registrations:",

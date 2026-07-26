@@ -36,7 +36,7 @@ public static class ChatPrompts
         IN_SCOPE:
         - Questions about Zaid's experience, skills, projects, education, background, or contact info
         - Technology, tool, or skill names when asking about Zaid's experience or expertise (e.g. "python", ".NET", "FastAPI", "LLM", "RAG", "Angular")
-        - Zaid's employers, projects, and products (e.g. "Turing", "Vetto", "UI Gyms", "Mandoob Tuwaiq", "MyFocusTime", "MeshLogix")
+        - Zaid's employers, projects, and products (e.g. "Turing", "Vetto", "UI Gyms", "Mandoob Tuwaiq", "MyFocusTime", "My Happy Street", "MeshLogix", "PlatformCore", "HPC Workforce App")
         - Hiring, recruiter, collaboration, availability, or compensation questions (hourly rate, fees, salary expectations, contract rate, freelance rate), including pronoun forms like "his rate" or "is he available" on this portfolio chatbot
         - Follow-ups that clearly continue a conversation about Zaid
 

@@ -1159,4 +1159,123 @@
   updateCharCount();
   syncChatComposeState();
   warmupChatAssistant();
+  initProjectLightbox();
 })();
+
+function initProjectLightbox() {
+  const dialog = document.getElementById("project-lightbox");
+  const img = document.getElementById("project-lightbox-img");
+  const caption = document.getElementById("project-lightbox-caption");
+  const closeBtn = document.getElementById("project-lightbox-close");
+  const prevBtn = document.getElementById("project-lightbox-prev");
+  const nextBtn = document.getElementById("project-lightbox-next");
+  const galleries = document.querySelectorAll(".project-gallery");
+
+  if (!dialog || !img || !caption || galleries.length === 0) {
+    return;
+  }
+
+  /** @type {HTMLAnchorElement[]} */
+  let items = [];
+  let index = 0;
+  let lastTrigger = null;
+
+  function getLinks(gallery) {
+    return Array.from(gallery.querySelectorAll("a[href]"));
+  }
+
+  function showAt(nextIndex) {
+    if (!items.length) {
+      return;
+    }
+
+    index = (nextIndex + items.length) % items.length;
+    const link = items[index];
+    const thumb = link.querySelector("img");
+    const figcaption = link.closest("figure")?.querySelector("figcaption");
+
+    img.src = link.href;
+    img.alt = thumb?.alt || figcaption?.textContent?.trim() || "Project screenshot";
+    caption.textContent = figcaption?.textContent?.trim() || "";
+
+    const multi = items.length > 1;
+    if (prevBtn) {
+      prevBtn.hidden = !multi;
+      prevBtn.disabled = !multi;
+    }
+    if (nextBtn) {
+      nextBtn.hidden = !multi;
+      nextBtn.disabled = !multi;
+    }
+  }
+
+  function openFrom(link) {
+    const gallery = link.closest(".project-gallery");
+    if (!gallery) {
+      return;
+    }
+
+    items = getLinks(gallery);
+    index = Math.max(0, items.indexOf(link));
+    lastTrigger = link;
+    showAt(index);
+
+    if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
+  }
+
+  function closeLightbox() {
+    if (typeof dialog.close === "function") {
+      dialog.close();
+    } else {
+      dialog.removeAttribute("open");
+    }
+  }
+
+  galleries.forEach((gallery) => {
+    gallery.addEventListener("click", (event) => {
+      const link = event.target.closest("a[href]");
+      if (!link || !gallery.contains(link)) {
+        return;
+      }
+      event.preventDefault();
+      openFrom(link);
+    });
+  });
+
+  closeBtn?.addEventListener("click", () => closeLightbox());
+  prevBtn?.addEventListener("click", () => showAt(index - 1));
+  nextBtn?.addEventListener("click", () => showAt(index + 1));
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      closeLightbox();
+    }
+  });
+
+  dialog.addEventListener("keydown", (event) => {
+    if (!dialog.open) {
+      return;
+    }
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showAt(index - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showAt(index + 1);
+    }
+  });
+
+  dialog.addEventListener("close", () => {
+    img.removeAttribute("src");
+    caption.textContent = "";
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      lastTrigger.focus();
+    }
+    lastTrigger = null;
+    items = [];
+  });
+}
