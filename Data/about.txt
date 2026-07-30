@@ -82,7 +82,7 @@ Built C#/.NET Core admin panels and REST APIs for logistics and productivity pro
 PlatformCore - Software Developer, August 2020 to April 2023, Paris, France, Remote Part-Time.
 Frontend for a social publishing platform: create once, post to Facebook, Twitter, TikTok, Instagram, Blogger, and WordPress. Built Kanban boards, infinite scroll, per-network UI with Angular and Material UI, and Analytics-style charts (Chart.js / AM Charts), including one chart built from scratch when no library matched. Solo-migrated LoopBack 3 to LoopBack 4 TypeScript: split the monolith into an API gateway and microservices with gRPC. Added working JWT auth and Stripe subscription billing for real users.
 
-Auto SmartTech - Software Developer, September 2021 to February 2022, Lahore, Pakistan, Hybrid Part-Time.
+Auto SmartTech - Software Developer, September 2021 to February 2022, Lahore, Pakistan, Hybrid Full-Time.
 Extended University of West London exam software (Angular, .NET Core) for music tests with tool attachments and usage/recording capture. Built multi-evaluator language-test reporting for a UK Ministry of Defence project so several scorers could grade one test and produce a final evaluation.
 
 Best of PK - Web Developer, April 2020 to August 2021, Lahore, Pakistan, On-Site.
