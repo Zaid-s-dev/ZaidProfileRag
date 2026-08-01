@@ -1,5 +1,5 @@
-using GetToKnowZaid.Constants;
-using GetToKnowZaid.Models;
+using ZaidProfileRag.Constants;
+using ZaidProfileRag.Models;
 using Microsoft.Data.Sqlite;
 using OpenAI;
 using OpenAI.Audio;
@@ -9,7 +9,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace GetToKnowZaid.Services
+namespace ZaidProfileRag.Services
 {
     public class AboutService
     {
@@ -406,7 +406,11 @@ namespace GetToKnowZaid.Services
             string? conversationId,
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
         {
-            await EnsureReadyAsync(cancellationToken);
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            timeoutCts.CancelAfter(TimeSpan.FromSeconds(ChatLimits.ChatTimeoutSeconds));
+            var timedToken = timeoutCts.Token;
+
+            await EnsureReadyAsync(timedToken);
 
             conversationId = EnsureConversation(conversationId);
             var history = GetConversationHistory(conversationId, ChatSettings.MaxHistoryMessages);
@@ -415,7 +419,7 @@ namespace GetToKnowZaid.Services
 
             var profileQuestion = NormalizeProfileQuestion(question);
 
-            if (!await IsQuestionInScopeAsync(profileQuestion, history, cancellationToken))
+            if (!await IsQuestionInScopeAsync(profileQuestion, history, timedToken))
             {
                 yield return new ChatStreamUpdate(null, ChatPrompts.OutOfScopeMessage);
                 SaveMessage(conversationId, "user", question);
@@ -423,12 +427,16 @@ namespace GetToKnowZaid.Services
                 yield break;
             }
 
-            var prepared = await PrepareChatTurnAsync(profileQuestion, history, cancellationToken);
+            var prepared = await PrepareChatTurnAsync(profileQuestion, history, timedToken);
 
             var answerBuilder = new StringBuilder();
+            var options = new ChatCompletionOptions
+            {
+                MaxOutputTokenCount = ChatLimits.MaxOutputTokenCount,
+            };
 
             await foreach (var update in _chatClient!
-                .CompleteChatStreamingAsync(prepared.Messages, cancellationToken: cancellationToken))
+                .CompleteChatStreamingAsync(prepared.Messages, options, timedToken))
             {
                 foreach (var contentPart in update.ContentUpdate)
                 {
@@ -472,7 +480,12 @@ namespace GetToKnowZaid.Services
 
             try
             {
-                var response = await _chatClient!.CompleteChatAsync(messages, cancellationToken: cancellationToken);
+                using var helperCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                helperCts.CancelAfter(TimeSpan.FromSeconds(ChatLimits.HelperLlmTimeoutSeconds));
+
+                var response = await _chatClient!.CompleteChatAsync(
+                    messages,
+                    cancellationToken: helperCts.Token);
                 var verdict = response.Value.Content[0].Text.Trim().ToUpperInvariant();
                 var normalized = verdict.Replace("_", "", StringComparison.Ordinal)
                     .Replace("-", "", StringComparison.Ordinal)
@@ -493,8 +506,8 @@ namespace GetToKnowZaid.Services
             }
             catch (Exception ex)
             {
-                _logger.LogWarning(ex, "Scope classification failed; allowing question through.");
-                return true;
+                _logger.LogWarning(ex, "Scope classification failed; blocking question (fail closed).");
+                return false;
             }
         }
 
@@ -599,7 +612,7 @@ namespace GetToKnowZaid.Services
             List<(string Role, string Content)> history,
             CancellationToken cancellationToken)
         {
-            var retrievalQuery = await BuildRetrievalQueryAsync(question, history);
+            var retrievalQuery = await BuildRetrievalQueryAsync(question, history, cancellationToken);
             var context = await BuildProfileContextAsync(retrievalQuery, cancellationToken);
 
             List<ChatMessage> messages =
@@ -706,8 +719,12 @@ namespace GetToKnowZaid.Services
 
         private string EnsureConversation(string? conversationId)
         {
-            if (!string.IsNullOrWhiteSpace(conversationId) && ConversationExists(conversationId))
-                return conversationId;
+            if (!string.IsNullOrWhiteSpace(conversationId)
+                && Guid.TryParse(conversationId, out var parsed)
+                && ConversationExists(parsed.ToString()))
+            {
+                return parsed.ToString();
+            }
 
             var newId = Guid.NewGuid().ToString();
             using var conn = new SqliteConnection($"Data Source={_conversationsDbPath}");
@@ -775,7 +792,8 @@ namespace GetToKnowZaid.Services
 
         private async Task<string> BuildRetrievalQueryAsync(
             string question,
-            List<(string Role, string Content)> history)
+            List<(string Role, string Content)> history,
+            CancellationToken cancellationToken)
         {
             if (history.Count == 0)
                 return question;
@@ -791,7 +809,12 @@ namespace GetToKnowZaid.Services
                     $"Conversation history:\n{historyText}\n\nLatest question: {question}")
             ];
 
-            var response = await _chatClient!.CompleteChatAsync(rewriteMessages);
+            using var helperCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            helperCts.CancelAfter(TimeSpan.FromSeconds(ChatLimits.HelperLlmTimeoutSeconds));
+
+            var response = await _chatClient!.CompleteChatAsync(
+                rewriteMessages,
+                cancellationToken: helperCts.Token);
             var rewritten = response.Value.Content[0].Text.Trim();
 
             return string.IsNullOrWhiteSpace(rewritten) ? question : rewritten;

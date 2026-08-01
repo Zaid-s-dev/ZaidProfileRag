@@ -1,4 +1,4 @@
-namespace GetToKnowZaid.Constants;
+namespace ZaidProfileRag.Constants;
 
 public static class ChatLimits
 {
@@ -15,4 +15,16 @@ public static class ChatLimits
 
     public const int MaxRecordingSeconds = 30;
     public const int TranscriptionTimeoutSeconds = 25;
+
+    /// <summary>Hard cap on assistant completion length (cost / abuse control).</summary>
+    public const int MaxOutputTokenCount = 800;
+
+    /// <summary>Full chat turn timeout including retrieval + streaming.</summary>
+    public const int ChatTimeoutSeconds = 45;
+
+    /// <summary>Scope classifier / rewrite helper timeout.</summary>
+    public const int HelperLlmTimeoutSeconds = 12;
+
+    /// <summary>Conversation IDs are GUID strings (36 chars with hyphens).</summary>
+    public const int MaxConversationIdLength = 36;
 }

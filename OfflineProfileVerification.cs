@@ -1,6 +1,6 @@
-using GetToKnowZaid.Services;
+using ZaidProfileRag.Services;
 
-namespace GetToKnowZaid;
+namespace ZaidProfileRag;
 
 internal static class OfflineProfileVerification
 {

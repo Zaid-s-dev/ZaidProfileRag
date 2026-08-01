@@ -26,6 +26,7 @@ echo "Checking blank chat validation..."
 blank_status="$(curl -s -o /tmp/chat-blank.txt -w "%{http_code}" \
   -X POST "${BASE_URL}/api/about/ask" \
   -H "Content-Type: application/json" \
+  -H "Origin: ${BASE_URL}" \
   -d '{"question":""}')"
 if [[ "${blank_status}" != "400" ]]; then
   echo "FAIL: blank question returned ${blank_status}"
@@ -34,11 +35,24 @@ if [[ "${blank_status}" != "400" ]]; then
 fi
 echo "PASS: blank question rejected with 400"
 
+echo "Checking ask origin guard..."
+forbidden_status="$(curl -s -o /tmp/chat-forbidden.txt -w "%{http_code}" \
+  -X POST "${BASE_URL}/api/about/ask" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"Who is Zaid?"}')"
+if [[ "${forbidden_status}" != "403" ]]; then
+  echo "FAIL: missing Origin returned ${forbidden_status} (expected 403)"
+  cat /tmp/chat-forbidden.txt
+  exit 1
+fi
+echo "PASS: missing Origin rejected with 403"
+
 if [[ -n "${OPENAI_API_KEY:-}" ]]; then
   echo "Checking chat endpoint with OpenAI key..."
   chat_status="$(curl -s -o /tmp/chat-response.txt -w "%{http_code}" \
     -X POST "${BASE_URL}/api/about/ask" \
     -H "Content-Type: application/json" \
+    -H "Origin: ${BASE_URL}" \
     -d '{"question":"Who is Zaid?"}')"
   if [[ "${chat_status}" != "200" ]]; then
     echo "FAIL: chat request returned ${chat_status}"

@@ -1,4 +1,4 @@
-namespace GetToKnowZaid.Constants;
+namespace ZaidProfileRag.Constants;
 
 public static class ChatPrompts
 {

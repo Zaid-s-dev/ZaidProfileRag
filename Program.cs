@@ -1,6 +1,6 @@
-using GetToKnowZaid;
-using GetToKnowZaid.Constants;
-using GetToKnowZaid.Services;
+using ZaidProfileRag;
+using ZaidProfileRag.Constants;
+using ZaidProfileRag.Services;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.HttpOverrides;
 using System.Threading.RateLimiting;
@@ -16,13 +16,17 @@ var chatRateLimitPermitLimit = builder.Configuration.GetValue<int?>("RateLimitin
 var chatRateLimitWindowSeconds = builder.Configuration.GetValue<int?>("RateLimiting:Chat:WindowSeconds") ?? 60;
 var transcribeRateLimitPermitLimit = builder.Configuration.GetValue<int?>("RateLimiting:Transcribe:PermitLimit") ?? 5;
 var transcribeRateLimitWindowSeconds = builder.Configuration.GetValue<int?>("RateLimiting:Transcribe:WindowSeconds") ?? 60;
+var warmupRateLimitPermitLimit = builder.Configuration.GetValue<int?>("RateLimiting:Warmup:PermitLimit") ?? 10;
+var warmupRateLimitWindowSeconds = builder.Configuration.GetValue<int?>("RateLimiting:Warmup:WindowSeconds") ?? 60;
 
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    // Azure App Service terminates TLS and appends one client hop. Trust that single hop only so
+    // caller-supplied X-Forwarded-For prefixes cannot rotate rate-limit partitions.
     options.KnownIPNetworks.Clear();
     options.KnownProxies.Clear();
-    options.ForwardLimit = null;
+    options.ForwardLimit = 1;
 });
 
 builder.Services.Configure<FormOptions>(options =>
@@ -86,6 +90,15 @@ builder.Services.AddRateLimiter(options =>
             {
                 PermitLimit = Math.Max(1, transcribeRateLimitPermitLimit),
                 Window = TimeSpan.FromSeconds(Math.Max(1, transcribeRateLimitWindowSeconds)),
+                QueueLimit = 0
+            }));
+    options.AddPolicy("warmup", httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            GetClientIpAddress(httpContext),
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = Math.Max(1, warmupRateLimitPermitLimit),
+                Window = TimeSpan.FromSeconds(Math.Max(1, warmupRateLimitWindowSeconds)),
                 QueueLimit = 0
             }));
 });
@@ -206,11 +219,7 @@ static bool IsLoopbackOrigin(string origin)
 
 static string GetClientIpAddress(HttpContext httpContext)
 {
-    var forwardedFor = httpContext.Request.Headers["X-Forwarded-For"].FirstOrDefault();
-    if (!string.IsNullOrWhiteSpace(forwardedFor))
-    {
-        return forwardedFor.Split(',')[0].Trim();
-    }
-
+    // Prefer RemoteIpAddress after UseForwardedHeaders (ForwardLimit=1) so rate limits
+    // key off the proxy-validated client IP, not a spoofable raw header prefix.
     return httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
 }

@@ -1,6 +1,6 @@
-namespace GetToKnowZaid.Constants;
+namespace ZaidProfileRag.Constants;
 
-/// <summary>Canonical public site origin(s) used for CORS and transcribe CSRF checks.</summary>
+/// <summary>Canonical public site origin(s) used for CORS and ask/transcribe/warmup origin checks.</summary>
 public static class SiteOrigins
 {
     public const string Production = "https://zaid-s-dev.azurewebsites.net";

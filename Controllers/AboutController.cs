@@ -1,10 +1,10 @@
-using GetToKnowZaid.Constants;
-using GetToKnowZaid.Models;
-using GetToKnowZaid.Services;
+using ZaidProfileRag.Constants;
+using ZaidProfileRag.Models;
+using ZaidProfileRag.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
-namespace GetToKnowZaid.Controllers;
+namespace ZaidProfileRag.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -25,9 +25,16 @@ public class AboutController : ControllerBase
     }
 
     [HttpGet("warmup")]
+    [HttpPost("warmup")]
+    [EnableRateLimiting("warmup")]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> Warmup(CancellationToken cancellationToken)
     {
+        if (!AudioUploadValidator.IsAllowedOrigin(Request, _allowedOrigins))
+        {
+            return StatusCode(StatusCodes.Status403Forbidden, new { error = "Forbidden." });
+        }
+
         try
         {
             await _aboutService.WarmupAsync(cancellationToken);
@@ -48,6 +55,14 @@ public class AboutController : ControllerBase
     [EnableRateLimiting("chat")]
     public async Task Ask([FromBody] ChatRequest? request, CancellationToken cancellationToken)
     {
+        if (!AudioUploadValidator.IsAllowedOrigin(Request, _allowedOrigins))
+        {
+            Response.StatusCode = StatusCodes.Status403Forbidden;
+            Response.ContentType = "text/plain; charset=utf-8";
+            await Response.WriteAsync("Forbidden.", cancellationToken);
+            return;
+        }
+
         if (request is null || string.IsNullOrWhiteSpace(request.Question))
         {
             Response.StatusCode = StatusCodes.Status400BadRequest;
@@ -94,6 +109,18 @@ public class AboutController : ControllerBase
         {
             _logger.LogInformation("Chat request cancelled.");
         }
+        catch (OperationCanceledException)
+        {
+            _logger.LogWarning("Chat request timed out.");
+            if (!Response.HasStarted)
+            {
+                Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+                await Response.WriteAsync(
+                    "Sorry, that took too long. Please try a shorter question.\n\n" +
+                    ContactInfo.PlainReachOut,
+                    cancellationToken);
+            }
+        }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Chat request failed.");
@@ -102,11 +129,7 @@ public class AboutController : ControllerBase
                 Response.StatusCode = StatusCodes.Status500InternalServerError;
                 await Response.WriteAsync(
                     "Sorry, the assistant is temporarily unavailable. Please try again shortly.\n\n" +
-                    "Want to reach Zaid directly? " +
-                    "Email: zaid.s.dev@gmail.com · " +
-                    "WhatsApp: https://wa.me/923352996065 · " +
-                    "Phone: +923352996065 · " +
-                    "LinkedIn: https://linkedin.com/in/zaid-s-dev",
+                    ContactInfo.PlainReachOut,
                     cancellationToken);
             }
         }

@@ -1,12 +1,13 @@
 using System.ComponentModel.DataAnnotations;
-using GetToKnowZaid.Constants;
+using ZaidProfileRag.Constants;
 
-namespace GetToKnowZaid.Models;
+namespace ZaidProfileRag.Models;
 
 public record ChatRequest(
     [Required]
     [StringLength(ChatLimits.MaxQuestionLength)]
     string Question,
+    [StringLength(ChatLimits.MaxConversationIdLength)]
     string? ConversationId);
 
 public record ChatResponse(string ConversationId, string Answer);

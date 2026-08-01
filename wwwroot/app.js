@@ -68,7 +68,7 @@
     }
 
     chatWarmupPromise = fetch(WARMUP_URL, {
-      method: "GET",
+      method: "POST",
       cache: "no-store",
       headers: { Accept: "application/json" },
     })
@@ -734,10 +734,13 @@
   function renderInlineMarkdown(text) {
     return escapeHtml(text)
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
-        const safeHref = href.replace(/"/g, "&quot;");
+        // href is already HTML-escaped; only allow safe URL schemes.
+        if (!/^(https?:\/\/|mailto:|tel:|#|\/)/i.test(href)) {
+          return label;
+        }
         const isExternal = /^https?:\/\//i.test(href);
         const relAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
-        return `<a href="${safeHref}"${relAttrs}>${label}</a>`;
+        return `<a href="${href}"${relAttrs}>${label}</a>`;
       })
       .replace(/`([^`]+)`/g, "<code>$1</code>")
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")

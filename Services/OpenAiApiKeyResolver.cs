@@ -1,4 +1,4 @@
-namespace GetToKnowZaid.Services;
+namespace ZaidProfileRag.Services;
 
 internal static class OpenAiApiKeyResolver
 {

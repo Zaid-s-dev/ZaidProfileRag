@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace GetToKnowZaid.Services;
+namespace ZaidProfileRag.Services;
 
 /// <summary>
 /// Section-aware profile chunking for RAG ingest. Offline-safe (no OpenAI).

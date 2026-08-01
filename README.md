@@ -1,4 +1,4 @@
-# GetToKnowZaid
+# ZaidProfileRag
 
 Portfolio site and AI assistant for Zaid Sanaullah, built with ASP.NET Core, static `wwwroot` frontend, profile RAG (hybrid cosine + SQLite FTS5 BM25), and OpenAI chat completions.
 
@@ -16,7 +16,7 @@ Portfolio site and AI assistant for Zaid Sanaullah, built with ASP.NET Core, sta
 
 ## Local setup
 
-1. Install the .NET SDK for the target framework in `GetToKnowZaid.csproj`.
+1. Install the .NET SDK for the target framework in `ZaidProfileRag.csproj`.
 2. Copy `appsettings.example.json` to `appsettings.json`.
 3. Optionally set `OpenAI:ApiKey` in `appsettings.json` for live chat (not required for static site or offline checks).
 4. Run the app:
@@ -47,6 +47,7 @@ Use `appsettings.example.json` as the template.
 | `AllowedHosts` | Hostnames allowed in production |
 | `RateLimiting:Chat:PermitLimit` | Max chat requests per IP per window |
 | `RateLimiting:Chat:WindowSeconds` | Rate limit window in seconds |
+| `RateLimiting:Warmup:PermitLimit` | Max warmup requests per IP per window |
 | `Storage:DataPath` | Writable runtime data directory. Leave empty to use `~/data` on Azure/Linux or `Data/` locally |
 | `ChatGuardrails:Enabled` | Block general-purpose queries unrelated to the portfolio. Keep `true` in production |
 
@@ -72,9 +73,12 @@ curl http://localhost:5169/health
 
 ### Ask endpoint
 
+Requires an allowed `Origin` or `Referer` (same allowlist as CORS). Missing both returns `403`.
+
 ```bash
 curl -X POST "http://localhost:5169/api/about/ask" \
   -H "Content-Type: application/json" \
+  -H "Origin: http://localhost:5169" \
   -d '{"question":"Who is Zaid?"}'
 ```
 
@@ -124,6 +128,8 @@ Use **double underscores** (`__`) in App Service setting names so ASP.NET Core m
 | `ChatGuardrails__Enabled` | `true` |
 | `RateLimiting__Chat__PermitLimit` | `10` |
 | `RateLimiting__Chat__WindowSeconds` | `60` |
+| `RateLimiting__Warmup__PermitLimit` | `10` |
+| `RateLimiting__Warmup__WindowSeconds` | `60` |
 
 App Service encrypts application settings at rest. For Key Vault, store the secret in Azure Key Vault and set `OpenAI__ApiKey` to a Key Vault reference such as:
 

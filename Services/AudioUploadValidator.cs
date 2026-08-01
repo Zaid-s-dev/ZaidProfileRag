@@ -1,7 +1,7 @@
 using System.Text;
-using GetToKnowZaid.Constants;
+using ZaidProfileRag.Constants;
 
-namespace GetToKnowZaid.Services;
+namespace ZaidProfileRag.Services;
 
 public static class AudioUploadValidator
 {
