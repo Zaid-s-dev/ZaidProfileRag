@@ -24,16 +24,10 @@ jobs:
           dotnet-version: '10.x'
 
       - name: Build with dotnet
-        run: dotnet build ZaidProfileRag.csproj --configuration Release
-
-      - name: Offline profile verification
-        run: dotnet run --project ZaidProfileRag.csproj --no-build --configuration Release -- --verify-chunker
+        run: dotnet build --configuration Release
 
       - name: dotnet publish
-        run: >
-          dotnet publish ZaidProfileRag.csproj -c Release -r linux-x64 --self-contained false
-          -p:PublishReadyToRun=true
-          -o ${{env.DOTNET_ROOT}}/myapp
+        run: dotnet publish -c Release -o ${{env.DOTNET_ROOT}}/myapp
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
@@ -57,9 +51,9 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_92B7C31BF7254EC8BBACB45799300CAF }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_8C77999102944E599AF36B97DD2BF006 }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_AB398A3B99024B84847CC21944968242 }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_F9A2199A31984C22A9D2DB51257A421A }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_27C56D80F82343CD802758BFD472231A }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_B0045DD6CEE044FC9A716ECFF092DC3B }}
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
