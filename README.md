@@ -84,6 +84,16 @@ curl -X POST "http://localhost:5169/api/about/ask" \
 
 Blank questions return `400 Bad Request`.
 
+## Unit tests
+
+Offline-safe xUnit coverage for chunking, FTS query building, upload/origin validation, client IP resolution, and fixed-window rate limiting:
+
+```bash
+dotnet test ZaidProfileRag.sln -c Release
+```
+
+CI runs the same suite on every push and pull request to `main` (`.github/workflows/ci.yml`). The Azure deploy workflow also runs tests before publish.
+
 ## Smoke tests
 
 ```bash

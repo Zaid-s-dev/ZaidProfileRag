@@ -76,7 +76,7 @@ builder.Services.AddRateLimiter(options =>
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     options.AddPolicy("chat", httpContext =>
         RateLimitPartition.GetFixedWindowLimiter(
-            GetClientIpAddress(httpContext),
+            ClientIpResolver.GetClientIpAddress(httpContext),
             _ => new FixedWindowRateLimiterOptions
             {
                 PermitLimit = Math.Max(1, chatRateLimitPermitLimit),
@@ -85,7 +85,7 @@ builder.Services.AddRateLimiter(options =>
             }));
     options.AddPolicy("transcribe", httpContext =>
         RateLimitPartition.GetFixedWindowLimiter(
-            GetClientIpAddress(httpContext),
+            ClientIpResolver.GetClientIpAddress(httpContext),
             _ => new FixedWindowRateLimiterOptions
             {
                 PermitLimit = Math.Max(1, transcribeRateLimitPermitLimit),
@@ -94,7 +94,7 @@ builder.Services.AddRateLimiter(options =>
             }));
     options.AddPolicy("warmup", httpContext =>
         RateLimitPartition.GetFixedWindowLimiter(
-            GetClientIpAddress(httpContext),
+            ClientIpResolver.GetClientIpAddress(httpContext),
             _ => new FixedWindowRateLimiterOptions
             {
                 PermitLimit = Math.Max(1, warmupRateLimitPermitLimit),
@@ -144,8 +144,8 @@ if (!app.Environment.IsDevelopment())
                 "Sorry, the assistant is temporarily unavailable. Please try again shortly.\n\n" +
                 "Want to reach Zaid directly? " +
                 "Email: zaid.s.dev@gmail.com · " +
-                "WhatsApp: https://wa.me/923352996065 · " +
-                "Phone: +923352996065 · " +
+                "WhatsApp: https://wa.me/923352995065 · " +
+                "Phone: +923352995065 · " +
                 "LinkedIn: https://linkedin.com/in/zaid-s-dev");
         });
     });
@@ -215,11 +215,4 @@ static bool IsLoopbackOrigin(string origin)
         return false;
 
     return AllowedOriginOptions.IsLoopbackHost(uri.Host);
-}
-
-static string GetClientIpAddress(HttpContext httpContext)
-{
-    // Prefer RemoteIpAddress after UseForwardedHeaders (ForwardLimit=1) so rate limits
-    // key off the proxy-validated client IP, not a spoofable raw header prefix.
-    return httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
 }

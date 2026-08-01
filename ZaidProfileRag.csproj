@@ -25,4 +25,17 @@
     <None Include="examples\**\*" />
   </ItemGroup>
 
+  <!-- Unit tests live in a separate project; do not compile into the web app. -->
+  <ItemGroup>
+    <Compile Remove="tests\**\*" />
+    <Content Remove="tests\**\*" />
+    <EmbeddedResource Remove="tests\**\*" />
+    <None Remove="tests\**\*" />
+    <None Include="tests\**\*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ZaidProfileRag.Tests" />
+  </ItemGroup>
+
 </Project>
