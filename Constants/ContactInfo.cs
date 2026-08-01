@@ -3,11 +3,11 @@ namespace ZaidProfileRag.Constants;
 public static class ContactInfo
 {
     public const string Email = "zaid.s.dev@gmail.com";
-    public const string PhoneDisplay = "+923352996065";
-    public const string WhatsAppUrl = "https://wa.me/923352996065";
+    public const string PhoneDisplay = "+923352995065";
+    public const string WhatsAppUrl = "https://wa.me/923352995065";
     public const string LinkedInUrl = "https://linkedin.com/in/zaid-s-dev";
     public const string MailtoUrl = "mailto:zaid.s.dev@gmail.com";
-    public const string TelUrl = "tel:+923352996065";
+    public const string TelUrl = "tel:+923352995065";
 
     /// <summary>Markdown contact line for assistant answers and out-of-scope replies.</summary>
     public const string MarkdownReachOut =

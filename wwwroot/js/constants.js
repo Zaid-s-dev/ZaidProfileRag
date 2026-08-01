@@ -14,7 +14,7 @@ window.ChatConstants = Object.freeze({
   CONTACT_REACH_OUT:
     "Want to reach Zaid directly? " +
     "[Email](mailto:zaid.s.dev@gmail.com) · " +
-    "[WhatsApp](https://wa.me/923352996065) · " +
-    "[Phone](tel:+923352996065) · " +
+    "[WhatsApp](https://wa.me/923352995065) · " +
+    "[Phone](tel:+923352995065) · " +
     "[LinkedIn](https://linkedin.com/in/zaid-s-dev)",
 });
