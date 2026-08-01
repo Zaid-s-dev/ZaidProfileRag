@@ -2252,6 +2252,161 @@ p {
 
 /* ────────────── Education / Credentials ────────────── */
 
+.credential-card-degree {
+  margin-bottom: 1.5rem;
+  max-width: 42rem;
+}
+
+.cert-carousel {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.cert-carousel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.cert-carousel-status {
+  margin: 0;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cert-carousel-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cert-carousel-button {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--paper-alt);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.cert-carousel-button:hover,
+.cert-carousel-button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.cert-gallery {
+  grid-auto-columns: 100%;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: none;
+}
+
+.cert-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.cert-gallery .cert-shot {
+  min-width: 0;
+  align-items: center;
+}
+
+.cert-gallery .project-shot img {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  object-position: center;
+  background: var(--paper-alt);
+}
+
+.cert-gallery .project-shot > a:first-child {
+  width: 100%;
+}
+
+.cert-gallery .project-shot figcaption,
+.cert-gallery .cert-issuer {
+  align-self: stretch;
+  text-align: center;
+}
+
+.cert-shot .cert-issuer {
+  margin: 0;
+  padding: 0 0.15rem;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.cert-shot .cert-verify {
+  display: inline-block;
+  margin: 0.1rem 0.15rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.cert-shot .cert-verify:hover,
+.cert-shot .cert-verify:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+.cert-carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.cert-carousel-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: width var(--transition-fast), background var(--transition-fast);
+}
+
+.cert-carousel-dot[aria-current="true"] {
+  width: 1.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.cert-carousel-dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 700px) {
+  .cert-carousel {
+    padding: 1.25rem;
+  }
+
+  .cert-gallery .project-shot > a:first-child {
+    width: min(100%, 780px);
+  }
+}
+
 .credentials-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));

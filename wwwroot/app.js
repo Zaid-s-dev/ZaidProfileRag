@@ -1162,8 +1162,87 @@
   updateCharCount();
   syncChatComposeState();
   warmupChatAssistant();
+  initCertificateCarousel();
   initProjectLightbox();
 })();
+
+function initCertificateCarousel() {
+  const gallery = document.getElementById("cert-gallery");
+  const prevBtn = document.getElementById("cert-carousel-prev");
+  const nextBtn = document.getElementById("cert-carousel-next");
+  const status = document.getElementById("cert-carousel-status");
+  const dotsContainer = document.getElementById("cert-carousel-dots");
+  const slides = gallery ? Array.from(gallery.querySelectorAll(".cert-shot")) : [];
+
+  if (!gallery || !prevBtn || !nextBtn || !status || !dotsContainer || slides.length === 0) {
+    return;
+  }
+
+  let currentIndex = 0;
+  let scrollFrame = 0;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const dots = slides.map((slide, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "cert-carousel-dot";
+    dot.setAttribute("aria-label", `Show certificate ${index + 1}: ${slide.querySelector("figcaption")?.textContent?.trim() || ""}`);
+    dot.addEventListener("click", () => showSlide(index));
+    dotsContainer.appendChild(dot);
+    return dot;
+  });
+
+  function slidePosition(index) {
+    return slides[index].offsetLeft - slides[0].offsetLeft;
+  }
+
+  function updateState(index) {
+    currentIndex = (index + slides.length) % slides.length;
+    status.textContent = `Certificate ${currentIndex + 1} of ${slides.length}`;
+    dots.forEach((dot, dotIndex) => {
+      dot.setAttribute("aria-current", dotIndex === currentIndex ? "true" : "false");
+    });
+  }
+
+  function showSlide(index) {
+    const nextIndex = (index + slides.length) % slides.length;
+    gallery.scrollTo({
+      left: slidePosition(nextIndex),
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+    updateState(nextIndex);
+  }
+
+  gallery.addEventListener("scroll", () => {
+    if (scrollFrame) {
+      cancelAnimationFrame(scrollFrame);
+    }
+    scrollFrame = requestAnimationFrame(() => {
+      const nearestIndex = slides.reduce((nearest, slide, index) => {
+        const nearestDistance = Math.abs(gallery.scrollLeft - slidePosition(nearest));
+        const distance = Math.abs(gallery.scrollLeft - slidePosition(index));
+        return distance < nearestDistance ? index : nearest;
+      }, 0);
+      updateState(nearestIndex);
+    });
+  }, { passive: true });
+
+  gallery.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showSlide(currentIndex - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showSlide(currentIndex + 1);
+    }
+  });
+
+  prevBtn.addEventListener("click", () => showSlide(currentIndex - 1));
+  nextBtn.addEventListener("click", () => showSlide(currentIndex + 1));
+  window.addEventListener("resize", () => showSlide(currentIndex));
+
+  updateState(0);
+}
 
 function initProjectLightbox() {
   const dialog = document.getElementById("project-lightbox");
@@ -1184,7 +1263,11 @@ function initProjectLightbox() {
   let lastTrigger = null;
 
   function getLinks(gallery) {
-    return Array.from(gallery.querySelectorAll("a[href]"));
+    return Array.from(gallery.querySelectorAll(":scope > .project-shot > a[href], :scope > figure > a[href]"))
+      .filter((link) => {
+        const href = link.getAttribute("href") || "";
+        return /\.(png|jpe?g|webp|gif)(\?|$)/i.test(href);
+      });
   }
 
   function showAt(nextIndex) {
@@ -1198,7 +1281,7 @@ function initProjectLightbox() {
     const figcaption = link.closest("figure")?.querySelector("figcaption");
 
     img.src = link.href;
-    img.alt = thumb?.alt || figcaption?.textContent?.trim() || "Project screenshot";
+    img.alt = thumb?.alt || figcaption?.textContent?.trim() || "Certificate or project screenshot";
     caption.textContent = figcaption?.textContent?.trim() || "";
 
     const multi = items.length > 1;
@@ -1220,6 +1303,9 @@ function initProjectLightbox() {
 
     items = getLinks(gallery);
     index = Math.max(0, items.indexOf(link));
+    if (index < 0 || !items.length) {
+      return;
+    }
     lastTrigger = link;
     showAt(index);
 
@@ -1242,6 +1328,10 @@ function initProjectLightbox() {
     gallery.addEventListener("click", (event) => {
       const link = event.target.closest("a[href]");
       if (!link || !gallery.contains(link)) {
+        return;
+      }
+      const href = link.getAttribute("href") || "";
+      if (!/\.(png|jpe?g|webp|gif)(\?|$)/i.test(href)) {
         return;
       }
       event.preventDefault();

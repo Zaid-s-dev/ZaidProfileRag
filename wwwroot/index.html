@@ -1003,69 +1003,123 @@
         <header class="section-header">
           <span class="section-label">Credentials</span>
           <h2 id="education-title">Education & Certifications</h2>
-          <p>Formal credentials and verified certifications — each link opens the issuing authority's verification page.</p>
+          <p>Formal education plus verified certificates. Click a certificate to view it full size.</p>
         </header>
-        <div class="credentials-grid">
-          <article class="credential-card">
-            <div class="credential-meta">
-              <span class="credential-date">Sep 2018 – Jul 2022</span>
+
+        <article class="credential-card credential-card-degree">
+          <div class="credential-meta">
+            <span class="credential-date">Sep 2018 – Jul 2022</span>
+          </div>
+          <h3 class="credential-heading">
+            <img class="credential-logo" src="/icons/certs/vu.png" alt="" width="28" height="28" decoding="async">
+            <span>Bachelor of Science in Business and Information Technology (BBIT)</span>
+          </h3>
+          <p>Virtual University of Pakistan</p>
+        </article>
+
+        <div class="cert-carousel" aria-label="Certification carousel">
+          <div class="cert-carousel-header">
+            <p class="cert-carousel-status" id="cert-carousel-status" aria-live="polite">Certificate 1 of 6</p>
+            <div class="cert-carousel-controls">
+              <button type="button" class="cert-carousel-button" id="cert-carousel-prev" aria-label="Previous certificate">
+                <span aria-hidden="true">←</span>
+              </button>
+              <button type="button" class="cert-carousel-button" id="cert-carousel-next" aria-label="Next certificate">
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
-            <h3 class="credential-heading">
-              <img class="credential-logo" src="/icons/certs/vu.png" alt="" width="28" height="28" decoding="async">
-              <span>Bachelor of Science in Business and Information Technology (BBIT)</span>
-            </h3>
-            <p>Virtual University of Pakistan</p>
-          </article>
-          <article class="credential-card">
-            <div class="credential-meta">
-              <span class="credential-date">Jul 2026</span>
-            </div>
-            <h3 class="credential-heading">
-              <img class="credential-logo" src="/icons/certs/anthropic.svg" alt="" width="28" height="28" decoding="async">
-              <a href="https://verify.skilljar.com/c/ubup5bmka743" target="_blank" rel="noopener noreferrer">Building with the Claude API</a>
-            </h3>
-            <p>Anthropic · Credential ID: ubup5bmka743</p>
-          </article>
-          <article class="credential-card">
-            <div class="credential-meta">
-              <span class="credential-date">Jul 2026</span>
-            </div>
-            <h3 class="credential-heading">
-              <img class="credential-logo" src="/icons/certs/langchain.png" alt="" width="28" height="28" decoding="async">
-              <a href="https://academy.langchain.com/certificates/xwamlk62wt" target="_blank" rel="noopener noreferrer">Project: Ambient Agents with LangGraph</a>
-            </h3>
-            <p>LangChain Academy · Certificate ID: xwamlk62wt</p>
-          </article>
-          <article class="credential-card">
-            <div class="credential-meta">
-              <span class="credential-date">Sep 2025 – Aug 2026</span>
-            </div>
-            <h3 class="credential-heading">
-              <img class="credential-logo" src="/icons/certs/pseb.png" alt="" width="28" height="28" decoding="async">
-              <a href="/91ddd2c6-6b24-4080-86d0-dd8861f7667f_35d9d03b-2f84-4224-bf83-22dc1a9cfaf4.pdf" target="_blank" rel="noopener noreferrer">PSEB Freelancer Registration</a>
-            </h3>
-            <p>Pakistan Software Export Board · Registration No: FL21/PSEB/2025/18740</p>
-          </article>
-          <article class="credential-card">
-            <div class="credential-meta">
-              <span class="credential-date">Feb 2025</span>
-            </div>
-            <h3 class="credential-heading">
-              <img class="credential-logo" src="/icons/certs/stanford.png" alt="" width="28" height="28" decoding="async">
-              <a href="https://www.coursera.org/account/accomplishments/specialization/D8OE61INYRNI" target="_blank" rel="noopener noreferrer">Machine Learning Specialization</a>
-            </h3>
-            <p>Stanford University · Credential ID: D8OE61INYRNI</p>
-          </article>
-          <article class="credential-card">
-            <div class="credential-meta">
-              <span class="credential-date">Nov 2022</span>
-            </div>
-            <h3 class="credential-heading">
-              <img class="credential-logo" src="/icons/certs/ibm.png" alt="" width="28" height="28" decoding="async">
-              <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/QUV85T32J8Q4" target="_blank" rel="noopener noreferrer">IBM Data Science Specialization</a>
-            </h3>
-            <p>IBM · Credential ID: QUV85T32J8Q4</p>
-          </article>
+          </div>
+          <div class="project-gallery cert-gallery" id="cert-gallery" role="list" aria-label="Certificates" aria-roledescription="carousel" tabindex="0">
+          <figure class="project-shot cert-shot" role="listitem">
+            <a href="/certs/linkedin-langgraph-agents.jpg">
+              <img
+                src="/certs/linkedin-langgraph-agents.jpg"
+                alt="LinkedIn Learning certificate: Build AI Agents and Chatbots with LangGraph"
+                width="1024"
+                height="791"
+                loading="lazy"
+                decoding="async">
+            </a>
+            <figcaption>Build AI Agents and Chatbots with LangGraph</figcaption>
+            <p class="cert-issuer">LinkedIn Learning · Jul 2026</p>
+            <a class="cert-verify" href="https://www.linkedin.com/learning/" target="_blank" rel="noopener noreferrer">LinkedIn Learning</a>
+          </figure>
+
+          <figure class="project-shot cert-shot" role="listitem">
+            <a href="/certs/anthropic-claude-api.jpg">
+              <img
+                src="/certs/anthropic-claude-api.jpg"
+                alt="Anthropic certificate: Claude with the Anthropic API"
+                width="1024"
+                height="791"
+                loading="lazy"
+                decoding="async">
+            </a>
+            <figcaption>Building with the Claude API</figcaption>
+            <p class="cert-issuer">Anthropic · Jul 2026 · ubup5bmka743</p>
+            <a class="cert-verify" href="https://verify.skilljar.com/c/ubup5bmka743" target="_blank" rel="noopener noreferrer">Verify</a>
+          </figure>
+
+          <figure class="project-shot cert-shot" role="listitem">
+            <a href="/certs/langchain-ambient-agents.jpg">
+              <img
+                src="/certs/langchain-ambient-agents.jpg"
+                alt="LangChain Academy certificate: Ambient Agents with LangGraph"
+                width="1024"
+                height="718"
+                loading="lazy"
+                decoding="async">
+            </a>
+            <figcaption>Ambient Agents with LangGraph</figcaption>
+            <p class="cert-issuer">LangChain Academy · Jul 2026 · xwamlk62wt</p>
+            <a class="cert-verify" href="https://academy.langchain.com/certificates/xwamlk62wt" target="_blank" rel="noopener noreferrer">Verify</a>
+          </figure>
+
+          <figure class="project-shot cert-shot" role="listitem">
+            <a href="/certs/pseb-freelancer.jpg">
+              <img
+                src="/certs/pseb-freelancer.jpg"
+                alt="PSEB Certificate of Registration for freelancer Zaid Bin Sana Ullah"
+                width="1024"
+                height="721"
+                loading="lazy"
+                decoding="async">
+            </a>
+            <figcaption>PSEB Freelancer Registration</figcaption>
+            <p class="cert-issuer">PSEB · Sep 2025 – Aug 2026 · FL21/PSEB/2025/18740</p>
+          </figure>
+
+          <figure class="project-shot cert-shot" role="listitem">
+            <a href="/certs/stanford-machine-learning.png">
+              <img
+                src="/certs/stanford-machine-learning.png"
+                alt="Coursera specialization certificate: Machine Learning from Stanford and DeepLearning.AI"
+                width="957"
+                height="734"
+                loading="lazy"
+                decoding="async">
+            </a>
+            <figcaption>Machine Learning Specialization</figcaption>
+            <p class="cert-issuer">Stanford / DeepLearning.AI · Feb 2025 · D8OE61INYRNI</p>
+            <a class="cert-verify" href="https://www.coursera.org/account/accomplishments/specialization/D8OE61INYRNI" target="_blank" rel="noopener noreferrer">Verify</a>
+          </figure>
+
+          <figure class="project-shot cert-shot" role="listitem">
+            <a href="/certs/ibm-data-science.png">
+              <img
+                src="/certs/ibm-data-science.png"
+                alt="Coursera professional certificate: IBM Data Science"
+                width="794"
+                height="611"
+                loading="lazy"
+                decoding="async">
+            </a>
+            <figcaption>IBM Data Science</figcaption>
+            <p class="cert-issuer">IBM · Nov 2022 · QUV85T32J8Q4</p>
+            <a class="cert-verify" href="https://www.coursera.org/account/accomplishments/specialization/certificate/QUV85T32J8Q4" target="_blank" rel="noopener noreferrer">Verify</a>
+          </figure>
+          </div>
+          <div class="cert-carousel-dots" id="cert-carousel-dots" aria-label="Choose a certificate"></div>
         </div>
       </div>
     </section>
