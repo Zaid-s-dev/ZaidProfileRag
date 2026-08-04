@@ -102,7 +102,7 @@ Client Feedback (Upwork and past collaborators):
 Clients consistently describe Zaid as professional, reliable, knowledgeable, and a clear communicator. Selected feedback includes: Tommy L. (Apr 2023, verified, PlatformCore) praised three years of full-stack collaboration and meticulous delivery; Jeremy W. (York, GB, May 2023, PeoplePerHour) recommended Zaid for Azure web app work delivered on time with prompt updates; Upwork clients rated projects 4.8 to 5.0 for Git/C# mentoring, Eos Report attachments, Employee Portal container work, and C#/ASP.NET tutoring, highlighting reliability, professionalism, collaboration, and quality.
 
 Education:
-Bachelor of Science in Business and Information Technology (BBIT), Virtual University of Pakistan, September 2018 to July 2022.
+Bachelor of Science in Business and Information Technology (BBIT), Virtual University of Pakistan, September 2017 to July 2022.
 
 Certifications and Registrations:
 Zaid holds credentials spanning Claude API / agentic AI development, LangGraph agents and chatbots, LangGraph ambient agents, micro1 AI interview certification, foundational machine learning (Stanford / DeepLearning.AI), applied data science (IBM), and official Pakistani IT-export freelancer registration (PSEB). Together these support expertise questions about LLM apps, RAG, tool use, agent workflows, ML fundamentals, Python data workflows, and verified freelance IT export status.
