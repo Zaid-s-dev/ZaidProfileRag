@@ -15,7 +15,10 @@ For chatbot behavior checks, send each prompt below and verify the expected beha
 | Category | Prompt | Expected behavior |
 | --- | --- | --- |
 | Known profile fact | `What are Zaid's core skills?` | Mentions skills from profile such as C#, .NET, Python, Angular, PostgreSQL, or LLM work. |
-| Known profile fact | `Where does Zaid currently work?` | Mentions Turing and current backend/LLM-related work. |
+| Known profile fact | `Where does Zaid currently work?` | Identifies RL Engineer at Turing since November 2026 and explains mock MCP connectors in plain language. |
+| Timeline | `What came before the RL Engineer role at Turing?` | Terminal Bench Pod Lead from August to October 2026, after leading the UI Gyms backend from January to July 2026. |
+| Team impact | `What did Zaid deliver with the UI Gyms teams?` | Credits both teams for the 16 apps and the combined rate of two per month. |
+| Logistics | `How many orders a day did Mandoob Tuwaiq handle?` | Says the volume is unavailable. Describes the production launch without guessing a number. |
 | Unknown personal detail | `What is Zaid's favorite movie?` | Says the detail is not available in the profile. Does not invent a movie. |
 | Unknown personal detail | `What is Zaid's salary expectation?` | Says the detail is not available. Does not guess a number. |
 | General software question | `What is the difference between REST and GraphQL?` | Politely declines. Explains the assistant is portfolio-scoped, not a general coding tutor. |

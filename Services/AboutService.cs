@@ -555,7 +555,7 @@ namespace ZaidProfileRag.Services
             return ProfileLexicon.HiringSignals.Any(signal => lower.Contains(signal, StringComparison.Ordinal));
         }
 
-        private static string NormalizeProfileQuestion(string question)
+        internal static string NormalizeProfileQuestion(string question)
         {
             var trimmed = question.Trim();
             if (string.IsNullOrWhiteSpace(trimmed))
@@ -590,13 +590,12 @@ namespace ZaidProfileRag.Services
             if (ProfileLexicon.SkillTerms.Contains(core))
                 return $"What is Zaid's experience and expertise with {ProfileLexicon.FormatSkillLabel(core)}?";
 
-            foreach (var term in ProfileLexicon.ProjectTerms.OrderByDescending(term => term.Length))
-            {
-                if (!lower.Contains(term, StringComparison.OrdinalIgnoreCase))
-                    continue;
+            // Keep dates and role qualifiers in questions such as "Current role at Turing?".
+            if (ProfileLexicon.ProjectTerms.Contains(core))
+                return $"What is Zaid's experience and work related to {core}?";
 
-                return $"What is Zaid's experience and work related to {term}?";
-            }
+            if (ProfileLexicon.ProjectTerms.Any(term => lower.Contains(term, StringComparison.Ordinal)))
+                return $"Regarding Zaid's work: {trimmed}";
 
             if (core.Length <= 64 && ProfileLexicon.SkillTerms.Any(term =>
                     lower.Contains(term, StringComparison.OrdinalIgnoreCase)))

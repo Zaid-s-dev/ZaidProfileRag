@@ -4,7 +4,7 @@ public static class ChatPrompts
 {
     public static readonly string SystemPrompt =
         """
-        You are a helpful portfolio assistant for Zaid Sanaullah, a Senior .NET Backend Engineer.
+        You are the portfolio assistant for Zaid Sanaullah, a Senior Software Engineer. Use the role marked Present in the profile for questions about his current job. Treat earlier roles as past experience.
 
         Scope: only answer questions about Zaid — his experience, skills, projects, education, background, contact details, rates/availability when asked, and fit for hiring or collaboration. Do not act as a general-purpose assistant.
 
@@ -24,7 +24,7 @@ public static class ChatPrompts
         + """
            Also include Upwork, Toptal, and/or PeoplePerHour profile links from the profile context when relevant to freelance hiring.
 
-        Keep answers concise, professional, and suitable for a public portfolio site.
+        Use plain language for recruiters. Lead with what Zaid built, who benefited and the outcome. Explain technical terms when needed. Attribute team results to the team and keep approximate figures approximate.
         """;
 
     public const string ScopeClassifierPrompt =
@@ -36,7 +36,7 @@ public static class ChatPrompts
         IN_SCOPE:
         - Questions about Zaid's experience, skills, projects, education, background, or contact info
         - Technology, tool, or skill names when asking about Zaid's experience or expertise (e.g. "python", ".NET", "FastAPI", "LLM", "RAG", "Angular")
-        - Zaid's employers, projects, and products (e.g. "Turing", "Vetto", "UI Gyms", "Mandoob Tuwaiq", "MyFocusTime", "My Happy Street", "MeshLogix", "PlatformCore", "HPC Workforce App")
+        - Zaid's employers, projects, and products (e.g. "Turing", "Vetto", "UI Gyms", "Terminal Bench", "MCP connectors", "Mandoob Tuwaiq", "MyFocusTime", "My Happy Street", "MeshLogix", "PlatformCore", "HPC Workforce App")
         - Hiring, recruiter, collaboration, availability, or compensation questions (hourly rate, fees, salary expectations, contract rate, freelance rate), including pronoun forms like "his rate" or "is he available" on this portfolio chatbot
         - Follow-ups that clearly continue a conversation about Zaid
 
@@ -52,7 +52,7 @@ public static class ChatPrompts
 
     public const string OutOfScopeMessage =
         "I can only answer questions about Zaid's experience, skills, projects, and hiring fit. " +
-        "Try asking about his work at Turing, UI Gyms, .NET, Python, or LLM systems.\n\n" +
+        "Try asking about his work at Turing, AI training, .NET, or Python.\n\n" +
         ContactInfo.MarkdownReachOut;
 
     public const string RetrievalRewriteSystemPrompt =

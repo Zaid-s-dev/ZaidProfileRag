@@ -27,6 +27,25 @@ public class ProfileChunkerTests
         Assert.Equal(lf, crlf);
     }
 
+    [Theory]
+    [InlineData("Current role at Turing?", "Current role at Turing")]
+    [InlineData("Terminal Bench dates at Turing?", "Terminal Bench dates at Turing")]
+    [InlineData("MCP", "Model Context Protocol")]
+    public void ProfileQuestions_KeepRoleAndTechnologyContext(string question, string expected)
+    {
+        Assert.Contains(expected, AboutService.NormalizeProfileQuestion(question));
+    }
+
+    [Theory]
+    [InlineData("RL Engineer (Reinforcement Learning), November 2026 to Present", "mock MCP connectors")]
+    [InlineData("Terminal Bench Pod Lead, August 2026 to October 2026", "six engineers")]
+    [InlineData("Lead Backend Engineer, UI Gyms, January 2026 to July 2026", "Gunicorn")]
+    public void Split_TuringRolesKeepDatesAndWorkTogether(string role, string detail)
+    {
+        var chunks = ProfileChunker.Split(File.ReadAllText(AboutPath));
+        Assert.Contains(chunks, chunk => chunk.Contains("Turing - " + role) && chunk.Contains(detail));
+    }
+
     [Fact]
     public void Split_EmptyInput_ReturnsNoChunks()
     {

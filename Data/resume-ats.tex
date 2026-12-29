@@ -1,186 +1,149 @@
-%-------------------------
-% ATS-Optimized Resume (single-column, plain text)
-%-------------------------
+% Standalone copy of the general Senior Software Engineer resume.
 \documentclass[letterpaper,11pt]{article}
-
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{enumitem}
+\usepackage[default]{sourcesanspro}
+\usepackage[margin=0.68in,top=0.56in,bottom=0.55in]{geometry}
+\usepackage{xcolor,enumitem}
 \usepackage[hidelinks]{hyperref}
-\usepackage{tabularx}
-
+\definecolor{ink}{HTML}{172F46}
+\definecolor{body}{HTML}{233446}
+\definecolor{accent}{HTML}{006961}
+\definecolor{muted}{HTML}{465F71}
+\definecolor{divider}{HTML}{A4BEC2}
 \pagestyle{empty}
-
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-0.5in}
-\addtolength{\textheight}{1.0in}
-
-\urlstyle{same}
-\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
 \raggedright
-\setlength{\tabcolsep}{0in}
-
-\titleformat{\section}{
-  \vspace{4pt}\scshape\raggedright\large
-}{}{0em}{}[\titlerule\vspace{2pt}]
-\titlespacing*{\section}{0pt}{8pt}{4pt}
-
-\newcommand{\resumeItem}[1]{\item\small{#1}}
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{2pt}\item
-    \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{#3} & \textit{#4} \\
-    \end{tabular*}\vspace{-2pt}
-}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}, itemsep=6pt, topsep=0pt, parsep=0pt]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=2pt, parsep=0pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{2pt}}
-
-\newcommand{\skillLine}[2]{\small\textbf{#1:} #2\par\vspace{2pt}}
-
+\raggedbottom
+\hyphenpenalty=10000
+% Keep word boundaries detectable in PDF text extraction.
+\frenchspacing
+\spaceskip=3.35pt
+\setlist[itemize]{label=\textcolor{accent}{\textbullet},leftmargin=13pt,labelsep=6pt,
+  topsep=3pt,itemsep=3pt,parsep=0pt,partopsep=0pt}
+\newcommand{\sep}{\enspace\textcolor{accent}{\textbar}\enspace}
+% Source Sans maps hyphens to U+2011 in PDF text. Use ASCII in both profile handles.
+\newfontface\profileDashFont{lmroman10-regular.otf}
+\newcommand{\profileHandle}{zaid{\profileDashFont -}s{\profileDashFont -}dev}
+\newcommand{\intro}[2]{%
+  \def\targetrole{#1}
+  \hypersetup{pdfauthor={Zaid Sanaullah},pdftitle={Zaid Sanaullah - #1}}
+  \color{body}\fontsize{11.25}{14.1}\selectfont
+  {\color{ink}\fontsize{28}{31}\selectfont\spaceskip=8pt\bfseries Zaid Sanaullah}\hfill
+  {\color{accent}\fontsize{16}{19}\selectfont\spaceskip=5pt\bfseries #1}\par
+  \vspace{4pt}
+  {\fontsize{10}{12}\selectfont Lahore, Pakistan\sep
+  \href{tel:+923352995065}{+92 335 2995065}\sep
+  \href{mailto:zaid.s.dev@gmail.com}{zaid.s.dev@gmail.com}\sep
+  \href{https://linkedin.com/in/zaid-s-dev}{linkedin.com/in/\profileHandle}\sep
+  \href{https://github.com/zaid-s-dev}{github.com/\profileHandle}\par}
+  \vspace{6pt}{\color{accent}\hrule height 1.3pt}\vspace{8pt}
+  {\fontsize{11.6}{14.2}\selectfont #2\par}}
+\newcommand{\heading}[1]{\par\vspace{10pt}
+  {\color{accent}\fontsize{11.5}{14}\selectfont\bfseries\MakeUppercase{#1}\par}
+  \vspace{2pt}{\color{divider}\hrule height .5pt}}
+\newcommand{\dates}[1]{\hfill{\fontsize{10.5}{12}\selectfont\color{muted}#1}\par}
+% One employer, title and date range per entry.
+\newcommand{\job}[3]{\par\vspace{8pt}
+  {\color{ink}\fontsize{12}{14}\selectfont\spaceskip=3.8pt\bfseries #1}\sep #2\dates{#3}}
+\newcommand{\rlEngineer}{\heading{Professional experience}
+  \job{Turing}{RL Engineer (Reinforcement Learning)}{Nov 2026 -- Present}
+  \begin{itemize}
+    \item Build training environments and mock MCP connectors that simulate how software tools respond. Clients use them to train AI agents without connecting to live services.
+  \end{itemize}}
+\newcommand{\uiGyms}{\job{Turing}{Lead Backend Engineer, UI Gyms (remote)}{Jan 2026 -- Jul 2026}}
+\newcommand{\bench}{\job{Turing}{Terminal Bench Pod Lead}{Aug 2026 -- Oct 2026}}
+\newcommand{\evaluationLead}{\job{Turing}{AI Code Evaluation Pod Lead}{Sep 2025 -- Dec 2025}}
+\newcommand{\evaluationEngineer}{\job{Turing}{AI Code Evaluation Engineer}{Mar 2024 -- Aug 2025}}
+\newcommand{\meshLead}{\job{MeshLogix Solutions}{Lead Software Developer}{May 2023 -- Jun 2024}}
+\newcommand{\meshDeveloper}{\job{MeshLogix Solutions}{Software Developer}{Mar 2022 -- May 2023}}
+\newcommand{\secondpage}{\newpage
+  {\large\spaceskip=4pt\bfseries\color{ink}Zaid Sanaullah}\sep\targetrole\hfill{\color{muted}2 / 2}\par
+  \heading{Consulting experience}
+  \job{Vetto Inc.}{Independent AI Engineer via Toptal}{May 2026 -- Jun 2026}}
+\newcommand{\platform}{\heading{Earlier experience}
+  \job{PlatformCore}{Software Developer (part-time, remote)}{Aug 2020 -- Apr 2023}}
+\newcommand{\autoSmart}{%
+  \job{Auto SmartTech}{Software Developer}{Sep 2021 -- Feb 2022}
+  \begin{itemize}
+    \item Built Angular screens and .NET Core APIs that let multiple evaluators score a candidate's language skills for the UK Ministry of Defence.
+    \item Built upload and recording tools for music exams at the University of West London.
+  \end{itemize}}
+\newcommand{\best}{\job{Best of PK}{Web Developer}{Apr 2020 -- Aug 2021}}
+\newcommand{\spectam}{\job{Spectam Solutions}{Junior Software Developer}{Jan 2020 -- Mar 2020}
+  \begin{itemize}
+    \item Turned Figma designs into Angular components for school management and webcomic apps.
+  \end{itemize}}
+\newcommand{\skills}{\heading{Technical skills}\vspace{5pt}}
+\newcommand{\skill}[2]{\textbf{#1}\quad #2\par\vspace{2pt}}
+\newcommand{\education}{%
+  \heading{Education}\vspace{5pt}
+  \textbf{BS in Business and Information Technology (BBIT)}\dates{Sep 2017 -- Jul 2022}
+  Virtual University of Pakistan\par
+  \heading{Certifications}\vspace{5pt}
+  \textbf{Machine Learning Specialization}, Stanford University (2025)\par
+  \textbf{IBM Data Science Specialization}, IBM (2022)\par
+  \textbf{Building with the Claude API}, Anthropic (2026)\par
+  \textbf{Ambient Agents with LangGraph}, LangChain Academy (2026)\par}
 \begin{document}
+\intro{Senior Software Engineer}{%
+  Software engineer with 6+ years of experience and three promotions across Turing and MeshLogix. I've led teams of up to six engineers and built software for AI training, logistics and e-commerce. At Turing, I cut the time needed to prepare training data for each app from days to minutes.}
+\rlEngineer
+\bench
+\begin{itemize}
+  \item Selected to lead six engineers creating coding challenges for AI agents. Built AI-assisted checks that compare test coverage with task requirements and help authors refine instructions.
+  \item Improved first-pass approval rates across the team. All teams on the project adopted the checks, which became part of the submission platform.
+\end{itemize}
+\uiGyms
+\begin{itemize}
+  \item Led three to four engineers building Python and FastAPI services for simulated applications. Planned sprints, reviewed code and coordinated releases with frontend and QA teams.
+  \item Designed a reusable backend architecture for all 16 AI training applications. Two teams used it to work in parallel and deliver two applications per month under shared quality standards.
+  \item Cut data preparation from days to minutes by automating the creation of realistic, linked records.
+  \item Enabled 70+ AI agents to run in parallel by introducing Gunicorn workers for horizontal scaling, optimizing PostgreSQL connection pooling and isolating each agent's session.
+  \item Cut CPU and memory use by about 50\% for the same number of agents by assigning each browser its own worker and releasing resources after each run.
+\end{itemize}
+\evaluationLead
+\begin{itemize}
+  \item Promoted to lead four engineers. Coached the team on writing clear instructions and reviewing test coverage, improving submission consistency and reducing revisions.
+\end{itemize}
+\evaluationEngineer
+\begin{itemize}
+  \item Reviewed AI-generated Python, C\# and TypeScript code and helped peers refine prompts and test cases.
+\end{itemize}
+\meshLead
+\begin{itemize}
+  \item Led the backend team that took Mandoob Tuwaiq, a Saudi delivery platform, from a proof of concept to production for merchants, drivers and customers.
+  \item Led the migration from ASP.NET to .NET Core, improving API response times and making it easier for the team to add features.
+  \item Built MyFocusTime with Blazor and .NET. The client's team used the prototype for group video sessions.
+\end{itemize}
+\meshDeveloper
+\begin{itemize}
+  \item Built REST APIs and admin screens for order processing. Automated imports from Zid stores, integrated Salla payments and added real-time delivery tracking with Firebase.
+\end{itemize}
 
-%----------HEADER----------
-\begin{center}
-  {\LARGE\textbf{ZAID SANAULLAH}} \\[4pt]
-  {\large Senior Full Stack Engineer (Backend-Heavy)} \\[8pt]
-  \small
-  Lahore, Pakistan \textbar{} +923352995065 \textbar{}
-  \href{mailto:zaid.s.dev@gmail.com}{zaid.s.dev@gmail.com} \\[2pt]
-  \href{https://linkedin.com/in/zaid-s-dev}{linkedin.com/in/zaid-s-dev} \textbar{}
-  \href{https://github.com/zaid-s-dev}{github.com/zaid-s-dev}
-\end{center}
-
-%----------SUMMARY----------
-\section{Summary}
-\small
-Senior full stack engineer (backend-heavy) shipping production APIs in .NET and Python for logistics, payments, AI tooling, and enterprise clients across Europe, the UK, and the US. Comfortable on the frontend with Angular, Blazor, and Material UI when delivery needs it. Led backend teams of 3 to 4 engineers. Built a last-mile platform handling up to 5,000 daily orders and scaled an AI training backend from 1 to 2 users to 70+ concurrent agents. Also designs agent evaluation tasks and rubrics for LLM training pipelines.
-
-%----------CORE SKILLS----------
-\section{Core Skills}
-\skillLine{Backend}{C\#, ASP.NET Core, .NET Core, Python, FastAPI, REST APIs, gRPC, Microservices, JWT / Auth}
-\skillLine{Data \& Cloud}{SQL Server, PostgreSQL, MongoDB, Microsoft Azure, Google Cloud Platform (GCP), Firebase}
-\skillLine{Frontend}{Blazor, MudBlazor, Radzen, Telerik UI, Angular, Material UI, TypeScript, JavaScript, HTML/CSS}
-\skillLine{AI}{LLM and agent evaluation, Terminal Bench-style envs, rubrics and verifiers, RLHF, Claude API, LangChain, LangGraph}
-\skillLine{Delivery}{Docker, CI/CD, Git, Stripe, Umbraco, Brevo, Daily.co, Agile/Scrum, remote collaboration}
-
-%----------EXPERIENCE----------
-\section{Experience}
-\resumeSubHeadingListStart
-
-  \resumeSubheading
-    {Lead Backend Engineer}{January 2026 -- Present}
-    {Turing}{Palo Alto, CA (Remote, Contract)}
-    \resumeItemListStart
-      \resumeItem{Backend tech lead for UI Gyms: mock apps where vision-language agents train and run tasks. Owned PostgreSQL schemas and Python/FastAPI APIs for config, tasks, sessions, and state; led 3 to 4 backend engineers and reviewed apps delivered by other teams.}
-      \resumeItem{Fixed concurrency that made the product unusable under load by tuning connection pooling, caching DB connections, isolating sessions per DB connection, and pre-warming session databases. Moved the system from struggling with 1 to 2 users to supporting 70+ concurrent agents cleanly.}
-      \resumeItem{Built semantic data generation per gym so agents trained against realistic, populated UIs instead of empty screens; containerized services with Docker and deployed on GCP.}
-    \resumeItemListEnd
-
-  \resumeSubheading
-    {AI Agent Evaluation Contractor}{May 2026 -- June 2026}
-    {Vetto Inc (via Toptal)}{Remote, Contract}
-    \resumeItemListStart
-      \resumeItem{Task-based contract building Terminal Bench-style environments where agentic models fix multi-file code in data preprocessing, data science, and ML workflows.}
-      \resumeItem{For each task, authored three prompts (problem, environment, test cases). The system generated the sandbox from those prompts; agents attempted the fix and were graded on pass/fail against the test suite.}
-    \resumeItemListEnd
-
-  \resumeSubheading
-    {AI Code Evaluation Pod Lead}{September 2025 -- December 2025}
-    {Turing}{Palo Alto, CA (Remote, Contract)}
-    \resumeItemListStart
-      \resumeItem{Led a 4-person coding-evaluation pod on RLHF and agent-eval pipelines. Audited trainer-reported model failures to separate genuine model errors from weak prompts, ambiguity, or incomplete tests. Reviewed multi-language work including C\#/.NET and Angular.}
-      \resumeItem{Enforced prompt quality: concise reproducible specs, ideal solutions that matched the prompt, tests that covered the stated scenarios, and rubrics that avoided multiple conflicting ``right'' paths.}
-    \resumeItemListEnd
-
-  \resumeSubheading
-    {AI Code Evaluation Engineer}{March 2024 -- August 2025}
-    {Turing}{Palo Alto, CA (Remote, Contract)}
-    \resumeItemListStart
-      \resumeItem{Scored real-user coding queries across multiple model samples on correctness, clarity, effectiveness, and conciseness, with written rationales for each judgment.}
-      \resumeItem{Authored ideal solutions and flexible rubrics across stacks including C\#/.NET and Angular, without locking models to a single golden path.}
-    \resumeItemListEnd
-
-  \resumeSubheading
-    {Lead Software Developer}{May 2023 -- June 2024}
-    {MeshLogix Solutions}{Lahore, Pakistan (Hybrid, Full-Time)}
-    \resumeItemListStart
-      \resumeItem{Led backend for Mandoob Tuwaiq, a city-scale last-mile platform at roughly 1,000 to 5,000 daily orders. Spoke directly with the client, translated requirements for 2 to 4 engineers, and owned architecture plus day-to-day delivery.}
-      \resumeItem{Shipped payment-gateway and Zid merchandise integrations end to end so store orders could fulfill through Mandoob delivery. Driver phones broadcast GPS to Firebase; admin and mobile maps showed live tracking.}
-      \resumeItem{Led migration from legacy ASP.NET to .NET Core, then kept shipping API fields, bug fixes, and maintenance that kept the platform moving.}
-      \resumeItem{Built MyFocusTime from scratch (.NET Core, Blazor, MudBlazor, Radzen, Telerik UI, Daily.co video). Extended My Happy Street with a 2-level multi-business referral flow, Umbraco-managed offers, and Brevo email (migrated from SendGrid) for daily/weekly/monthly draw emails plus prize-pot reminders.}
-    \resumeItemListEnd
-
-  \resumeSubheading
-    {Software Developer}{March 2022 -- May 2023}
-    {MeshLogix Solutions}{Lahore, Pakistan (Hybrid, Full-Time)}
-    \resumeItemListStart
-      \resumeItem{Built C\#/.NET Core admin panels and REST APIs for logistics and productivity products before promotion to lead; owned order lifecycle, real-time status, SQL Server workflows, and payment integrations.}
-    \resumeItemListEnd
-
-  \resumeSubheading
-    {Software Developer}{August 2020 -- April 2023}
-    {PlatformCore}{Paris, France (Remote, Part-Time)}
-    \resumeItemListStart
-      \resumeItem{Frontend for a social publishing platform: create once, post to Facebook, Twitter, TikTok, Instagram, Blogger, and WordPress. Built Kanban boards, infinite scroll, per-network UI with Angular and Material UI, and Analytics-style charts (Chart.js / AM Charts), including one chart built from scratch when no library matched.}
-      \resumeItem{Solo-migrated LoopBack 3 to LoopBack 4 TypeScript: split the monolith into an API gateway and microservices with gRPC. Added working JWT auth and Stripe subscription billing for real users.}
-    \resumeItemListEnd
-
-  \resumeSubheading
-    {Software Developer}{September 2021 -- February 2022}
-    {Auto SmartTech}{Lahore, Pakistan (Hybrid, Full-Time)}
-    \resumeItemListStart
-      \resumeItem{Extended University of West London exam software (Angular, .NET Core) for music tests with tool attachments and usage/recording capture. Built multi-evaluator language-test reporting for a UK Ministry of Defence project so several scorers could grade one test and produce a final evaluation.}
-    \resumeItemListEnd
-
-  \resumeSubheading
-    {Web Developer}{April 2020 -- August 2021}
-    {Best of PK}{Lahore, Pakistan (On-Site)}
-    \resumeItemListStart
-      \resumeItem{Replaced Excel-based ops with an ASP.NET MVC / SQL Server IMS for thousands of SKUs: customer billing, courier shipping APIs, P\&L and balance sheet, customer advances, ecommerce storefront, and SMTP order alerts for customers and management.}
-    \resumeItemListEnd
-
-  \resumeSubheading
-    {Junior Software Developer}{January 2020 -- March 2020}
-    {Spectam Solutions}{Lahore, Pakistan (On-Site)}
-    \resumeItemListStart
-      \resumeItem{Built Angular frontends for a school platform (attendance, notes, progress, test scheduling, AM Charts) and a webcomic site where users upload, share, and read comics, matched pixel-for-pixel to Figma.}
-    \resumeItemListEnd
-
-\resumeSubHeadingListEnd
-
-%----------EDUCATION----------
-\section{Education}
-\resumeSubHeadingListStart
-  \resumeSubheading
-    {Bachelor of Science in Business and Information Technology (BBIT)}{September 2017 -- July 2022}
-    {Virtual University of Pakistan}{}
-\resumeSubHeadingListEnd
-
-%----------CERTIFICATIONS----------
-\section{Certifications}
-\resumeSubHeadingListStart
-  \resumeSubheading
-    {Building with the Claude API}{July 2026}
-    {Anthropic}{Credential ID: ubup5bmka743}
-  \resumeSubheading
-    {Project: Ambient Agents with LangGraph}{July 2026}
-    {LangChain Academy}{Credential ID: xwamlk62wt}
-  \resumeSubheading
-    {Machine Learning Specialization}{February 2025}
-    {Stanford University}{Credential ID: D8OE61INYRNI}
-  \resumeSubheading
-    {IBM Data Science Specialization}{November 2022}
-    {IBM}{Credential ID: QUV85T32J8Q4}
-\resumeSubHeadingListEnd
-
+\secondpage
+\begin{itemize}
+  \item Built Docker environments where AI agents practiced debugging data science and machine learning pipelines across multiple files.
+  \item Expanded client-provided examples with edge cases, wrote reference solutions and created automated tests to verify each agent's fix.
+\end{itemize}
+\platform
+\begin{itemize}
+  \item Worked directly with the founder on a social media platform in beta. Independently split its backend into TypeScript microservices so developers could update each service separately.
+  \item Built an Angular dashboard for scheduling posts across accounts on a Kanban board.
+  \item Integrated Stripe subscriptions and controlled feature access by plan.
+\end{itemize}
+\autoSmart
+\best
+\begin{itemize}
+  \item As the sole developer, built an online store and a central system for inventory, orders and billing. The retailer adopted the system across its entire catalog of thousands of products.
+  \item Automated stock updates, invoicing and courier bookings so staff only had to enter an order once.
+  \item Built a profit and loss report so the owner could track sales, expenses and profitability.
+\end{itemize}
+\spectam
+\skills
+\skill{Languages}{Python, C\#, TypeScript, JavaScript, SQL}
+\skill{Backend and data}{FastAPI, ASP.NET Core, REST APIs, gRPC, PostgreSQL, SQL Server, Firebase}
+\skill{Frontend}{Angular, Blazor, HTML, CSS}
+\skill{Engineering}{System design, microservices, code review, automated testing, mentoring}
+\skill{Cloud and automation}{Google Cloud, Azure, Docker, Celery, Playwright, Git, CI/CD}
+\education
 \end{document}
