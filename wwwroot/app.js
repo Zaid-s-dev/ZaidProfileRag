@@ -31,8 +31,6 @@
   const chatLayoutToggle = document.getElementById("chat-layout-toggle");
   const openChatButtons = document.querySelectorAll("[data-open-chat]");
   const themeToggle = document.getElementById("theme-toggle");
-  const themeToggleIcon = document.getElementById("theme-toggle-icon");
-  const themeToggleLabel = document.getElementById("theme-toggle-label");
 
   let conversationId = null;
   let isLoading = false;
@@ -154,87 +152,85 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // Scroll Spy: Update active nav link based on scroll position
-  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-  const siteHeader = document.querySelector(".site-header");
-  const sectionById = new Map();
+  const header = document.querySelector(".site-header");
+  const menuButton = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("navigation");
+  const links = Array.from(nav.querySelectorAll("a"));
+  const sections = links.map(link => document.querySelector(link.hash));
 
-  navLinks.forEach((link) => {
-    const href = link.getAttribute("href");
-    if (!href || !href.startsWith("#")) {
-      return;
-    }
-    const el = document.querySelector(href);
-    if (el) {
-      sectionById.set(el.id, link);
+  function setMenu(open) {
+    header.classList.toggle("menu-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+  }
+
+  menuButton.addEventListener("click", () => {
+    const open = !header.classList.contains("menu-open");
+    setMenu(open);
+    if (open) links[0].focus({ preventScroll: true });
+  });
+  document.addEventListener("click", event => {
+    if (!menuButton.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener("focusin", event => {
+    if (!header.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && header.classList.contains("menu-open")) {
+      setMenu(false);
+      menuButton.focus();
     }
   });
 
-  function setActiveNavLink(activeId) {
-    navLinks.forEach((link) => {
-      const href = link.getAttribute("href");
-      const isActive = href === `#${activeId}`;
-      link.setAttribute("aria-current", isActive ? "page" : "false");
-      link.classList.toggle("is-active", isActive);
+  let currentSection;
+  let scrollFrame;
+  function updateNavigation() {
+    scrollFrame = null;
+    const threshold = header.offsetHeight + 60;
+    const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
+    if (index === currentSection) return;
+    currentSection = index;
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
   }
+  window.addEventListener("scroll", () => {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateNavigation);
+  }, { passive: true });
+  window.addEventListener("resize", updateNavigation);
+  updateNavigation();
 
-  if ("IntersectionObserver" in window && sectionById.size > 0) {
-    const observed = new Map();
-    const spyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          observed.set(entry.target.id, entry);
-        });
-
-        let bestId = null;
-        let bestRatio = 0;
-        observed.forEach((entry, id) => {
-          if (entry.isIntersecting && entry.intersectionRatio >= bestRatio) {
-            bestRatio = entry.intersectionRatio;
-            bestId = id;
-          }
-        });
-
-        if (bestId) {
-          setActiveNavLink(bestId);
-        }
-      },
-      {
-        rootMargin: "-72px 0px -55% 0px",
-        threshold: [0.1, 0.25, 0.5, 0.75],
-      }
-    );
-
-    sectionById.forEach((_, id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        spyObserver.observe(el);
-      }
-    });
+  function revealLinkedEmployer() {
+    const employer = document.querySelector(".timeline-item:target details");
+    if (employer) employer.open = true;
   }
+  window.addEventListener("hashchange", revealLinkedEmployer);
+  revealLinkedEmployer();
 
-  function updateHeaderOnScroll() {
-    if (!siteHeader) {
-      return;
-    }
-
-    siteHeader.classList.toggle("scrolled", window.scrollY > 20);
+  const skillsToggle = document.getElementById("skills-toggle");
+  const skillGroups = document.getElementById("skill-groups");
+  function setSkillsExpanded(expanded) {
+    skillGroups.classList.toggle("is-compact", !expanded);
+    skillsToggle.setAttribute("aria-expanded", String(expanded));
+    skillsToggle.querySelector("span").textContent = expanded ? "Show fewer skills" : "Show all skills";
   }
+  setSkillsExpanded(false);
+  skillsToggle.hidden = false;
+  skillsToggle.addEventListener("click", () => {
+    setSkillsExpanded(skillsToggle.getAttribute("aria-expanded") !== "true");
+  });
 
-  let scrollTicking = false;
-  function onScroll() {
-    if (!scrollTicking) {
-      scrollTicking = true;
-      requestAnimationFrame(() => {
-        updateHeaderOnScroll();
-        scrollTicking = false;
-      });
-    }
+  const localTime = document.getElementById("local-time");
+  const clock = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Karachi", hour: "numeric", minute: "2-digit"
+  });
+  function showLocalTime() {
+    const now = new Date();
+    localTime.dateTime = now.toISOString();
+    localTime.textContent = clock.format(now);
   }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  updateHeaderOnScroll();
+  showLocalTime();
+  setInterval(showLocalTime, 15000);
 
   function getInitialTheme() {
     const current = document.documentElement.dataset.theme;
@@ -256,8 +252,6 @@
     localStorage.setItem(THEME_KEY, theme);
 
     const isDark = theme === "dark";
-    themeToggleIcon.textContent = isDark ? "☀" : "☾";
-    themeToggleLabel.textContent = isDark ? "Light" : "Dark";
     themeToggle.setAttribute(
       "aria-label",
       isDark ? "Switch to light mode" : "Switch to dark mode"
@@ -1282,7 +1276,7 @@ function initProjectLightbox() {
 
     img.src = link.href;
     img.alt = thumb?.alt || figcaption?.textContent?.trim() || "Certificate or project screenshot";
-    caption.textContent = figcaption?.textContent?.trim() || "";
+    caption.textContent = (index + 1) + " / " + items.length + "  ·  " + (figcaption?.textContent?.trim() || "");
 
     const multi = items.length > 1;
     if (prevBtn) {
